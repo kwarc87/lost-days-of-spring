@@ -199,6 +199,42 @@ export const EDITOR_OBJECT_KINDS = {
         ],
         fixedProps: { reached: false },
     },
+    cannon: {
+        label: "Cannon",
+        section: "cannons",
+        id: { field: "id", firstId: 1, group: "cannons", block: false },
+        factoryPath: "GameFactory.grid",
+        factoryOwner: GameFactory.grid,
+        factoryNames: ["cannon"],
+        // It shoots downwards; the bullet disappears at targetY (prefilled with the clicked
+        // tile – set it to the tile where the bullet should stop).
+        // shootFrequency and delay are in ms, speed in px per frame.
+        fields: [
+            { name: "x", input: "number" },
+            { name: "y", input: "number" },
+            { name: "targetY", input: "number" },
+            { name: "shootFrequency", input: "number" },
+            { name: "delay", input: "number" },
+            { name: "speed", input: "number" },
+            { name: "color", input: "text" },
+        ],
+    },
+    teleport: {
+        label: "Teleport",
+        section: "teleports",
+        id: { field: "id", firstId: 1, group: "teleports", block: false },
+        factoryPath: "GameFactory.grid",
+        factoryOwner: GameFactory.grid,
+        factoryNames: ["teleport"],
+        // x/y is the entrance (the clicked tile); targetX/targetY is where it leads. Both are
+        // prefilled with the clicked tile – change the target.
+        fields: [
+            { name: "x", input: "number" },
+            { name: "y", input: "number" },
+            { name: "targetX", input: "number" },
+            { name: "targetY", input: "number" },
+        ],
+    },
     preBackgroundItem: environmentItemKind("Pre-background item", "preBackgroundItems"),
     backgroundItem: environmentItemKind("Background item", "backgroundItems"),
     foregroundItem: environmentItemKind("Foreground item", "foregroundItems"),

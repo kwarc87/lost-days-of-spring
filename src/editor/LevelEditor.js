@@ -47,6 +47,8 @@ const ID_GROUPS = {
     hackPanels: (editor) => [editor.hackPanelController.getHackPanels()],
     enemies: (editor) => [editor.enemyController.getEnemies()],
     checkpoints: (editor) => [editor.checkpointManager.checkpoints],
+    cannons: (editor) => [editor.combatController.getCannons()],
+    teleports: (editor) => [editor.teleportController.getTeleports()],
 };
 
 // Throws with the server's error message when the request fails.
