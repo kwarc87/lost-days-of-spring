@@ -19,6 +19,7 @@ const LAYERS_BELOW_PLAYER = [
     ["heart", (editor) => editor.collectibleController.getHearts()],
     ["heartContainer", (editor) => editor.collectibleController.getHeartContainers()],
     ["weaponUpgrade", (editor) => editor.collectibleController.getWeaponUpgrades()],
+    ["jetPack", (editor) => editor.collectibleController.getJetPacks()],
     ["enemy", (editor) => editor.enemyController.getEnemies()],
     ["elevator", (editor) => editor.elevatorController.getElevators()],
     ["spike", (editor) => editor.combatController.getSpikes()],

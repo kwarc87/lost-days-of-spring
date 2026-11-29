@@ -625,3 +625,61 @@ export function onlyTopRightClean({ mid, tMid }) {
         bRight: mid,
     };
 }
+
+// Corner helpers: two adjacent walls are patterned, the other two are clean.
+// The far end of each patterned wall (where it meets a clean wall) is clean too.
+export function topLeftCorner3x3({ tLeft, tMid, left, mid }) {
+    return {
+        tLeft,
+        tMid,
+        tRight: mid,
+        left,
+        mid,
+        right: mid,
+        bLeft: mid,
+        bMid: mid,
+        bRight: mid,
+    };
+}
+
+export function topRightCorner3x3({ tMid, tRight, mid, right }) {
+    return {
+        tLeft: mid,
+        tMid,
+        tRight,
+        left: mid,
+        mid,
+        right,
+        bLeft: mid,
+        bMid: mid,
+        bRight: mid,
+    };
+}
+
+export function bottomLeftCorner3x3({ left, mid, bLeft, bMid }) {
+    return {
+        tLeft: mid,
+        tMid: mid,
+        tRight: mid,
+        left,
+        mid,
+        right: mid,
+        bLeft,
+        bMid,
+        bRight: mid,
+    };
+}
+
+export function bottomRightCorner3x3({ mid, right, bMid, bRight }) {
+    return {
+        tLeft: mid,
+        tMid: mid,
+        tRight: mid,
+        left: mid,
+        mid,
+        right,
+        bLeft: mid,
+        bMid,
+        bRight,
+    };
+}

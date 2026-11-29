@@ -105,6 +105,17 @@ export const MESSAGES = {
     ],
     WEAPON_UPGRADED: [{ text: "Weapon has been upgraded", color: "#ffffff" }],
     HEART_CONTAINER_COLLECTED: [{ text: "Max life increased", color: "#ffffff" }],
+    JETPACK_COLLECTED: [
+        { text: "Jetpack acquired", color: "#ffffff" },
+        {
+            segments: [
+                { text: "Press ", color: "#fff" },
+                { text: "jump ", color: "#f5c542" },
+                { text: "again in mid-air ", color: "#fff" },
+            ],
+        },
+        { text: "to boost higher", color: "#fff" },
+    ],
 
     // ── Level 1 ───────────────────────────────────────────────────────────────
     LEVEL_1: {

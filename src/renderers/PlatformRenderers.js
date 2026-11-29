@@ -42,6 +42,10 @@
     onlyLeftBottomClean,
     verticalConnector3x3RightClean,
     verticalConnector3x3LeftClean,
+    topLeftCorner3x3,
+    topRightCorner3x3,
+    bottomLeftCorner3x3,
+    bottomRightCorner3x3,
 } from "./PlatformHelpers.js";
 import { getImg } from "../utils/imgCache.js";
 import { GameFactory } from "../factories/GameFactory.js";
@@ -179,6 +183,23 @@ export const platformCaves = {
     groundRightTopEdgeCap: {
         ...BASE_TILESET,
         sprites: rightTopEdgeCap3x3(GROUND_FULL),
+    },
+
+    groundTopLeftCorner: {
+        ...BASE_TILESET,
+        sprites: topLeftCorner3x3(GROUND_FULL),
+    },
+    groundTopRightCorner: {
+        ...BASE_TILESET,
+        sprites: topRightCorner3x3(GROUND_FULL),
+    },
+    groundBottomLeftCorner: {
+        ...BASE_TILESET,
+        sprites: bottomLeftCorner3x3(GROUND_FULL),
+    },
+    groundBottomRightCorner: {
+        ...BASE_TILESET,
+        sprites: bottomRightCorner3x3(GROUND_FULL),
     },
 
     groundHorizontalConnector: {

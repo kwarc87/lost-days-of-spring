@@ -1,7 +1,7 @@
 import { rectsCollide } from "../utils/collision.js";
 
 // Owns collectible definitions/state (coins, splinters, artifacts, hearts,
-// weapon upgrades) plus the player-pickup collision resolution.
+// weapon upgrades, jetpacks) plus the player-pickup collision resolution.
 export class CollectibleController {
     constructor() {
         this.coins = [];
@@ -10,6 +10,7 @@ export class CollectibleController {
         this.hearts = [];
         this.heartContainers = [];
         this.weaponUpgrades = [];
+        this.jetPacks = [];
     }
 
     setCollectibles(collectibles) {
@@ -19,6 +20,7 @@ export class CollectibleController {
         this.hearts = collectibles?.hearts ?? [];
         this.heartContainers = collectibles?.heartContainers ?? [];
         this.weaponUpgrades = collectibles?.weaponUpgrades ?? [];
+        this.jetPacks = collectibles?.jetPacks ?? [];
     }
 
     getCoins() {
@@ -45,6 +47,10 @@ export class CollectibleController {
         return this.weaponUpgrades;
     }
 
+    getJetPacks() {
+        return this.jetPacks;
+    }
+
     // Marks collectibles already collected in a restored checkpoint memento.
     restoreCollected({
         collectedCoinIds,
@@ -53,6 +59,7 @@ export class CollectibleController {
         collectedHeartIds,
         collectedHeartContainerIds,
         collectedWeaponUpgradeIds,
+        collectedJetPackIds,
     }) {
         if (collectedCoinIds) {
             for (const c of this.coins) {
@@ -101,6 +108,14 @@ export class CollectibleController {
                 }
             }
         }
+
+        if (collectedJetPackIds) {
+            for (const j of this.jetPacks) {
+                if (collectedJetPackIds.has(j.id)) {
+                    j.collected = true;
+                }
+            }
+        }
     }
 
     // Checks player collision against every collectible type and applies pickup effects.
@@ -111,6 +126,7 @@ export class CollectibleController {
             onArtifactMessage,
             onPickupMessage,
             onWeaponPickup,
+            onJetPackPickup,
             onHeartPickup,
             onHeartContainerPickup,
             canHeal,
@@ -146,6 +162,16 @@ export class CollectibleController {
                 onWeaponPickup(u?.weapon);
                 if (u.message) {
                     onPickupMessage(u.message, now);
+                }
+            }
+        }
+
+        for (const j of this.jetPacks) {
+            if (!j.collected && rectsCollide(player, j)) {
+                j.collected = true;
+                onJetPackPickup();
+                if (j.message) {
+                    onPickupMessage(j.message, now);
                 }
             }
         }

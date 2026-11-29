@@ -83,6 +83,7 @@ export const GameFactory = {
         maxLife,
         posture,
         weapon,
+        jetPack = false,
         coinsCount = 0,
         splintersCount = 0,
         artifactsCount = 0,
@@ -109,6 +110,7 @@ export const GameFactory = {
         splintersCount,
         artifactsCount,
         weapon,
+        jetPack,
         facing: "right",
         jumpPressedByUser: false,
         shooting: false,
@@ -132,7 +134,7 @@ export const GameFactory = {
     }),
     // Resolves respawn position/weapon/counters from a checkpoint (or level start
     // as fallback) and builds the full respawn state for the given player/posture.
-    // maxLife and weapon: checkpoint (state inside the level) -> loadout (state the level
+    // maxLife, weapon and jetPack: checkpoint (state inside the level) -> loadout (state the level
     // starts with: carried over in story mode or the level's preconditions) -> defaults.
     playerRespawn: ({ player, checkpoint, loadout, levelData, posture, baseMaxLife }) => {
         const maxLife = checkpoint?.maxLife ?? loadout?.maxLife ?? baseMaxLife;
@@ -145,6 +147,7 @@ export const GameFactory = {
             maxLife,
             posture,
             weapon: checkpoint?.weapon ?? loadout?.weapon ?? GameFactory.weapon(),
+            jetPack: checkpoint?.jetPack ?? loadout?.jetPack ?? false,
             coinsCount: checkpoint?.coinsCount ?? 0,
             splintersCount: checkpoint?.splintersCount ?? 0,
             artifactsCount: checkpoint?.artifactsCount ?? 0,
@@ -1548,6 +1551,31 @@ export const GameFactory = {
                     lines: MESSAGES.WEAPON_UPGRADED,
                     relatedTo: "viewPort",
                     displayTime: 3000,
+                },
+                ...rest,
+            }),
+        // Sprite is 16 × 24 px: one tile wide, one and a half tiles tall.
+        jetPacks: ({ id, x, y, ...rest } = {}) =>
+            GameFactory.collectible({
+                id,
+                x: x * GameFactory.GRID,
+                y: y * GameFactory.GRID,
+                w: 64,
+                h: 96,
+                message: {
+                    lines: MESSAGES.JETPACK_COLLECTED,
+                    relatedTo: "viewPort",
+                    displayTime: 10000,
+                    // Jetpack sprite with flame (24 × 36 px) drawn at 2× next to the text.
+                    icon: {
+                        url: "textures/tilesets.png",
+                        sx: 176,
+                        sy: 354,
+                        sw: 24,
+                        sh: 36,
+                        w: 48,
+                        h: 72,
+                    },
                 },
                 ...rest,
             }),

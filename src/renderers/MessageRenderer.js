@@ -63,7 +63,8 @@ export const MessageRenderer = {
             ctx,
             { title: message.title ?? null, lines: message.lines },
             anchorX,
-            anchorY
+            anchorY,
+            { icon: message.icon }
         );
     },
 
@@ -98,7 +99,7 @@ export const MessageRenderer = {
         const gap = opts.gap ?? GAP;
         const icon = opts.icon ?? null;
         const ICON_GAP = 24;
-        const iconTotalW = icon ? icon.size + ICON_GAP : 0;
+        const iconTotalW = icon ? icon.w + ICON_GAP : 0;
 
         ctx.save();
 
@@ -125,7 +126,7 @@ export const MessageRenderer = {
         }
         panelH += padY;
         if (icon) {
-            panelH = Math.max(panelH, icon.size + padY);
+            panelH = Math.max(panelH, icon.h + padY);
         }
 
         const panelX = Math.round(anchorX - panelW / 2);
@@ -152,7 +153,7 @@ export const MessageRenderer = {
             const iconImg = getImg(icon.url);
             if (iconImg) {
                 const iconX = Math.round(panelX + padX);
-                const iconY = Math.round(panelY + (panelH - icon.size) / 2);
+                const iconY = Math.round(panelY + (panelH - icon.h) / 2);
                 ctx.save();
                 ctx.imageSmoothingEnabled = false;
                 ctx.drawImage(
@@ -163,8 +164,8 @@ export const MessageRenderer = {
                     icon.sh,
                     iconX,
                     iconY,
-                    icon.size,
-                    icon.size
+                    icon.w,
+                    icon.h
                 );
                 ctx.restore();
             }

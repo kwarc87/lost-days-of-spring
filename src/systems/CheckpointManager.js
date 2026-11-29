@@ -101,6 +101,7 @@ export class CheckpointManager {
             hearts,
             heartContainers,
             weaponUpgrades,
+            jetPacks,
             enemies,
             elevators,
             messages,
@@ -119,6 +120,7 @@ export class CheckpointManager {
             splintersCount: player.splintersCount,
             artifactsCount: player.artifactsCount,
             weapon: player.weapon,
+            jetPack: player.jetPack,
             maxLife: player.maxLife,
             collectedCoinIds: new Set(coins.filter((c) => c.collected).map((c) => c.id)),
             collectedSplinterIds: new Set(splinters.filter((s) => s.collected).map((s) => s.id)),
@@ -130,6 +132,7 @@ export class CheckpointManager {
             collectedWeaponUpgradeIds: new Set(
                 weaponUpgrades.filter((u) => u.collected).map((u) => u.id)
             ),
+            collectedJetPackIds: new Set(jetPacks.filter((j) => j.collected).map((j) => j.id)),
             aliveEnemyIds: new Set(enemies.filter((e) => !e.dead && !e.dying).map((e) => e.id)),
             triggeredElevatorIds: new Set(elevators.filter((e) => e.triggered).map((e) => e.id)),
             shownMessageIds: new Set([

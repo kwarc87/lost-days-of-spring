@@ -49,6 +49,7 @@ const ID_GROUPS = {
     checkpoints: (editor) => [editor.checkpointManager.checkpoints],
     cannons: (editor) => [editor.combatController.getCannons()],
     teleports: (editor) => [editor.teleportController.getTeleports()],
+    pools: (editor) => [editor.pools],
 };
 
 // Throws with the server's error message when the request fails.
@@ -153,6 +154,7 @@ export class LevelEditor {
         this.preBackgroundItems = loaded.preBackgroundItems;
         this.parallaxItems = loaded.parallaxItems;
         this.background = loaded.background;
+        this.pools = levelData.pools ?? [];
 
         // Drawn at the level start position as a reference point
         this.player = GameFactory.player({ weapon: GameFactory.weapon() });

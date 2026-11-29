@@ -21,6 +21,20 @@ const WEAPON_SCALE = 4;
 
 const WEAPON_FRAMES = [...Array.from({ length: 5 }, (_, i) => ({ sx: i * 80, sy: 324 }))];
 
+const JETPACK_IMG_PATH = "textures/jetpack.png";
+const JETPACK_FRAME_MS = 150;
+const JETPACK_SW = 16;
+const JETPACK_SH = 24;
+const JETPACK_SCALE = GameFactory.SCALE;
+
+// 5 columns × 2 rows, played row by row.
+const JETPACK_FRAMES = [
+    ...Array.from({ length: 10 }, (_, i) => ({
+        sx: (i % 5) * JETPACK_SW,
+        sy: Math.floor(i / 5) * JETPACK_SH,
+    })),
+];
+
 // 8×8 pixel art heart with outline — rendered at scale=3 → 24×24px
 // 0=transparent  1=outline  2=body  3=highlight  4=shadow
 const HEART_PIXELS = [
@@ -76,6 +90,26 @@ function getWeaponOffCanvas(w, h) {
         _woc.height = h;
     }
     return [_woc, _woctx];
+}
+
+// Draws a sprite frame with the blue pickup outline (frame tinted and stamped around it first).
+function drawOutlinedSprite(ctx, img, sx, sy, sw, sh, dx, dy, dw, dh) {
+    const [oc, octx] = getWeaponOffCanvas(dw, dh);
+    octx.clearRect(0, 0, dw, dh);
+    octx.imageSmoothingEnabled = false;
+    octx.drawImage(img, sx, sy, sw, sh, 0, 0, dw, dh);
+    octx.globalCompositeOperation = "source-atop";
+    octx.fillStyle = WEAPON_OUTLINE_COLOR;
+    octx.fillRect(0, 0, dw, dh);
+    octx.globalCompositeOperation = "source-over";
+
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+    for (const [ox, oy] of WEAPON_OUTLINE_OFFSETS) {
+        ctx.drawImage(oc, dx + ox, dy + oy);
+    }
+    ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+    ctx.restore();
 }
 
 // Floating bob animation: ±4px sine wave, staggered per collectible ID
@@ -238,22 +272,27 @@ export const DefaultCollectibleRenderer = {
         const dx = Math.round(collectible.x);
         const dy = Math.round(collectible.y);
 
-        const [oc, octx] = getWeaponOffCanvas(dw, dh);
-        octx.clearRect(0, 0, dw, dh);
-        octx.imageSmoothingEnabled = false;
-        octx.drawImage(img, sx, sy, WEAPON_SW, WEAPON_SH, 0, 0, dw, dh);
-        octx.globalCompositeOperation = "source-atop";
-        octx.fillStyle = WEAPON_OUTLINE_COLOR;
-        octx.fillRect(0, 0, dw, dh);
-        octx.globalCompositeOperation = "source-over";
+        drawOutlinedSprite(ctx, img, sx, sy, WEAPON_SW, WEAPON_SH, dx, dy, dw, dh);
 
-        ctx.save();
-        ctx.imageSmoothingEnabled = false;
-        for (const [ox, oy] of WEAPON_OUTLINE_OFFSETS) {
-            ctx.drawImage(oc, dx + ox, dy + oy);
+        if (showDebug) {
+            ctx.save();
+            ctx.strokeStyle = "red";
+            ctx.lineWidth = 1;
+            ctx.strokeRect(collectible.x, collectible.y, collectible.w, collectible.h);
+            ctx.restore();
         }
-        ctx.drawImage(img, sx, sy, WEAPON_SW, WEAPON_SH, dx, dy, dw, dh);
-        ctx.restore();
+    },
+    drawJetPack: (ctx, collectible, { debug: showDebug = false, now = performance.now() } = {}) => {
+        const img = getImg(JETPACK_IMG_PATH);
+        const { sx, sy } =
+            JETPACK_FRAMES[Math.floor(now / JETPACK_FRAME_MS) % JETPACK_FRAMES.length];
+
+        const dw = JETPACK_SW * JETPACK_SCALE;
+        const dh = JETPACK_SH * JETPACK_SCALE;
+        const dx = Math.round(collectible.x);
+        const dy = Math.round(collectible.y);
+
+        drawOutlinedSprite(ctx, img, sx, sy, JETPACK_SW, JETPACK_SH, dx, dy, dw, dh);
 
         if (showDebug) {
             ctx.save();

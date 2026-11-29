@@ -228,6 +228,10 @@ export class PlayerPhysicsController {
         }
     }
 
+    unlockJetPack(player) {
+        player.jetPack = true;
+    }
+
     // Mid-air jump; the cooldown restarts after each use and is cleared on landing.
     canJetPackJump(now, player) {
         return player.jetPack && player.airborne && now >= player.jetPackReadyAt;

@@ -235,6 +235,24 @@ export const EDITOR_OBJECT_KINDS = {
             { name: "targetY", input: "number" },
         ],
     },
+    pool: {
+        label: "Pool",
+        section: "pools",
+        id: { field: "id", firstId: 1, group: "pools", block: false },
+        factoryPath: "GameFactory.grid",
+        factoryOwner: GameFactory.grid,
+        factoryNames: ["pool"],
+        // x/y is the top-left corner of the left edge (the water surface row); w is the total
+        // width including both edges, h is the depth of the pool body below the surface.
+        fields: [
+            { name: "x", input: "number" },
+            { name: "y", input: "number" },
+            { name: "w", input: "number", defaultValue: 8 },
+            { name: "h", input: "number", defaultValue: 2 },
+            LAYOUT_FIELD,
+            { name: "color", input: "text" },
+        ],
+    },
     preBackgroundItem: environmentItemKind("Pre-background item", "preBackgroundItems"),
     backgroundItem: environmentItemKind("Background item", "backgroundItems"),
     foregroundItem: environmentItemKind("Foreground item", "foregroundItems"),

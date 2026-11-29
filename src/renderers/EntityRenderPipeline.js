@@ -87,6 +87,11 @@ export const ENTITY_RENDERERS = {
         mapDraw: () => null,
         cull: true,
     },
+    jetPack: {
+        draw: DefaultCollectibleRenderer.drawJetPack.bind(DefaultCollectibleRenderer),
+        mapDraw: () => null,
+        cull: true,
+    },
     bullet: {
         draw: DefaultWeaponRenderer.draw.bind(DefaultWeaponRenderer),
         mapDraw: () => null,

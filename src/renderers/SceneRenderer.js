@@ -98,6 +98,12 @@ export const SceneRenderer = {
             }
         }
 
+        for (const j of game.collectibleController.getJetPacks()) {
+            if (!j.collected) {
+                drawEntity(ctx, game, "jetPack", j, now);
+            }
+        }
+
         // Everything from enemies to checkpoints is drawn before hidden walls so the walls
         // conceal it until revealed.
         for (const e of game.enemyController.getEnemies()) {
@@ -228,7 +234,8 @@ export const SceneRenderer = {
                               sy: activeArtifactSource.cordY,
                               sw: 16,
                               sh: 16,
-                              size: 48,
+                              w: 48,
+                              h: 48,
                           }
                         : undefined,
                 }

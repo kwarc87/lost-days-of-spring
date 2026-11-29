@@ -632,7 +632,11 @@ export class LostDaysOfSpring {
             this.currentLevelId,
             this.buildLevelStats(now),
             getNextStoryLevelId(this.currentLevelId),
-            { maxLife: this.player.maxLife, weapon: this.player.weapon }
+            {
+                maxLife: this.player.maxLife,
+                weapon: this.player.weapon,
+                jetPack: this.player.jetPack,
+            }
         );
     }
 
@@ -744,6 +748,7 @@ export class LostDaysOfSpring {
             hearts: this.collectibleController.getHearts(),
             heartContainers: this.collectibleController.getHeartContainers(),
             weaponUpgrades: this.collectibleController.getWeaponUpgrades(),
+            jetPacks: this.collectibleController.getJetPacks(),
             enemies: this.enemyController.getEnemies(),
             elevators: this.elevatorController.getElevators(),
             messages: this.messageController.getMessages(),
@@ -801,6 +806,7 @@ export class LostDaysOfSpring {
             onPickupMessage: (message, msgNow) =>
                 this.messageController.showPickupMessage(message, msgNow),
             onWeaponPickup: (weapon) => this.combatController.equipWeapon(this.player, weapon),
+            onJetPackPickup: () => this.playerPhysicsController.unlockJetPack(this.player),
             onHeartPickup: () => this.playerHealthController.heal(this.player),
             onHeartContainerPickup: () => this.playerHealthController.increaseMaxLife(this.player),
             canHeal: () => this.playerHealthController.canHeal(this.player),

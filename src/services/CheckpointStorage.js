@@ -9,6 +9,7 @@ const SET_FIELDS = [
     "collectedHeartIds",
     "collectedHeartContainerIds",
     "collectedWeaponUpgradeIds",
+    "collectedJetPackIds",
     "aliveEnemyIds",
     "triggeredElevatorIds",
 ];
