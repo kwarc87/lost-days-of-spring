@@ -381,6 +381,10 @@ export const platformCaves = {
         ...BASE_CRACKS_TILESET,
         sprites: onlyBottom(CRACKS_FULL),
     },
+    cracksOnlyBottomBothClean: {
+        ...BASE_CRACKS_TILESET,
+        sprites: onlyBottomClean(CRACKS_FULL),
+    },
     cracksOnlyTop: {
         ...BASE_CRACKS_TILESET,
         sprites: onlyTop(CRACKS_FULL),
