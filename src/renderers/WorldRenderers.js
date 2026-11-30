@@ -1,5 +1,6 @@
 ﻿import { GameFactory } from "../factories/GameFactory.js";
 import { getImg } from "../utils/imgCache.js";
+import { GraffitiRenderer } from "./GraffitiRenderer.js";
 
 // Draws an image scaled to canvas height, tiled horizontally with parallax.
 function drawLayer(ctx, img, cw, ch, cameraX, parallax) {
@@ -221,6 +222,10 @@ export const DefaultWorldRenderer = {
         }
         if (item.wave) {
             drawWaveItem(ctx, item, now, camera);
+            return;
+        }
+        if (typeof item.text === "string") {
+            GraffitiRenderer.draw(ctx, item);
             return;
         }
         drawEnvironmentItem(ctx, item);

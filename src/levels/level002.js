@@ -565,6 +565,14 @@ export const LEVEL_002 = {
         GameFactory.grid.solid({ id: 489, x: 15, y: 30, w: 3, h: 3, layout: "groundTopLeftCorner" }),
         GameFactory.grid.solid({ id: 490, x: 13, y: 31, w: 3, h: 2, layout: "groundTopLeftCorner" }),
         GameFactory.grid.solid({ id: 477, x: 448, y: 137, w: 2, h: 2, layout: "groundRightCap" }),
+        GameFactory.grid.solid({ id: 491, x: 495, y: 66, w: 6, h: 1, layout: "bridge004" }),
+        GameFactory.grid.solid({ id: 492, x: 492, y: 61, w: 2, h: 1, layout: "bridge003" }),
+        GameFactory.grid.solid({ id: 493, x: 496, y: 56, w: 4, h: 1, layout: "board" }),
+        GameFactory.grid.solid({ id: 494, x: 483, y: 53, w: 3, h: 1, layout: "bridge001" }),
+        GameFactory.grid.solid({ id: 495, x: 486, y: 53, w: 2, h: 1, layout: "pipeVertical" }),
+        GameFactory.grid.solid({ id: 496, x: 488, y: 53, w: 2, h: 1, layout: "bridge004" }),
+        GameFactory.grid.solid({ id: 497, x: 511, y: 54, w: 8, h: 4, layout: "groundLeftCap" }),
+        GameFactory.grid.solid({ id: 498, x: 515, y: 57, w: 4, h: 4, layout: "groundBottomLeftCorner" }),
     ],
     hackPanels: [
         GameFactory.grid.hackPanel({ id: 1, x: 6, y: 139, activationDuration: 5000, platformIds: [3001, 3002, 3003, 3004, 3005] }),
@@ -1089,7 +1097,6 @@ export const LEVEL_002 = {
         GameFactory.grid.environment.wallBrickVerticalPattern({ x: 5, y: 111 }),
         GameFactory.grid.environment.electronics({ x: 8, y: 120, w: 2, h: 2 }),
         GameFactory.grid.environment.electronics({ x: 5, y: 140, w: 3, h: 1 }),
-        GameFactory.grid.environment.electronics({ x: 7, y: 136, w: 2, h: 1 }),
 
         //wall 002 (fountain)
         GameFactory.grid.environment.wallClean({ x: 34, y: 95, w: 5, h: 10 }),
@@ -1529,6 +1536,25 @@ export const LEVEL_002 = {
         GameFactory.grid.environment.wallSharpLeft({ x: 23, y: 16, h: 7 }),
         GameFactory.grid.environment.wallSharpRight({ x: 29, y: 16, h: 7 }),
         GameFactory.grid.environment.wallClean({ x: 25, y: 16, w: 4, h: 7 }),
+        GameFactory.grid.environment.graffiti({ x: 4, y: 28, text: "jet pack\n", tilt: -6 }),
+        GameFactory.grid.environment.graffiti({ x: 5, y: 137, text: "hack\nyour\nmind\n", tilt: -3 }),
+        GameFactory.grid.environment.graffiti({ x: 35, y: 112, text: "too\nhigh\n", tilt: -6, color: "#722188" }),
+        GameFactory.grid.environment.graffiti({ x: 6, y: 111, text: "state\nof\nmind", tilt: -4 }),
+        GameFactory.grid.environment.graffiti({ x: 1, y: 35, text: "one way", tilt: -4 }),
+        GameFactory.grid.environment.graffiti({ x: 35.5, y: 100, text: "lucy\nin the\nsky", tilt: -4 }),
+        GameFactory.grid.environment.graffiti({ x: 213, y: 136, text: "go with\nthe flow", tilt: -3, fontSize: 14, color: "#722188" }),
+        GameFactory.grid.environment.graffiti({ x: 82, y: 125, text: "swarrrrm", tilt: 4, fontSize: 14 }),
+        GameFactory.grid.environment.graffiti({ x: 131, y: 139, text: "404", tilt: 4, fontSize: 14 }),
+        GameFactory.grid.environment.graffiti({ x: 245, y: 136, text: "all\nthe\nblue", tilt: -2, fontSize: 14 }),
+        GameFactory.grid.environment.graffiti({ x: 278.5, y: 112, text: "the\ntruth\nis\nout\nthere", tilt: -2, fontSize: 15 }),
+        GameFactory.grid.environment.graffiti({ x: 279, y: 129, text: "in\nand\nout", tilt: -2, fontSize: 15 }),
+        GameFactory.grid.environment.graffiti({ x: 342, y: 111, text: "time\nafter\ntime", tilt: -2, fontSize: 11 }),
+        GameFactory.grid.environment.graffiti({ x: 276, y: 137, text: "blank\npages", tilt: 3, fontSize: 13, color: "#722188" }),
+        GameFactory.grid.environment.graffiti({ x: 336, y: 134, text: "none", tilt: 3, fontSize: 13, color: "#722188" }),
+        GameFactory.grid.environment.graffiti({ x: 458.5, y: 139.5, text: "one last  time...", tilt: 3, fontSize: 13, color: "#722188" }),
+        GameFactory.grid.environment.graffiti({ x: 488, y: 133, text: "circuit", fontSize: 13, color: "#722188" }),
+        GameFactory.grid.environment.graffiti({ x: 487, y: 138, text: "shame", fontSize: 12 }),
+        GameFactory.grid.environment.graffiti({ x: 487, y: 127, text: "am i?", tilt: 2, fontSize: 12 }),
     ],
     backgroundItems:[
         // grass and flowers (fountain)
@@ -2198,6 +2224,8 @@ export const LEVEL_002 = {
         GameFactory.grid.environment.terminalDirection({ x: 467, y: 139, direction: "right" }),
         GameFactory.grid.environment.terminalDirection({ x: 479, y: 89, direction: "right" }),
         GameFactory.grid.environment.terminalDirection({ x: 514, y: 119, direction: "up" }),
+        GameFactory.grid.environment.graffiti({ x: 309, y: 137, w: 8, h: 2, text: "anybody?", tilt: 3 }),
+        GameFactory.grid.environment.graffiti({ x: 77, y: 119, w: 8, h: 2, text: "please\ndon't", tilt: 3, fontSize: 14 }),
     ],
     foregroundItems: [
         //flowers and mushrooms (fountain)
@@ -2223,7 +2251,6 @@ export const LEVEL_002 = {
         ...GameFactory.grid.environment.grass({ x: 45, y: 133, w: 3 }),
 
         //wall plants (fountain)
-        GameFactory.grid.environment.wallPlant001({ x: 6, y: 134, w: 2 }),
         GameFactory.grid.environment.wallPlant001({ x: 32, y: 132 }),
         GameFactory.grid.environment.wallPlant001({ x: 9, y: 108 }),
         GameFactory.grid.environment.wallPlant001({ x: 23, y: 111 }),

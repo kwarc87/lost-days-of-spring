@@ -32,12 +32,37 @@ const environmentItemKind = (label, section) => ({
     id: null,
     factoryPath: "GameFactory.grid.environment",
     factoryOwner: GameFactory.grid.environment,
-    factoryNames: Object.keys(GameFactory.grid.environment),
+    // graffiti has its own kind (it needs text fields)
+    factoryNames: Object.keys(GameFactory.grid.environment).filter((name) => name !== "graffiti"),
     fields: [
         { name: "x", input: "number" },
         { name: "y", input: "number" },
         { name: "w", input: "number" },
         { name: "h", input: "number" },
+    ],
+});
+
+// The text is centered in the w x h box and may be larger than it. Keep the box roughly
+// as big as the text, since it also decides when the graffiti is culled off-screen.
+// tilt is in degrees (positive leans right, negative left), fontSize in source pixels,
+// color is any CSS color (e.g. "#e0574f"), opacity 0-1.
+const graffitiKind = (label, section) => ({
+    label,
+    section,
+    id: null,
+    factoryPath: "GameFactory.grid.environment",
+    factoryOwner: GameFactory.grid.environment,
+    factoryNames: ["graffiti"],
+    fields: [
+        { name: "x", input: "number" },
+        { name: "y", input: "number" },
+        { name: "w", input: "number", defaultValue: 8 },
+        { name: "h", input: "number", defaultValue: 2 },
+        { name: "text", input: "textarea" },
+        { name: "tilt", input: "number" },
+        { name: "fontSize", input: "number" },
+        { name: "color", input: "text" },
+        { name: "opacity", input: "number" },
     ],
 });
 
@@ -254,7 +279,9 @@ export const EDITOR_OBJECT_KINDS = {
         ],
     },
     preBackgroundItem: environmentItemKind("Pre-background item", "preBackgroundItems"),
+    graffiti: graffitiKind("Graffiti (pre-background)", "preBackgroundItems"),
     backgroundItem: environmentItemKind("Background item", "backgroundItems"),
+    backgroundGraffiti: graffitiKind("Graffiti (background)", "backgroundItems"),
     foregroundItem: environmentItemKind("Foreground item", "foregroundItems"),
     hackPanel: {
         label: "Hack terminal",

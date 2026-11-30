@@ -1184,6 +1184,22 @@ export const GameFactory = {
             h: 12 * GameFactory.SCALE,
             ...rest,
         }),
+        // Wall scrawl. Use "\n" in text for a new line. The text is centered in the w x h box
+        // and may be larger than it (the box only sets the position and when it is culled).
+        // fontSize is in source pixels (before SCALE); tilt is in degrees (positive leans
+        // clockwise, negative the other way).
+        graffiti: ({ x, y, text = "", ...rest } = {}) => ({
+            x,
+            y,
+            w: 4 * GameFactory.GRID,
+            h: GameFactory.GRID,
+            text,
+            fontSize: 16,
+            tilt: 0,
+            color: "#533794",
+            opacity: 0.85,
+            ...rest,
+        }),
     },
     grid: {
         teleport: ({ id, x, y, targetX, targetY, ...rest } = {}) => ({
@@ -2005,6 +2021,14 @@ export const GameFactory = {
                 GameFactory.environment.poolGround({
                     x: x * GameFactory.GRID,
                     y: y * GameFactory.GRID,
+                    ...rest,
+                }),
+            graffiti: ({ x, y, w, h, ...rest } = {}) =>
+                GameFactory.environment.graffiti({
+                    x: x * GameFactory.GRID,
+                    y: y * GameFactory.GRID,
+                    ...(w !== undefined && { w: w * GameFactory.GRID }),
+                    ...(h !== undefined && { h: h * GameFactory.GRID }),
                     ...rest,
                 }),
         },

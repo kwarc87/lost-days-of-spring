@@ -119,6 +119,12 @@ function createInput(field, initialValue) {
     if (field.input === "select") {
         return createSelect(field.options, true);
     }
+    if (field.input === "textarea") {
+        const textarea = document.createElement("textarea");
+        textarea.rows = 3;
+        textarea.value = initialValue ?? "";
+        return textarea;
+    }
     const input = document.createElement("input");
     if (field.input === "checkbox") {
         input.type = "checkbox";
