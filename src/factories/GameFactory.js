@@ -806,6 +806,26 @@ export const GameFactory = {
             h: 28 * GameFactory.SCALE,
             ...rest,
         }),
+        mushroomBig: ({ x, y, ...rest } = {}) => ({
+            x,
+            y,
+            url: "textures/all-props.png",
+            cordX: 191,
+            cordY: 66,
+            w: 59 * GameFactory.SCALE,
+            h: 78 * GameFactory.SCALE,
+            ...rest,
+        }),
+        mushroom002: ({ x, y, ...rest } = {}) => ({
+            x,
+            y,
+            url: "textures/all-props.png",
+            cordX: 322,
+            cordY: 93,
+            w: 27 * GameFactory.SCALE,
+            h: 52 * GameFactory.SCALE,
+            ...rest,
+        }),
         hills001: ({ x, y, ...rest } = {}) => ({
             x,
             y,
@@ -1789,6 +1809,19 @@ export const GameFactory = {
                 GameFactory.environment.mushroom({
                     x: x * GameFactory.GRID + 2 * GameFactory.SCALE,
                     y: y * GameFactory.GRID - 12 * GameFactory.SCALE,
+                    ...rest,
+                }),
+            // y is the ground line: the stem's bottom edge sits on it.
+            mushroomBig: ({ x, y, ...rest } = {}) =>
+                GameFactory.environment.mushroomBig({
+                    x: x * GameFactory.GRID,
+                    y: y * GameFactory.GRID - 78 * GameFactory.SCALE,
+                    ...rest,
+                }),
+            mushroom002: ({ x, y, ...rest } = {}) =>
+                GameFactory.environment.mushroom002({
+                    x: x * GameFactory.GRID,
+                    y: y * GameFactory.GRID - 52 * GameFactory.SCALE,
                     ...rest,
                 }),
             hills001: ({ x, y, ...rest } = {}) =>
