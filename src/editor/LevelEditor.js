@@ -20,11 +20,14 @@ import { PlayerPhysicsController } from "../systems/PlayerPhysicsController.js";
 import { EditorSceneRenderer } from "./EditorSceneRenderer.js";
 import { EditorPanel } from "./EditorPanel.js";
 import { EditorToggle } from "./EditorToggle.js";
+import { EditorZoom } from "./EditorZoom.js";
 import { EDITOR_OBJECT_KINDS } from "./editorObjectKinds.js";
 import { findFirstFreeId, findIdAfterHighest } from "./levelEntryBuilder.js";
 
 // Served by the dev-server plugin in level-editor-plugin.js (dev only).
 const ADD_ENTRY_ENDPOINT = "/__level-editor/add-entry";
+const FIND_ENTRIES_ENDPOINT = "/__level-editor/find-entries";
+const DELETE_ENTRIES_ENDPOINT = "/__level-editor/delete-entries";
 const UNDO_ENDPOINT = "/__level-editor/undo";
 
 const HIDDEN_WALLS_TOGGLE_KEY = "KeyH";
@@ -52,17 +55,18 @@ const ID_GROUPS = {
     pools: (editor) => [editor.pools],
 };
 
-// Throws with the server's error message when the request fails.
+// Returns the server's JSON answer; throws with the server's error message when the request fails.
 async function postToEditorServer(endpoint, body) {
     const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
     });
+    const data = await response.json();
     if (!response.ok) {
-        const { error } = await response.json();
-        throw new Error(error);
+        throw new Error(data.error);
     }
+    return data;
 }
 
 // Keyboard shortcuts are ignored inside form fields (Ctrl+Z and Backspace edit the text there).
@@ -99,11 +103,16 @@ export class LevelEditor {
             offLabel: "Hidden walls: hidden",
         });
         this.toggles = [this.debugToggle, this.hiddenWallsToggle];
+        this.zoom = new EditorZoom({
+            button: document.getElementById("editor-zoom"),
+            urlParam: "zoom",
+        });
 
         // Read by drawEntity()
         this.mapView = false;
 
         this.cameraController = new CameraController(this.canvas.width, this.canvas.height);
+        this.fitCameraToZoom();
         const playerPhysicsController = new PlayerPhysicsController(PHYSICS);
         this.elevatorController = new ElevatorController();
         this.enemyController = new EnemyController(playerPhysicsController);
@@ -122,6 +131,10 @@ export class LevelEditor {
         this.drag = null; // { startClientX, startClientY, startCameraX, startCameraY }
         this.hoveredTile = null;
         this.selectedTile = null;
+        // Entries of the level file under the selected tile (what "Delete" removes) and their
+        // rectangles, flattened once because the renderer draws them every frame.
+        this.entriesToDelete = [];
+        this.deleteRects = [];
 
         this.loop = this.loop.bind(this);
     }
@@ -176,6 +189,9 @@ export class LevelEditor {
         this.attachMouse();
         this.attachKeyboard();
         this.undoButton.addEventListener("click", () => this.undoLastEntry());
+        this.zoom.button.addEventListener("click", () =>
+            this.zoomTo(this.zoom.getNextScaleForButton(), this.getCanvasCenter())
+        );
         this.updateStatus();
         window.requestAnimationFrame(this.loop);
     }
@@ -208,6 +224,48 @@ export class LevelEditor {
         window.history.replaceState(null, "", url);
     }
 
+    // ====== ZOOM ======
+
+    // Zooming out shows a bigger part of the world on the same 1920x1080 canvas: the renderer
+    // scales the world down (ctx.scale), so the camera's viewport in world pixels grows
+    // (which also keeps culling and clamping correct). The camera snaps to whole screen
+    // pixels (1 / scale world px), so the pixel art does not shimmer while panning.
+    fitCameraToZoom() {
+        const camera = this.cameraController.camera;
+        camera.width = this.canvas.width / this.zoom.scale;
+        camera.height = this.canvas.height / this.zoom.scale;
+        this.cameraController.setSnapStep(1 / this.zoom.scale);
+    }
+
+    getCanvasCenter() {
+        return { x: this.canvas.width / 2, y: this.canvas.height / 2 };
+    }
+
+    // anchor: a canvas point (1920x1080 space) that stays on the same world point.
+    zoomTo(scale, anchor) {
+        if (scale === this.zoom.scale) {
+            return;
+        }
+        const camera = this.cameraController.camera;
+        const anchorWorldX = camera.x + anchor.x / this.zoom.scale;
+        const anchorWorldY = camera.y + anchor.y / this.zoom.scale;
+        this.zoom.setScale(scale);
+        this.fitCameraToZoom();
+        camera.x = anchorWorldX - anchor.x / scale;
+        camera.y = anchorWorldY - anchor.y / scale;
+        this.cameraController.clampCameraToWorld(this.worldSize);
+        this.saveCameraToUrl();
+        this.updateStatus();
+    }
+
+    // Wheel down = zoom out, wheel up = zoom in, around the mouse pointer.
+    handleWheel(e) {
+        e.preventDefault();
+        const { rect, x: scaleX, y: scaleY } = this.getCanvasScale();
+        const anchor = { x: (e.clientX - rect.left) * scaleX, y: (e.clientY - rect.top) * scaleY };
+        this.zoomTo(this.zoom.getScaleAfterSteps(Math.sign(e.deltaY)), anchor);
+    }
+
     // ====== KEYBOARD ======
 
     attachKeyboard() {
@@ -238,6 +296,7 @@ export class LevelEditor {
         window.addEventListener("mousemove", (e) => this.handleMouseMove(e));
         window.addEventListener("mouseup", (e) => this.handleMouseUp(e));
         this.canvas.addEventListener("contextmenu", (e) => this.handleContextMenu(e));
+        this.canvas.addEventListener("wheel", (e) => this.handleWheel(e), { passive: false });
     }
 
     // The canvas is 1920x1080 internally but scaled with CSS, so mouse deltas need scaling.
@@ -253,8 +312,8 @@ export class LevelEditor {
     getTileUnderMouse(e) {
         const { rect, x: scaleX, y: scaleY } = this.getCanvasScale();
         const camera = this.cameraController.camera;
-        const worldX = (e.clientX - rect.left) * scaleX + camera.x;
-        const worldY = (e.clientY - rect.top) * scaleY + camera.y;
+        const worldX = ((e.clientX - rect.left) * scaleX) / this.zoom.scale + camera.x;
+        const worldY = ((e.clientY - rect.top) * scaleY) / this.zoom.scale + camera.y;
         return {
             x: Math.floor(worldX / GameFactory.GRID),
             y: Math.floor(worldY / GameFactory.GRID),
@@ -284,8 +343,11 @@ export class LevelEditor {
         }
         const scale = this.getCanvasScale();
         const camera = this.cameraController.camera;
-        camera.x = this.drag.startCameraX - (e.clientX - this.drag.startClientX) * scale.x;
-        camera.y = this.drag.startCameraY - (e.clientY - this.drag.startClientY) * scale.y;
+        const screenToWorld = 1 / this.zoom.scale;
+        camera.x =
+            this.drag.startCameraX - (e.clientX - this.drag.startClientX) * scale.x * screenToWorld;
+        camera.y =
+            this.drag.startCameraY - (e.clientY - this.drag.startClientY) * scale.y * screenToWorld;
         this.cameraController.clampCameraToWorld(this.worldSize);
     }
 
@@ -300,24 +362,28 @@ export class LevelEditor {
 
     handleContextMenu(e) {
         e.preventDefault();
-        this.selectedTile = this.getTileUnderMouse(e);
+        const tile = this.getTileUnderMouse(e);
+        this.selectedTile = tile;
+        this.setEntriesToDelete([]);
         this.panel.showKindMenu(
-            this.selectedTile,
+            tile,
             EDITOR_OBJECT_KINDS,
             (kindKey) => this.openForm(kindKey),
             () => this.closePanel()
         );
+        this.findEntriesAtTile(tile);
     }
 
     updateStatus() {
         const tile = this.hoveredTile ? `x: ${this.hoveredTile.x}, y: ${this.hoveredTile.y}` : "-";
-        this.status.textContent = `Level ${this.levelId} | tile ${tile} | LMB drag: move map | RMB: add object | Ctrl+Z: undo | ${KEYS_MAP.debugToggle}: debug | ${HIDDEN_WALLS_TOGGLE_KEY.replace("Key", "")}: hidden walls`;
+        this.status.textContent = `Level ${this.levelId} | tile ${tile} | LMB drag: move map | Wheel: zoom | RMB: add/delete object | Ctrl+Z: undo | ${KEYS_MAP.debugToggle}: debug | ${HIDDEN_WALLS_TOGGLE_KEY.replace("Key", "")}: hidden walls`;
     }
 
     // ====== ADDING OBJECTS ======
 
     closePanel() {
         this.selectedTile = null;
+        this.setEntriesToDelete([]);
         this.panel.hide();
     }
 
@@ -342,6 +408,7 @@ export class LevelEditor {
 
     openForm(kindKey) {
         const kind = EDITOR_OBJECT_KINDS[kindKey];
+        this.setEntriesToDelete([]);
         this.panel.showForm(
             kindKey,
             kind,
@@ -369,9 +436,57 @@ export class LevelEditor {
         this.saveCameraToUrl();
     }
 
+    // ====== DELETING OBJECTS ======
+
+    setEntriesToDelete(entries) {
+        this.entriesToDelete = entries;
+        this.deleteRects = entries.flatMap((entry) => entry.rects);
+    }
+
+    // Asks the dev server which entries of the level file occupy the tile; they get
+    // highlighted and listed in the panel. The answer is ignored when another tile was
+    // clicked (or the panel closed) in the meantime.
+    async findEntriesAtTile(tile) {
+        try {
+            const { entries } = await postToEditorServer(FIND_ENTRIES_ENDPOINT, {
+                level: this.levelId,
+                tile,
+            });
+            if (this.selectedTile !== tile) {
+                return;
+            }
+            this.setEntriesToDelete(entries);
+            this.panel.showDeleteSection(entries, () => this.deleteEntries(entries));
+        } catch (error) {
+            if (this.selectedTile === tile) {
+                this.panel.showDeleteError(error.message);
+            }
+        }
+    }
+
+    // Sends back only what the server found (section, line index and its text); the server
+    // checks that the line is still there. Vite reloads the page like after saving.
+    async deleteEntries(entries) {
+        try {
+            await postToEditorServer(DELETE_ENTRIES_ENDPOINT, {
+                level: this.levelId,
+                entries: entries.map(({ section, lineIndex, line }) => ({
+                    section,
+                    lineIndex,
+                    line,
+                })),
+            });
+        } catch (error) {
+            window.alert(`Deleting failed: ${error.message}`);
+            return;
+        }
+        this.saveCameraToUrl();
+    }
+
     // ====== UNDO ======
 
-    // Removes the most recently added entry; Vite reloads the page like after saving.
+    // Reverts the most recent change (added or deleted entries); Vite reloads the page
+    // like after saving.
     async undoLastEntry() {
         try {
             await postToEditorServer(UNDO_ENDPOINT, { level: this.levelId });

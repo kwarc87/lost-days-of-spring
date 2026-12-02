@@ -73,8 +73,18 @@ export const EDITOR_OBJECT_KINDS = {
         id: solidId(1),
         factoryPath: "GameFactory.grid",
         factoryOwner: GameFactory.grid,
-        factoryNames: ["solid", "oneDirection", "ice", "oneDirectionIce", "booster"],
-        fields: [...TILE_RECT_FIELDS, LAYOUT_FIELD, { name: "boostSpeed", input: "number" }],
+        factoryNames: ["solid", "oneDirection", "ice", "oneDirectionIce"],
+        fields: [...TILE_RECT_FIELDS, LAYOUT_FIELD],
+    },
+    booster: {
+        label: "Booster",
+        section: "platforms",
+        id: solidId(1),
+        factoryPath: "GameFactory.grid",
+        factoryOwner: GameFactory.grid,
+        factoryNames: ["booster"],
+        // boostSpeed is the launch speed (factory default 20); the layout is always "booster".
+        fields: [...TILE_RECT_FIELDS, { name: "boostSpeed", input: "number" }],
     },
     hiddenWall: {
         label: "Hidden wall",

@@ -87,13 +87,38 @@
                 font: inherit;
                 cursor: pointer;
             }
+            #editor-panel .editor-note {
+                margin: 0 0 8px;
+                opacity: 0.7;
+            }
+            #editor-panel .editor-delete-list {
+                margin: 0;
+                padding: 0;
+                list-style: none;
+                max-height: 160px;
+                overflow-y: auto;
+                font-size: 12px;
+            }
+            #editor-panel .editor-delete-list li {
+                padding: 2px 0;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            #editor-panel .editor-delete-button {
+                margin-bottom: 16px;
+                background: #a42626;
+                color: #fff;
+                border: 1px solid #ff6b6b;
+            }
         </style>
     </head>
     <body>
         <canvas id="editor" width="1920" height="1080"></canvas>
         <div id="editor-status"></div>
         <div id="editor-toolbar">
-            <button id="editor-undo" type="button">Undo last add</button>
+            <button id="editor-undo" type="button">Undo last change</button>
+            <button id="editor-zoom" type="button"></button>
             <button id="editor-debug" type="button"></button>
             <button id="editor-hidden-walls" type="button"></button>
         </div>

@@ -57,13 +57,13 @@ function drawTeleports(ctx, teleports) {
     ctx.restore();
 }
 
-function drawTileHighlight(ctx, tile, color) {
+function drawTileHighlight(ctx, tile, color, lineWidth) {
     if (!tile) {
         return;
     }
     ctx.save();
     ctx.strokeStyle = color;
-    ctx.lineWidth = 4;
+    ctx.lineWidth = lineWidth;
     ctx.strokeRect(
         tile.x * GameFactory.GRID,
         tile.y * GameFactory.GRID,
@@ -73,14 +73,34 @@ function drawTileHighlight(ctx, tile, color) {
     ctx.restore();
 }
 
+function drawDeleteTargets(ctx, rects, lineWidth) {
+    if (rects.length === 0) {
+        return;
+    }
+    ctx.save();
+    ctx.fillStyle = "rgba(255, 50, 50, 0.3)";
+    ctx.strokeStyle = "rgba(255, 70, 70, 0.95)";
+    ctx.lineWidth = lineWidth;
+    for (const { x, y, w, h } of rects) {
+        ctx.fillRect(x, y, w, h);
+        ctx.strokeRect(x, y, w, h);
+    }
+    ctx.restore();
+}
+
 export const EditorSceneRenderer = {
     draw(ctx, editor, now) {
         const camera = editor.cameraController.camera;
+        const zoom = editor.zoom.scale;
+        // Marker lines keep the same on-screen thickness at every zoom
+        const markerWidth = 4 / zoom;
 
         ctx.clearRect(0, 0, editor.canvas.width, editor.canvas.height);
         ctx.save();
 
+        // The background fills the screen, so it is drawn before the zoom is applied
         DefaultWorldRenderer.drawBackground(ctx, editor.canvas, camera, editor.background);
+        ctx.scale(zoom, zoom);
         ctx.translate(-camera.x, -camera.y);
 
         drawLayers(ctx, editor, LAYERS_BELOW_PLAYER, now);
@@ -91,9 +111,11 @@ export const EditorSceneRenderer = {
         if (editor.showDebug) {
             DebugGridRenderer.draw(ctx, camera, editor.worldSize);
             drawTeleports(ctx, editor.teleportController.getTeleports());
-            drawTileHighlight(ctx, editor.hoveredTile, "rgba(255, 255, 255, 0.6)");
+            drawTileHighlight(ctx, editor.hoveredTile, "rgba(255, 255, 255, 0.6)", markerWidth);
         }
-        drawTileHighlight(ctx, editor.selectedTile, "yellow");
+        // Objects that "Delete" would remove (also in preview mode)
+        drawDeleteTargets(ctx, editor.deleteRects, markerWidth * 0.75);
+        drawTileHighlight(ctx, editor.selectedTile, "yellow", markerWidth);
 
         ctx.restore();
     },

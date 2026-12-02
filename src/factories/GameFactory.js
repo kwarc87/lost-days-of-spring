@@ -1227,7 +1227,7 @@ export const GameFactory = {
             x: x * GameFactory.GRID,
             y: y * GameFactory.GRID,
             w: 128,
-            h: 240,
+            h: 256,
             targetX: targetX * GameFactory.GRID,
             targetY: targetY * GameFactory.GRID,
             delay: 200,

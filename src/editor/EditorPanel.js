@@ -1,14 +1,17 @@
 // Form fields prefilled from the clicked tile, and which tile axis each one takes.
 const TILE_PROP_AXIS = { x: "x", y: "y", startX: "x", startY: "y", targetX: "x", targetY: "y" };
 
-// Right-side DOM panel: first a menu with object kinds, then a small properties form.
+// Right-side DOM panel: first a menu with object kinds (and the objects that can be deleted
+// on the clicked tile), then a small properties form.
 // Knows nothing about the level or saving – it only reports what the user picked/entered.
 export class EditorPanel {
     constructor(element) {
         this.element = element;
+        this.deleteSlot = null;
     }
 
     hide() {
+        this.deleteSlot = null;
         this.element.hidden = true;
         this.element.replaceChildren();
     }
@@ -16,6 +19,7 @@ export class EditorPanel {
     show(title, ...children) {
         const heading = document.createElement("h2");
         heading.textContent = title;
+        this.deleteSlot = null;
         this.element.replaceChildren(heading, ...children);
         this.element.hidden = false;
     }
@@ -24,11 +28,42 @@ export class EditorPanel {
         const buttons = Object.entries(kinds).map(([kindKey, kind]) =>
             createButton(kind.label, () => onPick(kindKey))
         );
+        // Filled in later, when the server tells what is on the tile (see showDeleteSection)
+        const deleteSlot = document.createElement("div");
         this.show(
             `Add at x: ${tile.x}, y: ${tile.y}`,
+            deleteSlot,
             ...buttons,
             createButton("Cancel", onCancel)
         );
+        this.deleteSlot = deleteSlot;
+    }
+
+    // Lists the entries under the tile with one button that deletes them all. Does nothing
+    // when the kind menu is no longer shown (e.g. a form was opened in the meantime).
+    showDeleteSection(entries, onDelete) {
+        if (!this.deleteSlot) {
+            return;
+        }
+        if (entries.length === 0) {
+            this.deleteSlot.replaceChildren(createNote("Nothing to delete on this tile"));
+            return;
+        }
+        const list = document.createElement("ul");
+        list.className = "editor-delete-list";
+        for (const { section, line } of entries) {
+            const item = document.createElement("li");
+            item.textContent = `${section}: ${line}`;
+            item.title = item.textContent;
+            list.append(item);
+        }
+        const deleteButton = createButton(`Delete ${entries.length} on this tile`, onDelete);
+        deleteButton.classList.add("editor-delete-button");
+        this.deleteSlot.replaceChildren(list, deleteButton);
+    }
+
+    showDeleteError(message) {
+        this.deleteSlot?.replaceChildren(createNote(`Cannot look for objects: ${message}`));
     }
 
     // onSave receives { factoryName, props } where props holds only the filled-in fields.
@@ -92,6 +127,13 @@ function createButton(label, onClick) {
     button.textContent = label;
     button.addEventListener("click", onClick);
     return button;
+}
+
+function createNote(text) {
+    const note = document.createElement("p");
+    note.className = "editor-note";
+    note.textContent = text;
+    return note;
 }
 
 function createRow(label, control) {

@@ -4,18 +4,31 @@ import path from "node:path";
 // Dev-only Vite plugin used by the level editor (editor.html). The browser cannot write
 // files, so the editor POSTs the new object as plain data here; this plugin validates it,
 // builds one line of level code and inserts it at the end of the right section of
-// src/levels/levelXXX.js. It also keeps the undo history.
+// src/levels/levelXXX.js. It can also find the entries under a tile and delete them, and
+// it keeps the undo history.
 //
 // Security: only requests from the editor page on this computer are accepted (see
 // assertTrustedRequest), and the client never sends code – only values that are
 // checked against EDITOR_OBJECT_KINDS, so nothing executable can end up in a level file.
+// Finding entries evaluates lines that are already in the level file (see evaluateEntryLine),
+// never anything from the request.
 
 const ADD_ENTRY_ENDPOINT = "/__level-editor/add-entry";
+const FIND_ENTRIES_ENDPOINT = "/__level-editor/find-entries";
+const DELETE_ENTRIES_ENDPOINT = "/__level-editor/delete-entries";
 const UNDO_ENDPOINT = "/__level-editor/undo";
 
 // The same modules the editor uses, loaded through Vite so they always match the client.
 const OBJECT_KINDS_MODULE = "/src/editor/editorObjectKinds.js";
 const ENTRY_BUILDER_MODULE = "/src/editor/levelEntryBuilder.js";
+const HIT_TEST_MODULE = "/src/editor/editorHitTest.js";
+// What the level files use inside their entries
+const FACTORY_MODULE = "/src/factories/GameFactory.js";
+const MESSAGES_MODULE = "/src/messages.js";
+
+// One entry = one line with a single factory call, optionally spread: the only shape the
+// editor adds, and the only one it can find and delete.
+const ENTRY_LINE_PATTERN = /^(\.\.\.)?GameFactory\.[\w.]+\(.*\),?$/;
 
 const LOOPBACK_ADDRESSES = new Set(["127.0.0.1", "::1", "::ffff:127.0.0.1"]);
 const LOOPBACK_HOSTNAMES = new Set(["localhost", "127.0.0.1", "[::1]"]);
@@ -109,6 +122,102 @@ export function removeEntryFromSection(source, section, entryLine) {
         }
     }
     throw new Error(`Entry not found in "${section}" (edited by hand?): ${entryLine}`);
+}
+
+// Inserts removed lines back at the positions they had (indexes are ascending, so every
+// insert lands where the line originally was).
+export function restoreLines(source, removedLines) {
+    const eol = source.includes("\r\n") ? "\r\n" : "\n";
+    const lines = source.split(eol);
+    for (const { index, line } of removedLines) {
+        lines.splice(Math.min(index, lines.length), 0, line);
+    }
+    return lines.join(eol);
+}
+
+function getEntryCode(line) {
+    return stripLineComment(line).trim();
+}
+
+// Runs one entry line of the level file and returns the objects it creates, or null when
+// it cannot be evaluated. The code comes from the level file itself (the same code the game
+// runs), and only lines matching ENTRY_LINE_PATTERN get here.
+function evaluateEntryLine(code, { GameFactory, MESSAGES }) {
+    try {
+        return new Function("GameFactory", "MESSAGES", `return [${code}];`)(GameFactory, MESSAGES);
+    } catch {
+        return null;
+    }
+}
+
+// Section names the editor can edit (the unique `section` values of the kinds table).
+function getEditableSections(kinds) {
+    return [...new Set(Object.values(kinds).map((kind) => kind.section))];
+}
+
+// Absent sections (e.g. a level without hack panels) are simply skipped.
+function findSectionOrNull(source, section) {
+    try {
+        return findSection(source, section);
+    } catch {
+        return null;
+    }
+}
+
+// Entries whose objects overlap the tile: { section, lineIndex, line, rects }.
+export function findEntriesAtTile(source, sections, tile, { evaluationContext, hitTest }) {
+    const entries = [];
+    for (const section of sections) {
+        const found = findSectionOrNull(source, section);
+        if (!found) {
+            continue;
+        }
+        const { lines, sectionStart, sectionEnd } = found;
+        for (let lineIndex = sectionStart + 1; lineIndex < sectionEnd; lineIndex++) {
+            const code = getEntryCode(lines[lineIndex]);
+            if (!ENTRY_LINE_PATTERN.test(code)) {
+                continue;
+            }
+            const objects = evaluateEntryLine(code, evaluationContext);
+            if (!objects) {
+                continue;
+            }
+            const rects = hitTest.getEntryRects(section, objects);
+            if (hitTest.isTileHit(rects, tile, evaluationContext.GameFactory.GRID)) {
+                entries.push({ section, lineIndex, line: lines[lineIndex].trim(), rects });
+            }
+        }
+    }
+    return entries;
+}
+
+// The client sends back what the server found earlier ({ section, lineIndex, line }); an entry
+// is only removed when that exact line is still there, so a stale request cannot delete
+// anything else. Returns the new source and the removed lines (ascending, for undo).
+export function removeEntries(source, sections, entries) {
+    const eol = source.includes("\r\n") ? "\r\n" : "\n";
+    const lines = source.split(eol);
+    const indexes = new Set();
+    for (const { section, lineIndex, line } of entries) {
+        const found = sections.includes(section) ? findSectionOrNull(source, section) : null;
+        const inSection = found && lineIndex > found.sectionStart && lineIndex < found.sectionEnd;
+        if (
+            !inSection ||
+            !Number.isInteger(lineIndex) ||
+            lines[lineIndex].trim() !== line ||
+            !ENTRY_LINE_PATTERN.test(getEntryCode(lines[lineIndex]))
+        ) {
+            throw new Error("The level file changed since the entries were found, try again");
+        }
+        indexes.add(lineIndex);
+    }
+    const removed = [...indexes]
+        .sort((a, b) => a - b)
+        .map((index) => ({ index, line: lines[index] }));
+    for (const { index } of [...removed].reverse()) {
+        lines.splice(index, 1);
+    }
+    return { source: lines.join(eol), removed };
 }
 
 class HttpError extends Error {
@@ -221,16 +330,23 @@ function updateFile(filePath, update) {
 }
 
 export function levelEditorPlugin() {
-    // Undo history per level file: what was added, not file snapshots (Command pattern),
+    // Undo history per level file: what was changed, not file snapshots (Command pattern),
     // so manual edits made in the meantime survive an undo. Lives only in dev-server memory,
     // so a server restart clears it.
-    const undoStacks = new Map(); // filePath -> [{ section, entryLine }]
+    // Operations: { type: "add", section, entryLine } or { type: "delete", removed }.
+    const undoStacks = new Map(); // filePath -> [operation]
 
     const getUndoStack = (filePath) => {
         if (!undoStacks.has(filePath)) {
             undoStacks.set(filePath, []);
         }
         return undoStacks.get(filePath);
+    };
+
+    // How to revert each operation type (Strategy: picked by operation.type)
+    const UNDO_ACTIONS = {
+        add: (source, { section, entryLine }) => removeEntryFromSection(source, section, entryLine),
+        delete: (source, { removed }) => restoreLines(source, removed),
     };
 
     return {
@@ -247,21 +363,59 @@ export function levelEditorPlugin() {
                 updateFile(filePath, (source) =>
                     insertEntryIntoSection(source, section, entryLine)
                 );
-                getUndoStack(filePath).push({ section, entryLine });
+                getUndoStack(filePath).push({ type: "add", section, entryLine });
+                return { ok: true };
+            });
+
+            usePostEndpoint(server, FIND_ENTRIES_ENDPOINT, async (request) => {
+                const { x, y } = request.tile ?? {};
+                if (!Number.isInteger(x) || !Number.isInteger(y)) {
+                    throw new Error("tile must have integer x and y");
+                }
+                const { EDITOR_OBJECT_KINDS } = await server.ssrLoadModule(OBJECT_KINDS_MODULE);
+                const hitTest = await server.ssrLoadModule(HIT_TEST_MODULE);
+                const { GameFactory } = await server.ssrLoadModule(FACTORY_MODULE);
+                const { MESSAGES } = await server.ssrLoadModule(MESSAGES_MODULE);
+                const filePath = getLevelFilePath(server.config.root, request.level);
+                const entries = findEntriesAtTile(
+                    fs.readFileSync(filePath, "utf8"),
+                    getEditableSections(EDITOR_OBJECT_KINDS),
+                    { x, y },
+                    { evaluationContext: { GameFactory, MESSAGES }, hitTest }
+                );
+                return { entries };
+            });
+
+            usePostEndpoint(server, DELETE_ENTRIES_ENDPOINT, async (request) => {
+                if (!Array.isArray(request.entries) || request.entries.length === 0) {
+                    throw new Error("entries must be a non-empty list");
+                }
+                const { EDITOR_OBJECT_KINDS } = await server.ssrLoadModule(OBJECT_KINDS_MODULE);
+                const filePath = getLevelFilePath(server.config.root, request.level);
+                let removed;
+                updateFile(filePath, (source) => {
+                    const result = removeEntries(
+                        source,
+                        getEditableSections(EDITOR_OBJECT_KINDS),
+                        request.entries
+                    );
+                    removed = result.removed;
+                    return result.source;
+                });
+                getUndoStack(filePath).push({ type: "delete", removed });
                 return { ok: true };
             });
 
             usePostEndpoint(server, UNDO_ENDPOINT, (request) => {
                 const filePath = getLevelFilePath(server.config.root, request.level);
-                const lastEntry = getUndoStack(filePath).pop();
-                if (!lastEntry) {
+                const lastOperation = getUndoStack(filePath).pop();
+                if (!lastOperation) {
                     throw new Error("Nothing to undo");
                 }
-                const { section, entryLine } = lastEntry;
                 updateFile(filePath, (source) =>
-                    removeEntryFromSection(source, section, entryLine)
+                    UNDO_ACTIONS[lastOperation.type](source, lastOperation)
                 );
-                return { ok: true, removed: entryLine };
+                return { ok: true };
             });
         },
     };
