@@ -11,6 +11,7 @@ export const KEYS_MAP = {
     map: "KeyM",
     escape: "Escape",
     enter: "Enter",
+    restartLevel: "KeyR",
     debugToggle: "Backspace",
     fullscreen: "KeyF",
     hack: "ArrowUp",

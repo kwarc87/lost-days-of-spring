@@ -1460,9 +1460,9 @@ export const LEVEL_001 = {
         GameFactory.grid.slime({ id: 39, startX: 239, targetX: 339, startY: 21, targetY: 21, speed: 8, health: 100, mainColor: "#e61b09", secondaryColor: "#fff" }),
         GameFactory.grid.slime({ id: 40, startX: 239, targetX: 339, startY: 21, targetY: 21, speed: 4, health: 20, mainColor: "#6d5ad9", secondaryColor: "#fa9bdd" }),
 
-        GameFactory.grid.slime({ id: 41, startX: 239, targetX: 264, startY: 17, targetY: 17, speed: 8, health: 100, mainColor: "#e61b09", secondaryColor: "#fff" }),
-        GameFactory.grid.slime({ id: 42, startX: 266, targetX: 306, startY: 17, targetY: 17, speed: 5, health: 50, mainColor: "#e2de00", secondaryColor: "#fa9bdd" }),
-        GameFactory.grid.slime({ id: 43, startX: 266, targetX: 306, startY: 17, targetY: 17, speed: 7, health: 75, mainColor: "#bd067b", secondaryColor: "#3d83b3" }),
+        GameFactory.grid.slime({ id: 41, startX: 239, targetX: 265, startY: 17, targetY: 17, speed: 8, health: 100, mainColor: "#e61b09", secondaryColor: "#fff" }),
+        GameFactory.grid.slime({ id: 42, startX: 267, targetX: 307, startY: 17, targetY: 17, speed: 5, health: 50, mainColor: "#e2de00", secondaryColor: "#fa9bdd" }),
+        GameFactory.grid.slime({ id: 43, startX: 267, targetX: 307, startY: 17, targetY: 17, speed: 7, health: 75, mainColor: "#bd067b", secondaryColor: "#3d83b3" }),
         GameFactory.grid.slime({ id: 44, startX: 309, targetX: 339, startY: 17, targetY: 17, speed: 4, health: 20, mainColor: "#6d5ad9", secondaryColor: "#fa9bdd" }),
         GameFactory.grid.slime({ id: 45, startX: 309, targetX: 339, startY: 17, targetY: 17, speed: 5, health: 50, mainColor: "#e2de00", secondaryColor: "#fa9bdd" }),
         GameFactory.grid.slime({ id: 46, startX: 309, targetX: 339, startY: 17, targetY: 17, speed: 2.5, health: 15, mainColor: "#fa9bdd", secondaryColor: "#3d83b3" }),

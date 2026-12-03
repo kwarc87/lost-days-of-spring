@@ -43,10 +43,30 @@ export class ProgressManager {
             },
             enemies: { defeated: stats.enemiesDefeated, total: stats.currentLevelEnemiesCount },
         };
+        // Remember the state the level started with so it can be replayed later. Only story
+        // progress knows it: a level played outside the story order has no start loadout.
+        if (levelId === this.progress.currentLevelId) {
+            this.progress.completedLevels[levelId].startLoadout = structuredClone(
+                this.progress.loadout
+            );
+        }
         if (nextLevelId !== null) {
             this.progress.currentLevelId = nextLevelId;
             this.progress.loadout = structuredClone(nextLevelLoadout);
         }
+        ProgressStorage.save(this.progress);
+    }
+
+    // Moves the story back to the start of an already completed level, with the same loadout
+    // the player had when first entering it. Does nothing when that start state is unknown
+    // (level played outside the story order, or completed in an older save).
+    restartCompletedLevel(levelId) {
+        const record = this.progress.completedLevels[levelId];
+        if (!record || !("startLoadout" in record)) {
+            return;
+        }
+        this.progress.currentLevelId = levelId;
+        this.progress.loadout = structuredClone(record.startLoadout);
         ProgressStorage.save(this.progress);
     }
 

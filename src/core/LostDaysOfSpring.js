@@ -467,6 +467,12 @@ export class LostDaysOfSpring {
         this.loadLevelNextTick(this.progressManager.getCurrentLevelId());
     }
 
+    // Replays the completed level from scratch with the loadout it was first entered with.
+    restartCompletedLevel() {
+        this.progressManager.restartCompletedLevel(this.currentLevelId);
+        this.loadLevelNextTick(this.currentLevelId);
+    }
+
     // Defer level load to the start of the next update tick to avoid
     // mutating game state mid-loop (enemies, collectibles, bullets, etc.).
     loadLevelNextTick(levelId) {
@@ -494,6 +500,10 @@ export class LostDaysOfSpring {
                 this.resetGame();
                 return;
             }
+        }
+        if (this.levelComplete && this.inputController.isDown("restartLevel")) {
+            this.restartCompletedLevel();
+            return;
         }
 
         // Freeze game logic while level-complete or game-over screen is shown
