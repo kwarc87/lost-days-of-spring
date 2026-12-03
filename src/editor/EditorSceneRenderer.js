@@ -3,6 +3,12 @@ import { drawEntity } from "../renderers/EntityRenderPipeline.js";
 import { DefaultWorldRenderer } from "../renderers/WorldRenderers.js";
 import { GameFactory } from "../factories/GameFactory.js";
 
+const NO_ITEMS = [];
+
+function collectibles(editor, items) {
+    return editor.collectiblesToggle.isOn ? items : NO_ITEMS;
+}
+
 // Same world draw order as SceneRenderer (without UI, bullets and the map view).
 // Keep both in sync when a new entity type is added to the game.
 const LAYERS_BELOW_PLAYER = [
@@ -13,20 +19,27 @@ const LAYERS_BELOW_PLAYER = [
     ["temporaryPlatform", (editor) => editor.temporaryPlatformController.getTemporaryPlatforms()],
     ["envBackground", (editor) => editor.backgroundItems],
     ["hackPanel", (editor) => editor.hackPanelController.getHackPanels()],
-    ["coin", (editor) => editor.collectibleController.getCoins()],
-    ["splinter", (editor) => editor.collectibleController.getSplinters()],
-    ["artifact", (editor) => editor.collectibleController.getArtifacts()],
-    ["heart", (editor) => editor.collectibleController.getHearts()],
-    ["heartContainer", (editor) => editor.collectibleController.getHeartContainers()],
-    ["weaponUpgrade", (editor) => editor.collectibleController.getWeaponUpgrades()],
-    ["jetPack", (editor) => editor.collectibleController.getJetPacks()],
-    ["enemy", (editor) => editor.enemyController.getEnemies()],
+    ["coin", (editor) => collectibles(editor, editor.collectibleController.getCoins())],
+    ["splinter", (editor) => collectibles(editor, editor.collectibleController.getSplinters())],
+    ["artifact", (editor) => collectibles(editor, editor.collectibleController.getArtifacts())],
+    ["heart", (editor) => collectibles(editor, editor.collectibleController.getHearts())],
+    [
+        "heartContainer",
+        (editor) => collectibles(editor, editor.collectibleController.getHeartContainers()),
+    ],
+    [
+        "weaponUpgrade",
+        (editor) => collectibles(editor, editor.collectibleController.getWeaponUpgrades()),
+    ],
+    ["jetPack", (editor) => collectibles(editor, editor.collectibleController.getJetPacks())],
+    [
+        "enemy",
+        (editor) => (editor.enemiesToggle.isOn ? editor.enemyController.getEnemies() : NO_ITEMS),
+    ],
     ["elevator", (editor) => editor.elevatorController.getElevators()],
     ["spike", (editor) => editor.combatController.getSpikes()],
     ["cannon", (editor) => editor.combatController.getCannons()],
 ];
-
-const NO_ITEMS = [];
 
 const LAYERS_ABOVE_PLAYER = [
     ["checkpoint", (editor) => editor.checkpointManager.checkpoints],

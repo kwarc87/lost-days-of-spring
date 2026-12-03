@@ -31,6 +31,8 @@ const DELETE_ENTRIES_ENDPOINT = "/__level-editor/delete-entries";
 const UNDO_ENDPOINT = "/__level-editor/undo";
 
 const HIDDEN_WALLS_TOGGLE_KEY = "KeyH";
+const COLLECTIBLES_TOGGLE_KEY = "KeyC";
+const ENEMIES_TOGGLE_KEY = "KeyE";
 
 // Each id group lists the loaded objects whose ids a new object must not collide with
 // (the `id.group` of a kind in editorObjectKinds.js).
@@ -102,7 +104,27 @@ export class LevelEditor {
             onLabel: "Hidden walls: shown",
             offLabel: "Hidden walls: hidden",
         });
-        this.toggles = [this.debugToggle, this.hiddenWallsToggle];
+        // Hiding only affects drawing; hidden objects can still be deleted via right click.
+        this.collectiblesToggle = new EditorToggle({
+            button: document.getElementById("editor-collectibles"),
+            urlParam: "collectibles",
+            key: COLLECTIBLES_TOGGLE_KEY,
+            onLabel: "Collectibles: shown",
+            offLabel: "Collectibles: hidden",
+        });
+        this.enemiesToggle = new EditorToggle({
+            button: document.getElementById("editor-enemies"),
+            urlParam: "enemies",
+            key: ENEMIES_TOGGLE_KEY,
+            onLabel: "Enemies: shown",
+            offLabel: "Enemies: hidden",
+        });
+        this.toggles = [
+            this.debugToggle,
+            this.hiddenWallsToggle,
+            this.collectiblesToggle,
+            this.enemiesToggle,
+        ];
         this.zoom = new EditorZoom({
             button: document.getElementById("editor-zoom"),
             urlParam: "zoom",
@@ -376,7 +398,7 @@ export class LevelEditor {
 
     updateStatus() {
         const tile = this.hoveredTile ? `x: ${this.hoveredTile.x}, y: ${this.hoveredTile.y}` : "-";
-        this.status.textContent = `Level ${this.levelId} | tile ${tile} | LMB drag: move map | Wheel: zoom | RMB: add/delete object | Ctrl+Z: undo | ${KEYS_MAP.debugToggle}: debug | ${HIDDEN_WALLS_TOGGLE_KEY.replace("Key", "")}: hidden walls`;
+        this.status.textContent = `Level ${this.levelId} | tile ${tile} | LMB drag: move map | Wheel: zoom | RMB: add/delete object | Ctrl+Z: undo | ${KEYS_MAP.debugToggle}: debug | ${HIDDEN_WALLS_TOGGLE_KEY.replace("Key", "")}: hidden walls | ${COLLECTIBLES_TOGGLE_KEY.replace("Key", "")}: collectibles | ${ENEMIES_TOGGLE_KEY.replace("Key", "")}: enemies`;
     }
 
     // ====== ADDING OBJECTS ======
