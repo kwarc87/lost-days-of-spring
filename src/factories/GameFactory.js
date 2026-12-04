@@ -494,14 +494,23 @@ export const GameFactory = {
         collected: false,
         ...rest,
     }),
-    artifact: ({ id, x, y, cordX = 0, cordY = 0, message, ...rest } = {}) => {
+    artifact: ({
+        id,
+        x,
+        y,
+        url = "textures/icons.png",
+        cordX = 0,
+        cordY = 0,
+        message,
+        ...rest
+    } = {}) => {
         const base = GameFactory.collectible({
             id,
             x,
             y,
             w: 64,
             h: 64,
-            url: "textures/icons.png",
+            url,
             cordX: cordX * 16,
             cordY: cordY * 16,
             ...rest,
@@ -796,6 +805,15 @@ export const GameFactory = {
         }),
         terminal: ({ x, y, ...rest } = {}) =>
             GameFactory.environment.terminalDirection({ x, y, ...rest }),
+        // Purely visual platform tiles (no collision). Used in foregroundItems to cover
+        // things such as an elevator with a platform look.
+        groundCover: ({ x, y, w, h, layout = "groundTopCap" } = {}) => ({
+            x,
+            y,
+            w,
+            h,
+            layout,
+        }),
         mushroom: ({ x, y, ...rest } = {}) => ({
             x,
             y,
@@ -1558,11 +1576,12 @@ export const GameFactory = {
                 h: 48,
                 ...rest,
             }),
-        artifact: ({ id, x, y, cordX, cordY, message, ...rest } = {}) =>
+        artifact: ({ id, x, y, url, cordX, cordY, message, ...rest } = {}) =>
             GameFactory.artifact({
                 id,
                 x: x * GameFactory.GRID,
                 y: y * GameFactory.GRID,
+                url,
                 cordX,
                 cordY,
                 ...(message && typeof message === "object"
@@ -1804,6 +1823,14 @@ export const GameFactory = {
                     x: x * GameFactory.GRID,
                     y: y * GameFactory.GRID,
                     ...rest,
+                }),
+            groundCover: ({ x, y, w, h, layout } = {}) =>
+                GameFactory.environment.groundCover({
+                    x: x * GameFactory.GRID,
+                    y: y * GameFactory.GRID,
+                    w: w * GameFactory.GRID,
+                    h: h * GameFactory.GRID,
+                    layout,
                 }),
             mushroom: ({ x, y, ...rest } = {}) =>
                 GameFactory.environment.mushroom({
@@ -2087,7 +2114,7 @@ function withTileArea(createItem) {
 }
 
 // These already handle w/h themselves (wallClean, grass) or return something else than one item.
-const TILE_AREA_EXCLUDED = new Set(["teleport", "wallClean", "grass"]);
+const TILE_AREA_EXCLUDED = new Set(["teleport", "wallClean", "grass", "groundCover"]);
 for (const [name, createItem] of Object.entries(GameFactory.grid.environment)) {
     if (!TILE_AREA_EXCLUDED.has(name)) {
         GameFactory.grid.environment[name] = withTileArea(createItem);

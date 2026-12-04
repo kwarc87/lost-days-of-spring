@@ -345,7 +345,7 @@ export const DefaultCollectibleRenderer = {
         collectible,
         { debug: showDebug = false, now = performance.now() } = {}
     ) => {
-        const img = getImg("textures/icons.png");
+        const img = getImg(collectible.url ?? "textures/icons.png");
         const sx = collectible.cordX ?? 0;
         const sy = collectible.cordY ?? 0;
         const sw = 16;

@@ -26,14 +26,19 @@ const TILE_RECT_FIELDS = [
 
 const LAYOUT_FIELD = { name: "layout", input: "select", options: PLATFORM_LAYOUTS };
 
+// Not offered as plain environment items: groundCover has its own kind (it needs a layout)
+// and graffiti has its own kind (it needs text fields).
+const SEPARATE_ENVIRONMENT_FACTORIES = ["graffiti", "groundCover"];
+
 const environmentItemKind = (label, section) => ({
     label,
     section,
     id: null,
     factoryPath: "GameFactory.grid.environment",
     factoryOwner: GameFactory.grid.environment,
-    // graffiti has its own kind (it needs text fields)
-    factoryNames: Object.keys(GameFactory.grid.environment).filter((name) => name !== "graffiti"),
+    factoryNames: Object.keys(GameFactory.grid.environment).filter(
+        (name) => !SEPARATE_ENVIRONMENT_FACTORIES.includes(name)
+    ),
     fields: [
         { name: "x", input: "number" },
         { name: "y", input: "number" },
@@ -176,7 +181,13 @@ export const EDITOR_OBJECT_KINDS = {
         fields: [
             { name: "x", input: "number" },
             { name: "y", input: "number" },
-            // Icon position in textures/icons.png, in 16 px tiles
+            // Icon set; "(default)" keeps textures/icons.png
+            {
+                name: "url",
+                input: "select",
+                options: ["textures/icons-sf.png", "textures/icons-sf-2.png"],
+            },
+            // Icon position in the icon set, in 16 px tiles
             { name: "cordX", input: "number", defaultValue: 0 },
             { name: "cordY", input: "number", defaultValue: 0 },
         ],
@@ -293,6 +304,16 @@ export const EDITOR_OBJECT_KINDS = {
     backgroundItem: environmentItemKind("Background item", "backgroundItems"),
     backgroundGraffiti: graffitiKind("Graffiti (background)", "backgroundItems"),
     foregroundItem: environmentItemKind("Foreground item", "foregroundItems"),
+    // Visual-only platform tiles drawn above everything (e.g. to hide an elevator)
+    foregroundGroundCover: {
+        label: "Foreground ground cover",
+        section: "foregroundItems",
+        id: null,
+        factoryPath: "GameFactory.grid.environment",
+        factoryOwner: GameFactory.grid.environment,
+        factoryNames: ["groundCover"],
+        fields: [...TILE_RECT_FIELDS, LAYOUT_FIELD],
+    },
     hackPanel: {
         label: "Hack terminal",
         section: "hackPanels",
@@ -320,7 +341,11 @@ export const EDITOR_OBJECT_KINDS = {
         fields: [
             { name: "x", input: "number" },
             { name: "y", input: "number" },
-            { name: "direction", input: "select", options: ["up", "down", "left", "right"] },
+            {
+                name: "direction",
+                input: "select",
+                options: ["up", "down", "left", "right", "noise"],
+            },
         ],
     },
 };

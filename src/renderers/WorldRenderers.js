@@ -1,6 +1,7 @@
 ﻿import { GameFactory } from "../factories/GameFactory.js";
 import { getImg } from "../utils/imgCache.js";
 import { GraffitiRenderer } from "./GraffitiRenderer.js";
+import { DefaultPlatformRenderer } from "./PlatformRenderers.js";
 
 // Draws an image scaled to canvas height, tiled horizontally with parallax.
 function drawLayer(ctx, img, cw, ch, cameraX, parallax) {
@@ -59,7 +60,49 @@ const TERMINAL_ARROWS = {
     ],
 };
 
-function drawTerminalArrow(ctx, item) {
+const TERMINAL_NOISE_COLS = 8;
+const TERMINAL_NOISE_ROWS = 7;
+const TERMINAL_NOISE_FRAME_MS = 70;
+// Dim to bright; picked per pixel, so the screen looks like a "no signal" static.
+const TERMINAL_NOISE_COLORS = ["#1d4a2a", "#3f8f52", TERMINAL_ARROW_COLOR, "#d8f5e0"];
+
+// Cheap integer hash -> 0..1. Deterministic per (frame, cell, seed), so no per-frame
+// allocations and no flicker faster than the noise frame rate.
+function noiseHash(frame, cell, seed) {
+    let h =
+        Math.imul(frame, 374761393) ^ Math.imul(cell + 1, 668265263) ^ Math.imul(seed, 2246822519);
+    h = Math.imul(h ^ (h >>> 13), 1274126177);
+    return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+}
+
+function drawTerminalNoise(ctx, item, now) {
+    const baseX = Math.round(item.x) + TERMINAL_ARROW_OFFSET_X;
+    const baseY = Math.round(item.y) + TERMINAL_ARROW_OFFSET_Y;
+    const px = TERMINAL_ARROW_PX;
+    const frame = Math.floor(now / TERMINAL_NOISE_FRAME_MS);
+    const seed = Math.round(item.x + item.y);
+    for (let row = 0; row < TERMINAL_NOISE_ROWS; row++) {
+        for (let col = 0; col < TERMINAL_NOISE_COLS; col++) {
+            const cell = row * TERMINAL_NOISE_COLS + col;
+            const value = noiseHash(frame, cell, seed);
+            if (value < 0.3) {
+                continue;
+            }
+            const colorIndex = Math.min(
+                TERMINAL_NOISE_COLORS.length - 1,
+                Math.floor(((value - 0.3) / 0.7) * TERMINAL_NOISE_COLORS.length)
+            );
+            ctx.fillStyle = TERMINAL_NOISE_COLORS[colorIndex];
+            ctx.fillRect(baseX + col * px, baseY + row * px, px, px);
+        }
+    }
+}
+
+function drawTerminalArrow(ctx, item, now = 0) {
+    if (item.direction === "noise") {
+        drawTerminalNoise(ctx, item, now);
+        return;
+    }
     const pattern = TERMINAL_ARROWS[item.direction];
     if (!pattern) {
         return;
@@ -215,7 +258,11 @@ export const DefaultWorldRenderer = {
         ctx.fillStyle = color;
         ctx.fillRect(item.x, item.y, totalW, totalH);
     },
-    drawEnvironmentItem(ctx, item, { now, camera } = {}) {
+    drawEnvironmentItem(ctx, item, { now, camera, debug } = {}) {
+        if (item.layout) {
+            DefaultPlatformRenderer.draw(ctx, item, { debug, camera });
+            return;
+        }
         if (item.solidFill) {
             this.drawSolidBackground(ctx, item, item.solidFill);
             return;
@@ -230,10 +277,10 @@ export const DefaultWorldRenderer = {
         }
         drawEnvironmentItem(ctx, item);
         if (item.direction) {
-            drawTerminalArrow(ctx, item);
+            drawTerminalArrow(ctx, item, now);
         }
     },
-    drawParallaxEnvironmentItem(ctx, item, { camera } = {}) {
+    drawParallaxEnvironmentItem(ctx, item, { camera, now } = {}) {
         const ox = Math.round(camera.x * (1 - (item.parallaxX ?? 1)));
         const oy = Math.round(camera.y * (1 - (item.parallaxY ?? 1)));
         ctx.save();
@@ -245,7 +292,7 @@ export const DefaultWorldRenderer = {
         }
         drawEnvironmentItem(ctx, item);
         if (item.direction) {
-            drawTerminalArrow(ctx, item);
+            drawTerminalArrow(ctx, item, now);
         }
         ctx.restore();
     },

@@ -32,6 +32,10 @@
     onlyTop,
     onlyBottomClean,
     onlyTopClean,
+    oneLineTop,
+    oneLineBottom,
+    oneLineLeft,
+    oneLineRight,
     onlyTopLeftClean,
     onlyTopRightClean,
     onlyLeftClean,
@@ -283,6 +287,23 @@ export const platformCaves = {
     groundOnlyRightClean: {
         ...BASE_TILESET,
         sprites: onlyRightClean(GROUND_FULL),
+    },
+
+    groundOneLineTop: {
+        ...BASE_TILESET,
+        sprites: oneLineTop(GROUND_FULL),
+    },
+    groundOneLineBottom: {
+        ...BASE_TILESET,
+        sprites: oneLineBottom(GROUND_FULL),
+    },
+    groundOneLineLeft: {
+        ...BASE_TILESET,
+        sprites: oneLineLeft(GROUND_FULL),
+    },
+    groundOneLineRight: {
+        ...BASE_TILESET,
+        sprites: oneLineRight(GROUND_FULL),
     },
 
     cracks: {

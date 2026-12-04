@@ -275,7 +275,7 @@ export class ArtifactGalleryRenderer {
     }
 
     _drawArtifactIcon(ctx, artifact, slotX, slotY, isSelected) {
-        const img = getImg("textures/icons.png");
+        const img = getImg(artifact.url ?? "textures/icons.png");
         if (!img) {
             return;
         }

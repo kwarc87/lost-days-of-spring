@@ -171,7 +171,6 @@ export const MESSAGES = {
                 ],
             },
         ],
-
         JUMP_HINT: [
             {
                 segments: [
@@ -859,6 +858,106 @@ export const MESSAGES = {
                         text: "calculators you could play Snake on?",
                     },
                 ],
+            },
+        },
+    },
+    LEVEL_2: {
+        ARTIFACTS: {
+            CD001: {
+                lines: [
+                    { text: "This CD’s got a bunch of screensavers Jimmy made." },
+                    { text: "Anyone even still remember what a screensaver is?" },
+                ],
+            },
+            CASSETTE001: {
+                lines: [
+                    { text: "You could get games on these, too!" },
+                    { text: "A buddy of mine had a Commodore 64." },
+                    { text: "We’d hit Play and hold our breath, " },
+                    { text: "hoping the game would load." },
+                ],
+                displayTime: 10000,
+            },
+            BATTERY001: {
+                lines: [{ text: "You have no idea how often these came in handy." }],
+                displayTime: 5000,
+            },
+            WALKIE_TALKIE001: {
+                lines: [{ text: "Before the smartphone era began..." }],
+                displayTime: 5000,
+            },
+            LIFESAVER001: {
+                lines: [{ text: "That could actually be helpful here." }],
+                displayTime: 5000,
+            },
+            PENDRIVE001: {
+                lines: [
+                    { text: "Jimmy gave me this flash drive years ago, " },
+                    { text: "after he stopped using it." },
+                    { text: "I kept my MP3 collection on it." },
+                ],
+                displayTime: 8000,
+            },
+            NOTEBOOK001: {
+                lines: [
+                    { text: "Jimmy and I drew the first panels " },
+                    { text: "of 'Noise from Outer Space' in this notebook " },
+                    { text: "when we were kids. Years later, " },
+                    { text: "when I was an adult, an established publisher " },
+                    { text: "put it out as a proper comic series." },
+                ],
+                displayTime: 12000,
+            },
+            NOTE001: {
+                lines: [
+                    { text: "I’ve always loved computers." },
+                    { text: "But sometimes a passion " },
+                    { text: "can turn into an obsession..." },
+                    { text: "- J." },
+                ],
+                displayTime: 8000,
+            },
+            DISK001: {
+                lines: [
+                    { text: "Turbo Pascal." },
+                    { text: "Jimmy used it to write his first games." },
+                ],
+            },
+            CHIP001: {
+                lines: [{ text: "A Z80 chip. Looks like a bug that learned math." }],
+                displayTime: 5000,
+            },
+            MOUSE001: {
+                lines: [
+                    { text: "An old computer mouse." },
+                    { text: "Gotta be the kind with a ball inside!" },
+                ],
+            },
+            UFO001: {
+                lines: [{ text: "They exist." }],
+                displayTime: 3000,
+            },
+            VRHEADSET001: {
+                lines: [{ text: "Back then, we pictured virtual reality a little differently." }],
+                displayTime: 5000,
+            },
+            CASETTE002: {
+                lines: [{ text: "Tangerine Dream - Electronic Meditation" }],
+                displayTime: 5000,
+            },
+            GAMEBOY001: {
+                lines: [{ text: "Even Dad used to play Mario now and then." }],
+                displayTime: 5000,
+            },
+            FOLDER001: {
+                lines: [
+                    { text: "At first, I kept all my games in a folder called 'New Folder'" },
+                    { text: "Then Jimmy showed me how to organize my files." },
+                ],
+            },
+            CRT001: {
+                lines: [{ text: "An old CRT monitor." }],
+                displayTime: 3000,
             },
         },
     },

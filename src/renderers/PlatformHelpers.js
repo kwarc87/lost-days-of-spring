@@ -626,6 +626,66 @@ export function onlyTopRightClean({ mid, tMid }) {
     };
 }
 
+// One-line helpers: a single row (h = 1) or column (w = 1) that uses only the tiles of one
+// side, with the rounded ends of the normal ground. For a 1-tile-thick strip the renderer
+// resolves only the first row / column keys, so every key of a strip maps to the same
+// start / middle / end sprites (tMid / left variants alternate by their own index).
+export function oneLineTop({ tLeft, tMid, tRight }) {
+    return {
+        tLeft,
+        tMid,
+        tRight,
+        left: tLeft,
+        mid: tMid,
+        right: tRight,
+        bLeft: tLeft,
+        bMid: tMid,
+        bRight: tRight,
+    };
+}
+
+export function oneLineBottom({ bLeft, bMid, bRight }) {
+    return {
+        tLeft: bLeft,
+        tMid: bMid,
+        tRight: bRight,
+        left: bLeft,
+        mid: bMid,
+        right: bRight,
+        bLeft,
+        bMid,
+        bRight,
+    };
+}
+
+export function oneLineLeft({ tLeft, left, bLeft }) {
+    return {
+        tLeft,
+        tMid: tLeft,
+        tRight: tLeft,
+        left,
+        mid: left,
+        right: left,
+        bLeft,
+        bMid: bLeft,
+        bRight: bLeft,
+    };
+}
+
+export function oneLineRight({ tRight, right, bRight }) {
+    return {
+        tLeft: tRight,
+        tMid: tRight,
+        tRight,
+        left: right,
+        mid: right,
+        right,
+        bLeft: bRight,
+        bMid: bRight,
+        bRight,
+    };
+}
+
 // Corner helpers: two adjacent walls are patterned, the other two are clean.
 // The far end of each patterned wall (where it meets a clean wall) is clean too.
 export function topLeftCorner3x3({ tLeft, tMid, left, mid }) {

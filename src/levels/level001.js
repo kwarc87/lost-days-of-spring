@@ -3848,6 +3848,7 @@ export const LEVEL_001 = {
         GameFactory.grid.environment.plant007({ x: 28.5, y: 97 }),
         GameFactory.grid.environment.mushroom({ x: 46, y: 14 }),
         GameFactory.grid.environment.mushroom({ x: 9.5, y: 124 }),
+        GameFactory.grid.environment.groundCover({ x: 205, y: 103, w: 10, h: 1, layout: "groundOneLineBottom" }),
     ],
     messages: [
         GameFactory.grid.message({ id: "msg-0", x: 0, y: 132, w: 19, h: 10, offsetX: 0, offsetY: 0, lines: MESSAGES.LEVEL_1.WALK_HINT, delay: 1000 }),
