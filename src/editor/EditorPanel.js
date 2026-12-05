@@ -39,9 +39,11 @@ export class EditorPanel {
         this.deleteSlot = deleteSlot;
     }
 
-    // Lists the entries under the tile with one button that deletes them all. Does nothing
-    // when the kind menu is no longer shown (e.g. a form was opened in the meantime).
-    showDeleteSection(entries, onDelete) {
+    // Lists the entries under the tile with one button that deletes them all and, when they
+    // come from more than one section (layer), one button per section. Hovering a button
+    // previews what it removes via onPreview(entries). Does nothing when the kind menu is no
+    // longer shown (e.g. a form was opened in the meantime).
+    showDeleteSection(entries, onDelete, onPreview) {
         if (!this.deleteSlot) {
             return;
         }
@@ -57,9 +59,31 @@ export class EditorPanel {
             item.title = item.textContent;
             list.append(item);
         }
-        const deleteButton = createButton(`Delete ${entries.length} on this tile`, onDelete);
-        deleteButton.classList.add("editor-delete-button");
-        this.deleteSlot.replaceChildren(list, deleteButton);
+        const actions = document.createElement("div");
+        actions.className = "editor-delete-actions";
+        actions.append(
+            createDeleteButton(
+                `Delete all ${entries.length} on this tile`,
+                entries,
+                onDelete,
+                onPreview
+            )
+        );
+        const entriesBySection = Map.groupBy(entries, (entry) => entry.section);
+        if (entriesBySection.size > 1) {
+            for (const [section, sectionEntries] of entriesBySection) {
+                actions.append(
+                    createDeleteButton(
+                        `Delete ${section} (${sectionEntries.length})`,
+                        sectionEntries,
+                        onDelete,
+                        onPreview
+                    )
+                );
+            }
+        }
+        actions.addEventListener("mouseleave", () => onPreview(entries));
+        this.deleteSlot.replaceChildren(list, actions);
     }
 
     showDeleteError(message) {
@@ -126,6 +150,13 @@ function createButton(label, onClick) {
     button.type = "button";
     button.textContent = label;
     button.addEventListener("click", onClick);
+    return button;
+}
+
+function createDeleteButton(label, entries, onDelete, onPreview) {
+    const button = createButton(label, () => onDelete(entries));
+    button.classList.add("editor-delete-button");
+    button.addEventListener("mouseenter", () => onPreview(entries));
     return button;
 }
 

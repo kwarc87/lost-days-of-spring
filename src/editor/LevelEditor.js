@@ -478,7 +478,11 @@ export class LevelEditor {
                 return;
             }
             this.setEntriesToDelete(entries);
-            this.panel.showDeleteSection(entries, () => this.deleteEntries(entries));
+            this.panel.showDeleteSection(
+                entries,
+                (entriesToRemove) => this.deleteEntries(entriesToRemove),
+                (entriesToPreview) => this.setEntriesToDelete(entriesToPreview)
+            );
         } catch (error) {
             if (this.selectedTile === tile) {
                 this.panel.showDeleteError(error.message);

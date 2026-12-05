@@ -291,7 +291,7 @@ export const MESSAGES = {
             },
             EIGHTBALL: {
                 lines: [
-                    { text: "The black 8-ball. Jimmy's friends" },
+                    { text: "The black 8-ball. Jimmy" },
                     {
                         text: "loved watching me lose with style.",
                     },
