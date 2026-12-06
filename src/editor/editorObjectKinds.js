@@ -329,6 +329,7 @@ export const EDITOR_OBJECT_KINDS = {
             { name: "activationDuration", input: "number" },
             // Ids of the temporary platforms it controls, comma-separated, e.g. 3001, 3002
             { name: "platformIds", input: "numberList" },
+            { name: "hintMessage", input: "checkbox" },
         ],
     },
     terminal: {

@@ -923,14 +923,14 @@ export const LEVEL_002 = {
         GameFactory.grid.solid({ id: 737, x: 363, y: 32, w: 2, h: 2, layout: "ground" }),
     ],
     hackPanels: [
-        GameFactory.grid.hackPanel({ id: 1, x: 6, y: 139, activationDuration: 5000, platformIds: [3001, 3002, 3003, 3004, 3005] }),
+        GameFactory.grid.hackPanel({ id: 1, x: 6, y: 139, activationDuration: 5000, platformIds: [3001, 3002, 3003, 3004, 3005], hintMessage: true }),
         GameFactory.grid.hackPanel({ id: 2, x: 7.5, y: 99, activationDuration: 7000, platformIds: [3006, 3007, 3008, 3009] }),
-        GameFactory.grid.hackPanel({ id: 3, x: 78, y: 126, activationDuration: 9000, platformIds: [3010] }),
+        GameFactory.grid.hackPanel({ id: 3, x: 78, y: 126, activationDuration: 9000, platformIds: [3010], hintMessage: true }),
         GameFactory.grid.hackPanel({ id: 4, x: 34, y: 101, activationDuration: 5000, mode: "deactivate", platformIds: [3011] }),
-        GameFactory.grid.hackPanel({ id: 5, x: 134, y: 139, activationDuration: 9000, platformIds: [3012] }),
+        GameFactory.grid.hackPanel({ id: 5, x: 134, y: 139, activationDuration: 9000, platformIds: [3012], hintMessage: true }),
         GameFactory.grid.hackPanel({ id: 6, x: 191, y: 131, activationDuration: 8500, platformIds: [3013, 3014, 3015] }),
-        GameFactory.grid.hackPanel({ id: 7, x: 347, y: 110, hackDuration: 3000, mode: "deactivate", activationDuration: 4500, platformIds: [3019] }),
-        GameFactory.grid.hackPanel({ id: 8, x: 340, y: 127, hackDuration: 3000, activationDuration: 6000, platformIds: [3016, 3017, 3018] }),
+        GameFactory.grid.hackPanel({ id: 7, x: 347, y: 110, hackDuration: 3000, mode: "deactivate", activationDuration: 4500, platformIds: [3019], hintMessage: true }),
+        GameFactory.grid.hackPanel({ id: 8, x: 340, y: 127, hackDuration: 3000, activationDuration: 6000, platformIds: [3016, 3017, 3018], hintMessage: true }),
         GameFactory.grid.hackPanel({ id: 9, x: 380, y: 108, hackDuration: 3000, mode: "deactivate", activationDuration: 2000, platformIds: [3020] }),
         GameFactory.grid.hackPanel({ id: 10, x: 380, y: 121, mode: "deactivate", hackDuration: 3000, activationDuration: 9000, platformIds: [3020] }),
         GameFactory.grid.hackPanel({ id: 11, x: 398, y: 121, hackDuration: 3000, activationDuration: 5000, platformIds: [3021] }),
@@ -1558,6 +1558,7 @@ export const LEVEL_002 = {
             GameFactory.grid.artifact({ id: 11, x: 338.5, y: 110, cordX: 24, cordY: 13, message: MESSAGES.LEVEL_2.ARTIFACTS.GAMEBOY001 }), //gameboy
             GameFactory.grid.artifact({ id: 14, x: 350.5, y: 127.5, cordX: 26, cordY: 2, message: MESSAGES.LEVEL_2.ARTIFACTS.FOLDER001 }), //folder
             GameFactory.grid.artifact({ id: 13, x: 337, y: 137, cordX: 6, cordY: 4, url: "textures/icons-sf.png" , message: MESSAGES.LEVEL_2.ARTIFACTS.CRT001 }), //CRT
+            GameFactory.grid.artifact({ id: 25, x: 464, y: 134, cordX: 0, cordY: 12, message: MESSAGES.LEVEL_2.ARTIFACTS.NOTE002 }),
 
 
             GameFactory.grid.artifact({ id: 3, x: 40, y: 101, cordX: 15, cordY: 6, message: MESSAGES.LEVEL_1.ARTIFACTS.DICE001 }), //dice
@@ -1571,7 +1572,7 @@ export const LEVEL_002 = {
             GameFactory.grid.artifact({ id: 22, x: 376, y: 132, cordX: 20, cordY: 8, message: "" }),
             GameFactory.grid.artifact({ id: 23, x: 473.5, y: 108, cordX: 16, cordY: 9, message: "" }),
             GameFactory.grid.artifact({ id: 24, x: 449.5, y: 122.5, cordX: 16, cordY: 8, message: "" }),
-            GameFactory.grid.artifact({ id: 25, x: 464, y: 134, cordX: 16, cordY: 6, message: "" }),
+            
             GameFactory.grid.artifact({ id: 26, x: 255.5, y: 112.5, cordX: 22, cordY: 7, message: "" }),
             GameFactory.grid.artifact({ id: 27, x: 500.5, y: 121.5, cordX: 24, cordY: 7, message: "" }),
             GameFactory.grid.artifact({ id: 29, x: 414.5, y: 124.5, cordX: 24, cordY: 4, message: "" }),
@@ -4248,4 +4249,7 @@ export const LEVEL_002 = {
     exits: [
         GameFactory.grid.exit({ id: 1, x: 4, y: 9 }),
     ],
+    messages: [
+        GameFactory.grid.message({ id: "msg-0", x: 479, y: 137, w: 7, h: 6, lines: MESSAGES.LEVEL_2.MEMORY001.lines , displayTime: 9000 }),
+    ]
 };

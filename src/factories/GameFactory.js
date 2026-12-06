@@ -674,7 +674,6 @@ export const GameFactory = {
     } = {}) => {
         const w = 28 * GameFactory.SCALE;
         const h = 36 * GameFactory.SCALE;
-        const zoneMargin = GameFactory.GRID * 2;
         const isDeactivate = mode === "deactivate";
         const amber = "#ffbf00";
         const green = "#39ff6a";
@@ -687,13 +686,6 @@ export const GameFactory = {
             cordY: 356,
             w,
             h,
-            // Area where the player can hack the panel (and see its message).
-            hackZone: {
-                x: x - zoneMargin,
-                y: y - zoneMargin,
-                w: w + zoneMargin * 2,
-                h: h + zoneMargin * 2,
-            },
             mode,
             hackDuration,
             activationDuration,
@@ -706,6 +698,21 @@ export const GameFactory = {
             // Screen rects in unscaled sprite pixels (inside the lighter left/top border).
             statusScreen: { x: 3, y: 3, w: 7, h: 8 },
             progressScreen: { x: 13, y: 3, w: 7, h: 8 },
+            // Three lights on the right side and six bars below the screens; lit while the
+            // player overlaps the panel.
+            indicatorLights: [
+                // { x: 22, y: 3, w: 2, h: 2 },
+                // { x: 22, y: 6, w: 2, h: 2 },
+                // { x: 22, y: 9, w: 2, h: 2 },
+                // { x: 2, y: 12, w: 2, h: 4 },
+                // { x: 5, y: 12, w: 2, h: 4 },
+                // { x: 8, y: 12, w: 2, h: 4 },
+                { x: 12, y: 12, w: 2, h: 4 },
+                { x: 15, y: 12, w: 2, h: 4 },
+                { x: 18, y: 12, w: 2, h: 4 },
+            ],
+            indicatorColor: "#dfb7c1",
+            playerInZone: false,
             idleColor: isDeactivate ? green : amber,
             hackingColor: isDeactivate ? green : amber,
             onColor: isDeactivate ? amber : green,
@@ -1334,15 +1341,18 @@ export const GameFactory = {
                 h,
                 ...rest,
             }),
-        // The message is shown whenever the player is in the panel's hackZone: "multiple"
-        // strategy plus no displayTime (proximity track in MessageController).
-        hackPanel: ({ id, x, y, message = {}, ...rest } = {}) => {
+        // With hintMessage: true the message is shown whenever the player overlaps the panel:
+        // "multiple" strategy plus no displayTime (proximity track in MessageController).
+        hackPanel: ({ id, x, y, hintMessage = false, message = {}, ...rest } = {}) => {
             const panel = GameFactory.hackPanel({
                 id,
                 x: x * GameFactory.GRID,
                 y: y * GameFactory.GRID,
                 ...rest,
             });
+            if (!hintMessage) {
+                return panel;
+            }
             const {
                 offsetX = 0,
                 offsetY = -2,
@@ -1351,7 +1361,10 @@ export const GameFactory = {
             } = message;
             panel.message = GameFactory.message({
                 id: `hackPanel-${id}-msg`,
-                ...panel.hackZone,
+                x: panel.x,
+                y: panel.y,
+                w: panel.w,
+                h: panel.h,
                 offsetX: offsetX * GameFactory.GRID,
                 offsetY: offsetY * GameFactory.GRID,
                 lines,

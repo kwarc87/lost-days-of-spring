@@ -869,6 +869,14 @@ export const MESSAGES = {
         },
     },
     LEVEL_2: {
+        MEMORY001: {
+            lines: [
+                { text: "That was the party Jimmy skipped because" },
+                { text: "he was working on Lost Days Of Spring." },
+                { text: "" },
+                { text: "That’s when it all started to fall apart..." },
+            ],
+        },
         ARTIFACTS: {
             CD001: {
                 lines: [
@@ -965,6 +973,18 @@ export const MESSAGES = {
             CRT001: {
                 lines: [{ text: "An old CRT monitor." }],
                 displayTime: 3000,
+            },
+            NOTE002: {
+                lines: [
+                    { text: "My parents won’t be home on August 15," },
+                    { text: "so I’m throwing a party at my place." },
+                    { text: "Maybe we’ll finally get out of the losers’ club." },
+                    { text: " " },
+                    { text: "It’s gonna be AWESOME. You gotta be there." },
+                    { text: " " },
+                    { text: "See ya, Nathan" },
+                ],
+                displayTime: 12000,
             },
         },
     },

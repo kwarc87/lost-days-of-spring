@@ -40,6 +40,15 @@ function drawStatusScreen(ctx, panel, now) {
     fillScreen(ctx, panel, panel.statusScreen, color);
 }
 
+function drawIndicatorLights(ctx, panel) {
+    if (!panel.playerInZone) {
+        return;
+    }
+    for (const light of panel.indicatorLights) {
+        fillScreen(ctx, panel, light, panel.indicatorColor);
+    }
+}
+
 export const HackPanelRenderer = {
     draw(ctx, panel, { debug = false, now = 0 } = {}) {
         const img = getImg(panel.url);
@@ -62,6 +71,7 @@ export const HackPanelRenderer = {
         );
         drawStatusScreen(ctx, panel, now);
         drawProgressScreen(ctx, panel);
+        drawIndicatorLights(ctx, panel);
         ctx.restore();
         if (debug) {
             ctx.save();

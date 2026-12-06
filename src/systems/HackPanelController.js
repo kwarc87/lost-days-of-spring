@@ -1,7 +1,7 @@
 import { rectsCollide } from "../utils/collision.js";
 
 // Owns hack panel (hacking terminal) definitions and the hacking state machine:
-// idle -> hacking (key held inside hackZone, progress 0..1) -> active (linked temporary
+// idle -> hacking (key held while overlapping the panel, progress 0..1) -> active (linked temporary
 // platforms on for activationDuration) -> idle. Releasing the key or leaving the zone
 // resets progress. In "deactivate" mode the linked platforms are turned off for
 // activationDuration instead (and back on afterwards).
@@ -37,6 +37,7 @@ export class HackPanelController {
 
     update(now, { player, isHackKeyDown, onPlayerBlocked }) {
         for (const panel of this.hackPanels) {
+            panel.playerInZone = rectsCollide(player, panel);
             if (panel.active) {
                 this.updateActive(now, panel, player, onPlayerBlocked);
             } else {
@@ -54,12 +55,7 @@ export class HackPanelController {
     // (the player is locked in place) for as long as the key is held inside the zone.
     // Getting hit (isHit covers the knockback window) interrupts it.
     canHack(panel, player, isHackKeyDown) {
-        if (
-            panel.active ||
-            player.isHit ||
-            !isHackKeyDown ||
-            !rectsCollide(player, panel.hackZone)
-        ) {
+        if (panel.active || player.isHit || !isHackKeyDown || !rectsCollide(player, panel)) {
             return false;
         }
         return panel.hackStartedAt !== null || (!player.airborne && player.vx === 0);
