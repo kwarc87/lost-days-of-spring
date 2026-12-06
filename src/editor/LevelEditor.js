@@ -18,7 +18,7 @@ import { CollectibleController } from "../systems/CollectibleController.js";
 import { MessageController } from "../systems/MessageController.js";
 import { PlayerPhysicsController } from "../systems/PlayerPhysicsController.js";
 import { EditorSceneRenderer } from "./EditorSceneRenderer.js";
-import { EditorPanel } from "./EditorPanel.js";
+import { EditorPanel, loadLastKindKey } from "./EditorPanel.js";
 import { EditorToggle } from "./EditorToggle.js";
 import { EditorZoom } from "./EditorZoom.js";
 import { EDITOR_OBJECT_KINDS } from "./editorObjectKinds.js";
@@ -84,7 +84,10 @@ export class LevelEditor {
         this.canvas = document.getElementById(canvasId);
         this.ctx = this.canvas.getContext("2d");
         this.levelId = levelId;
-        this.panel = new EditorPanel(document.getElementById("editor-panel"));
+        this.panel = new EditorPanel(
+            document.getElementById("editor-panel"),
+            document.getElementById("editor-delete-panel")
+        );
         this.status = document.getElementById("editor-status");
         this.undoButton = document.getElementById("editor-undo");
 
@@ -318,6 +321,7 @@ export class LevelEditor {
         window.addEventListener("mousemove", (e) => this.handleMouseMove(e));
         window.addEventListener("mouseup", (e) => this.handleMouseUp(e));
         this.canvas.addEventListener("contextmenu", (e) => this.handleContextMenu(e));
+        this.canvas.addEventListener("dblclick", (e) => this.handleDoubleClick(e));
         this.canvas.addEventListener("wheel", (e) => this.handleWheel(e), { passive: false });
     }
 
@@ -396,9 +400,22 @@ export class LevelEditor {
         this.findEntriesAtTile(tile);
     }
 
+    // Left double click: opens the form of the most recently saved kind on the clicked tile
+    // and saves it right away with the remembered values. Does nothing when there is no such
+    // kind yet.
+    handleDoubleClick(e) {
+        const kindKey = loadLastKindKey();
+        if (e.button !== 0 || !(kindKey in EDITOR_OBJECT_KINDS)) {
+            return;
+        }
+        this.selectedTile = this.getTileUnderMouse(e);
+        this.openForm(kindKey);
+        this.panel.submitForm();
+    }
+
     updateStatus() {
         const tile = this.hoveredTile ? `x: ${this.hoveredTile.x}, y: ${this.hoveredTile.y}` : "-";
-        this.status.textContent = `Level ${this.levelId} | tile ${tile} | LMB drag: move map | Wheel: zoom | RMB: add/delete object | Ctrl+Z: undo | ${KEYS_MAP.debugToggle}: debug | ${HIDDEN_WALLS_TOGGLE_KEY.replace("Key", "")}: hidden walls | ${COLLECTIBLES_TOGGLE_KEY.replace("Key", "")}: collectibles | ${ENEMIES_TOGGLE_KEY.replace("Key", "")}: enemies`;
+        this.status.textContent = `Level ${this.levelId} | tile ${tile} | LMB drag: move map | LMB x2: add last used object | Wheel: zoom | RMB: add/delete object | Ctrl+Z: undo | ${KEYS_MAP.debugToggle}: debug | ${HIDDEN_WALLS_TOGGLE_KEY.replace("Key", "")}: hidden walls | ${COLLECTIBLES_TOGGLE_KEY.replace("Key", "")}: collectibles | ${ENEMIES_TOGGLE_KEY.replace("Key", "")}: enemies`;
     }
 
     // ====== ADDING OBJECTS ======
@@ -474,7 +491,7 @@ export class LevelEditor {
                 level: this.levelId,
                 tile,
             });
-            if (this.selectedTile !== tile) {
+            if (this.selectedTile !== tile || !this.panel.isKindMenuShown) {
                 return;
             }
             this.setEntriesToDelete(entries);

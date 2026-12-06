@@ -14,10 +14,13 @@ const RECTS_BY_SECTION = {
 
 export function getObjectRects(section, obj) {
     const getRects = RECTS_BY_SECTION[section];
-    if (getRects) {
-        return getRects(obj);
-    }
-    return hasRect(obj) ? [{ x: obj.x, y: obj.y, w: obj.w, h: obj.h }] : [];
+    const rects = getRects
+        ? getRects(obj)
+        : hasRect(obj)
+          ? [{ x: obj.x, y: obj.y, w: obj.w, h: obj.h }]
+          : [];
+    // Only the first rectangle carries the id, so the editor draws one label per object
+    return rects.map((rect, index) => (index === 0 ? { ...rect, id: obj.id } : rect));
 }
 
 // All rectangles of the objects one line of level code produced (a line may produce many,

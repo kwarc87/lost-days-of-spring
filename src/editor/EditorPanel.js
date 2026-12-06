@@ -1,56 +1,69 @@
 // Form fields prefilled from the clicked tile, and which tile axis each one takes.
 const TILE_PROP_AXIS = { x: "x", y: "y", startX: "x", startY: "y", targetX: "x", targetY: "y" };
 
-// Right-side DOM panel: first a menu with object kinds (and the objects that can be deleted
-// on the clicked tile), then a small properties form.
+// Right-side DOM panel: first a menu with object kinds, then a small properties form.
+// A separate left-side panel (deleteElement) lists the objects that can be deleted on the
+// clicked tile, so the number of delete buttons never moves the buttons of the right panel.
 // Knows nothing about the level or saving – it only reports what the user picked/entered.
 export class EditorPanel {
-    constructor(element) {
+    constructor(element, deleteElement) {
         this.element = element;
-        this.deleteSlot = null;
+        this.deleteElement = deleteElement;
+        this.isKindMenuShown = false;
+        this.form = null;
     }
 
     hide() {
-        this.deleteSlot = null;
+        this.isKindMenuShown = false;
         this.element.hidden = true;
         this.element.replaceChildren();
+        this.hideDeletePanel();
     }
 
     show(title, ...children) {
         const heading = document.createElement("h2");
         heading.textContent = title;
-        this.deleteSlot = null;
+        this.isKindMenuShown = false;
+        this.form = null;
         this.element.replaceChildren(heading, ...children);
         this.element.hidden = false;
+        this.hideDeletePanel();
     }
 
+    hideDeletePanel() {
+        this.deleteElement.hidden = true;
+        this.deleteElement.replaceChildren();
+    }
+
+    // Shown in the delete panel (see showDeleteSection) once the server tells what is on the tile.
     showKindMenu(tile, kinds, onPick, onCancel) {
         const buttons = Object.entries(kinds).map(([kindKey, kind]) =>
             createButton(kind.label, () => onPick(kindKey))
         );
-        // Filled in later, when the server tells what is on the tile (see showDeleteSection)
-        const deleteSlot = document.createElement("div");
         this.show(
             `Add at x: ${tile.x}, y: ${tile.y}`,
-            deleteSlot,
             ...buttons,
             createButton("Cancel", onCancel)
         );
-        this.deleteSlot = deleteSlot;
+        this.isKindMenuShown = true;
     }
 
-    // Lists the entries under the tile with one button that deletes them all and, when they
-    // come from more than one section (layer), one button per section. Hovering a button
-    // previews what it removes via onPreview(entries). Does nothing when the kind menu is no
-    // longer shown (e.g. a form was opened in the meantime).
+    // The delete panel appears only when there is something to delete. It has one button that
+    // deletes all entries under the tile and, when they come from more than one section (layer),
+    // one button per section; the (scrollable) list of lines is below the buttons, so the
+    // buttons keep their place. Hovering a button previews what it removes via
+    // onPreview(entries). Does nothing when the kind menu is no longer shown (e.g. a form was
+    // opened in the meantime).
     showDeleteSection(entries, onDelete, onPreview) {
-        if (!this.deleteSlot) {
+        if (!this.isKindMenuShown) {
             return;
         }
         if (entries.length === 0) {
-            this.deleteSlot.replaceChildren(createNote("Nothing to delete on this tile"));
+            this.hideDeletePanel();
             return;
         }
+        const heading = document.createElement("h2");
+        heading.textContent = "Delete on this tile";
         const list = document.createElement("ul");
         list.className = "editor-delete-list";
         for (const { section, line } of entries) {
@@ -83,11 +96,16 @@ export class EditorPanel {
             }
         }
         actions.addEventListener("mouseleave", () => onPreview(entries));
-        this.deleteSlot.replaceChildren(list, actions);
+        this.deleteElement.replaceChildren(heading, actions, list);
+        this.deleteElement.hidden = false;
     }
 
     showDeleteError(message) {
-        this.deleteSlot?.replaceChildren(createNote(`Cannot look for objects: ${message}`));
+        if (!this.isKindMenuShown) {
+            return;
+        }
+        this.deleteElement.replaceChildren(createNote(`Cannot look for objects: ${message}`));
+        this.deleteElement.hidden = false;
     }
 
     // onSave receives { factoryName, props } where props holds only the filled-in fields.
@@ -142,6 +160,12 @@ export class EditorPanel {
         });
 
         this.show(kind.label, form);
+        this.form = form;
+    }
+
+    // Saves the open form exactly as if the user pressed "Save" (used by the double click).
+    submitForm() {
+        this.form?.requestSubmit();
     }
 }
 
@@ -228,6 +252,12 @@ function readInputValue(field, input) {
 // The editor page reloads after every save (Vite HMR), so the last used form values per kind
 // are kept in localStorage. Position (x, y) is never remembered – it comes from the clicked tile.
 const REMEMBERED_FORMS_KEY = "ldos_editor_forms";
+const LAST_KIND_KEY = "ldos_editor_last_kind";
+
+// The kind last saved from a form; the left double click adds it again.
+export function loadLastKindKey() {
+    return localStorage.getItem(LAST_KIND_KEY);
+}
 
 function loadAllRememberedForms() {
     try {
@@ -252,6 +282,7 @@ function saveRememberedForm(kindKey, factorySelect, inputs, prefilled) {
     const all = loadAllRememberedForms();
     all[kindKey] = { factoryName: factorySelect.value, fields };
     localStorage.setItem(REMEMBERED_FORMS_KEY, JSON.stringify(all));
+    localStorage.setItem(LAST_KIND_KEY, kindKey);
 }
 
 // Ignores values that no longer exist (e.g. a select option removed from the kinds table).

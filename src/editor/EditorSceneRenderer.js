@@ -86,7 +86,20 @@ function drawTileHighlight(ctx, tile, color, lineWidth) {
     ctx.restore();
 }
 
-function drawDeleteTargets(ctx, rects, lineWidth) {
+function drawIdLabel(ctx, id, x, y, zoom) {
+    // Font size and padding are divided by the zoom to keep the label size on screen constant
+    const fontSize = 16 / zoom;
+    const padding = 3 / zoom;
+    ctx.font = `bold ${fontSize}px monospace`;
+    ctx.textBaseline = "top";
+    const text = `#${id}`;
+    ctx.fillStyle = "rgba(0, 0, 0, 0.75)";
+    ctx.fillRect(x, y, ctx.measureText(text).width + padding * 2, fontSize + padding * 2);
+    ctx.fillStyle = "white";
+    ctx.fillText(text, x + padding, y + padding);
+}
+
+function drawDeleteTargets(ctx, rects, lineWidth, zoom) {
     if (rects.length === 0) {
         return;
     }
@@ -97,6 +110,12 @@ function drawDeleteTargets(ctx, rects, lineWidth) {
     for (const { x, y, w, h } of rects) {
         ctx.fillRect(x, y, w, h);
         ctx.strokeRect(x, y, w, h);
+    }
+    // Labels in a second pass, so no rectangle fill covers them
+    for (const { x, y, id } of rects) {
+        if (id !== undefined) {
+            drawIdLabel(ctx, id, x, y, zoom);
+        }
     }
     ctx.restore();
 }
@@ -127,7 +146,7 @@ export const EditorSceneRenderer = {
             drawTileHighlight(ctx, editor.hoveredTile, "rgba(255, 255, 255, 0.6)", markerWidth);
         }
         // Objects that "Delete" would remove (also in preview mode)
-        drawDeleteTargets(ctx, editor.deleteRects, markerWidth * 0.75);
+        drawDeleteTargets(ctx, editor.deleteRects, markerWidth * 0.75, zoom);
         drawTileHighlight(ctx, editor.selectedTile, "yellow", markerWidth);
 
         ctx.restore();

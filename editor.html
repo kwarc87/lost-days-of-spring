@@ -47,19 +47,31 @@
                 font: inherit;
                 cursor: pointer;
             }
-            #editor-panel {
+            #editor-panel,
+            #editor-delete-panel {
                 position: fixed;
-                top: 0;
-                right: 0;
-                width: 280px;
-                max-height: 100%;
-                overflow-y: auto;
                 box-sizing: border-box;
+                width: 280px;
+                overflow-y: auto;
                 padding: 12px 14px;
                 background: rgba(15, 23, 32, 0.95);
+            }
+            #editor-panel {
+                top: 0;
+                right: 0;
+                max-height: 100%;
                 border-left: 1px solid rgba(255, 255, 255, 0.08);
             }
-            #editor-panel h2 {
+            /* Left side under the toolbar; the red border marks the destructive actions */
+            #editor-delete-panel {
+                top: 56px;
+                left: 8px;
+                max-height: calc(100% - 120px);
+                border: 1px solid rgba(255, 107, 107, 0.5);
+                border-radius: 6px;
+            }
+            #editor-panel h2,
+            #editor-delete-panel h2 {
                 margin: 0 0 12px;
                 font-size: 16px;
             }
@@ -79,7 +91,8 @@
             #editor-panel textarea {
                 resize: vertical;
             }
-            #editor-panel button {
+            #editor-panel button,
+            #editor-delete-panel button {
                 display: block;
                 width: 100%;
                 margin-top: 8px;
@@ -87,28 +100,23 @@
                 font: inherit;
                 cursor: pointer;
             }
-            #editor-panel .editor-note {
-                margin: 0 0 8px;
+            #editor-delete-panel .editor-note {
+                margin: 0;
                 opacity: 0.7;
             }
-            #editor-panel .editor-delete-list {
-                margin: 0;
+            #editor-delete-panel .editor-delete-list {
+                margin: 12px 0 0;
                 padding: 0;
                 list-style: none;
-                max-height: 160px;
-                overflow-y: auto;
                 font-size: 12px;
             }
-            #editor-panel .editor-delete-list li {
+            #editor-delete-panel .editor-delete-list li {
                 padding: 2px 0;
                 white-space: nowrap;
                 overflow: hidden;
                 text-overflow: ellipsis;
             }
-            #editor-panel .editor-delete-actions {
-                margin-bottom: 16px;
-            }
-            #editor-panel .editor-delete-button {
+            #editor-delete-panel .editor-delete-button {
                 background: #a42626;
                 color: #fff;
                 border: 1px solid #ff6b6b;
@@ -127,6 +135,7 @@
             <button id="editor-enemies" type="button"></button>
         </div>
         <aside id="editor-panel" hidden></aside>
+        <aside id="editor-delete-panel" hidden></aside>
         <script type="module">
             import { LevelEditor } from "./src/editor/LevelEditor.js";
             import { resolveLevelId } from "./src/levels/levelsConfig.js";

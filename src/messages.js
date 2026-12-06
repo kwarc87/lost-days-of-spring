@@ -291,12 +291,14 @@ export const MESSAGES = {
             },
             EIGHTBALL: {
                 lines: [
-                    { text: "The black 8-ball. Jimmy" },
+                    { text: "We once spent pretty much" },
+                    { text: "the whole summer playing pool." },
                     {
-                        text: "loved watching me lose with style.",
+                        text: "There was something classy about the game,",
                     },
+                    { text: " and we got totally hooked." },
                 ],
-                displayTime: 5000,
+                displayTime: 9000,
             },
             LIGHTER: {
                 lines: [
@@ -307,12 +309,13 @@ export const MESSAGES = {
             },
             BASKETBALL: {
                 lines: [
-                    { text: "A basketball. Having the poster of an NBA" },
+                    { text: "Having the poster of an NBA" },
                     {
-                        text: " player made you at least 20% cooler.",
+                        text: " player made you at least 20% cooler,",
                     },
+                    { text: "even though I was never good at playing basketball." },
                 ],
-                displayTime: 6000,
+                displayTime: 8000,
             },
             HOUSEKEY: {
                 lines: [
@@ -372,7 +375,7 @@ export const MESSAGES = {
                 lines: [
                     { text: "Hockey never really clicked for me." },
                     {
-                        text: "Jimmy's best friend couldn't get enough of it.",
+                        text: "Toby - friend of Jimmy - couldn't get enough of it.",
                     },
                 ],
                 displayTime: 5000,
@@ -415,15 +418,17 @@ export const MESSAGES = {
             },
             BONE: {
                 lines: [
-                    { text: "Cheetos. The one and only." },
+                    { text: "Cheetos - my lovely dog. The one and only." },
                     {
                         text: "Every adventure needed him.",
                     },
                 ],
             },
             FOOTBALL: {
-                lines: [{ text: "Nobody scored more goals than Jimmy." }],
-                displayTime: 5000,
+                lines: [
+                    { text: "My worst nightmare in PE." },
+                    { text: "Somehow, Jimmy was even worse at it than I was." },
+                ],
             },
             CARD001: {
                 lines: [
@@ -485,7 +490,6 @@ export const MESSAGES = {
                     { text: "was almost always under construction." },
                 ],
             },
-
             CACTUS: {
                 lines: [
                     {
@@ -580,7 +584,7 @@ export const MESSAGES = {
             },
             ID_CARD: {
                 lines: [
-                    { text: "Jimmy's fake driver's license." },
+                    { text: "Toby's fake driver's license." },
                     { text: "John Doe. Subtle as ever." },
                 ],
             },
@@ -724,9 +728,10 @@ export const MESSAGES = {
             },
             PAPER_CLIP: {
                 lines: [
-                    { text: "Jimmy's friend could open any" },
-                    { text: "school locker with one of these." },
+                    { text: "Jimmy’s crew was just him, Toby, and Nathan." },
+                    { text: "Nathan could open any school locker with one of these." },
                 ],
+                displayTime: 8000,
             },
             FLOWER: {
                 lines: [
@@ -757,8 +762,10 @@ export const MESSAGES = {
                 ],
             },
             BASEBALL: {
-                lines: [{ text: "Jimmy was a great pitcher." }],
-                displayTime: 5000,
+                lines: [
+                    { text: "Toby was the sportiest guy in Jimmy’s crew." },
+                    { text: "He was a pretty good pitcher." },
+                ],
             },
             SNEAKERS: {
                 lines: [
