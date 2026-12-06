@@ -986,6 +986,26 @@ export const MESSAGES = {
                 ],
                 displayTime: 12000,
             },
+            SCREW001: {
+                lines: [
+                    { text: "A screw from our PC. Funny how I still remember" },
+                    { text: "exactly what those screws looked like." },
+                ],
+            },
+            POWERCABLE001: {
+                lines: [{ text: "Just the power cable from our PC." }],
+                displayTime: 5000,
+            },
+            REDFLAG001: {
+                lines: [{ text: "A red flag means no swimming." }, { text: " Yeah, very funny" }],
+            },
+            YING001: {
+                lines: [
+                    { text: "An ancient Chinese symbol of balance." },
+                    { text: "Maybe that’s exactly what was missing..." },
+                ],
+                displayTime: 5000,
+            },
         },
     },
 };

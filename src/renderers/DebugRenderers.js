@@ -41,6 +41,7 @@ const DEBUG_PLAYER_ENTRIES = [
     "jumpPressedByUser",
     "jumpPressedAt",
     "jetPackReadyAt",
+    "jetPackJumpsUsed",
     "facing",
     "shooting",
     "lastShootTime",

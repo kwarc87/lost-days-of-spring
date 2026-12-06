@@ -217,6 +217,7 @@ export class PlayerPhysicsController {
             const isRisingFasterThanJump = player.vy <= -player.jump;
             player.vy = Math.min(player.vy, -player.jump);
             player.jetPackReadyAt = now + player.jetPackCooldown;
+            player.jetPackJumpsUsed++;
             player.jetPackFireUntil = now + player.jetPackFireDuration;
             // Detach from the last platform so its air acceleration/deceleration (e.g. ice) no longer applies
             player.lastGroundId = null;
@@ -232,9 +233,12 @@ export class PlayerPhysicsController {
         player.jetPack = true;
     }
 
-    // Mid-air jump; the cooldown restarts after each use and is cleared on landing.
+    // Mid-air jump; the cooldown restarts after each use. Cooldown and the jump counter are
+    // cleared on landing. A null jetPackMaxJumps means only the cooldown limits the jumps.
     canJetPackJump(now, player) {
-        return player.jetPack && player.airborne && now >= player.jetPackReadyAt;
+        const hasJumpsLeft =
+            player.jetPackMaxJumps === null || player.jetPackJumpsUsed < player.jetPackMaxJumps;
+        return player.jetPack && player.airborne && now >= player.jetPackReadyAt && hasJumpsLeft;
     }
 
     handleElevatorJump(now, player, elevatorController) {
@@ -385,6 +389,7 @@ export class PlayerPhysicsController {
         player.jumpPressedByUser = false;
         player.lastGroundedAt = now;
         player.jetPackReadyAt = 0;
+        player.jetPackJumpsUsed = 0;
 
         player.airborne = false;
         player.onGroundId = worldGroundId;
@@ -409,6 +414,7 @@ export class PlayerPhysicsController {
         player.onGroundType = platform.type;
         player.lastGroundedAt = now;
         player.jetPackReadyAt = 0;
+        player.jetPackJumpsUsed = 0;
         player.jumpPressedByUser = false;
         player.lastGroundType = platform.type;
         player.lastGroundId = platform.id;

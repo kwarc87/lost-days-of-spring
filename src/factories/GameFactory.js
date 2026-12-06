@@ -52,6 +52,8 @@ export const GameFactory = {
             jetPack: false,
             jetPackCooldown: 3000,
             jetPackFireDuration: 500,
+            // Max mid-air jetpack jumps per flight (reset on landing); null = only the cooldown limits
+            jetPackMaxJumps: null,
             onGroundId: null,
             onGroundType: null,
             lastGroundId: null,
@@ -120,6 +122,7 @@ export const GameFactory = {
         lastGroundedAt: 0,
         jetPackReadyAt: 0,
         jetPackFireUntil: 0,
+        jetPackJumpsUsed: 0,
         carryVx: 0,
         carryVxInitial: 0,
         carryStartAt: 0,
