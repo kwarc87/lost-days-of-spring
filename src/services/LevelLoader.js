@@ -56,7 +56,8 @@ export const LevelLoader = {
         ]);
         platforms.push(...checkpointItems.platforms);
         const teleportItems = teleportController.extractItems();
-        foregroundItems.push(...teleportItems.foreground);
+        // Prepended, so teleports are drawn behind the level's own foreground items
+        foregroundItems.unshift(...teleportItems.foreground);
         platforms.push(...teleportItems.platforms);
         for (const pool of levelData.pools ?? []) {
             foregroundItems.push(...pool.foreground);

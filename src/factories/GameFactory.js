@@ -938,7 +938,7 @@ export const GameFactory = {
             url: "textures/tilesets.png",
             cordX: 128,
             cordY: 260,
-            w: 32 * GameFactory.SCALE,
+            w: 36 * GameFactory.SCALE,
             h: 32 * GameFactory.SCALE,
             ...rest,
         }),

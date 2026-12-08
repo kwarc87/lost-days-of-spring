@@ -1111,11 +1111,18 @@ export class LostDaysOfSpring {
             return;
         }
 
+        // Must run while the pause clock is still frozen, before resetClock() below.
+        if (action === PAUSE_MENU_ACTION.RESET_TO_CHECKPOINT) {
+            this.prepareResetToCheckpoint();
+        }
+
         this.pauseController.close();
         this.pauseController.resetClock();
         this.levelStartAt = performance.now();
 
-        if (action === PAUSE_MENU_ACTION.RESET_PROGRESS) {
+        if (action === PAUSE_MENU_ACTION.RESTART_LEVEL) {
+            this.restartLevel();
+        } else if (action === PAUSE_MENU_ACTION.RESET_PROGRESS) {
             this.resetProgress();
         } else if (action === PAUSE_MENU_ACTION.RETURN_TO_TITLE) {
             this.returnToTitleScreen();
@@ -1125,6 +1132,25 @@ export class LostDaysOfSpring {
         const wallNow = performance.now();
         this.startLevel(wallNow, wallNow);
         this.start();
+    }
+
+    // Same outcome as dying: respawn at the last checkpoint, keeping what was collected so far
+    // (snapshotted first) and the play time. Without a checkpoint the level starts from scratch.
+    // Unlike dying, it is voluntary, so it does not count as a death.
+    prepareResetToCheckpoint() {
+        if (this.checkpointManager.getRespawn() !== null) {
+            this.snapshotCheckpointState(this.simulatedTime);
+        }
+        this.accumulatedPlayTime = this.getCurrentPlayTimeMs();
+    }
+
+    // Replays the current level from scratch with the loadout it was entered with
+    // (the story loadout only changes when a level is completed).
+    restartLevel() {
+        this.checkpointManager.clear();
+        this.deathCount = 0;
+        this.accumulatedPlayTime = 0;
+        this.galleryController.resetLastIndex();
     }
 
     // Back to the very beginning of the story: the level is taken from the cleared progress.

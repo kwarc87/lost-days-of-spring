@@ -14,10 +14,12 @@ const SHADOW_OFFSET = 1;
 export function getMenuItems(isFullscreen) {
     return [
         "Resume game",
+        "Reset to last checkpoint",
+        "Restart level",
+        "Reset progress",
         "Artifact gallery",
         "Level statistics",
         isFullscreen ? "Exit fullscreen" : "Enter fullscreen",
-        "Reset progress",
         "Return to main screen",
     ];
 }
@@ -25,11 +27,13 @@ export function getMenuItems(isFullscreen) {
 // Indices into getMenuItems(), named to avoid magic numbers at call sites.
 export const PAUSE_MENU_ACTION = {
     RESUME: 0,
-    GALLERY: 1,
-    LEVEL_STATS: 2,
-    TOGGLE_FULLSCREEN: 3,
-    RESET_PROGRESS: 4,
-    RETURN_TO_TITLE: 5,
+    RESET_TO_CHECKPOINT: 1,
+    RESTART_LEVEL: 2,
+    RESET_PROGRESS: 3,
+    GALLERY: 4,
+    LEVEL_STATS: 5,
+    TOGGLE_FULLSCREEN: 6,
+    RETURN_TO_TITLE: 7,
 };
 
 export const PAUSE_MENU_ITEM_COUNT = Object.keys(PAUSE_MENU_ACTION).length;
