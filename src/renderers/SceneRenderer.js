@@ -133,6 +133,10 @@ export const SceneRenderer = {
             drawEntity(ctx, game, "checkpoint", cp, now);
         }
 
+        for (const item of game.teleportController.getItems()) {
+            drawEntity(ctx, game, "teleport", item, now);
+        }
+
         for (const wall of game.hiddenWallController.getHiddenWalls()) {
             drawEntity(ctx, game, "hiddenWall", wall, now);
         }

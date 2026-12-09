@@ -43,6 +43,7 @@ const LAYERS_BELOW_PLAYER = [
 
 const LAYERS_ABOVE_PLAYER = [
     ["checkpoint", (editor) => editor.checkpointManager.checkpoints],
+    ["teleport", (editor) => editor.teleportController.getItems()],
     [
         "hiddenWall",
         (editor) =>

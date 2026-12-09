@@ -4,6 +4,7 @@ import { rectsCollide } from "../utils/collision.js";
 export class TeleportController {
     constructor(playerPhysicsController) {
         this.teleports = [];
+        this.items = [];
         this.playerPhysicsController = playerPhysicsController;
     }
 
@@ -15,11 +16,15 @@ export class TeleportController {
         return this.teleports;
     }
 
-    // 1:1 port of the old extractTeleportItems, but returns data instead of
-    // mutating the caller's foreground/platform arrays directly.
+    // Visual items of all teleports (origin + target), drawn in their own layer below hidden walls.
+    getItems() {
+        return this.items;
+    }
+
+    // Builds the visual items (kept in this.items) and returns the platforms to add to the level.
     extractItems() {
-        const foreground = [];
         const platforms = [];
+        this.items = [];
         for (const t of this.teleports) {
             t.originItem = GameFactory.teleport({ x: t.x, y: t.y });
             t.targetItem = GameFactory.teleport({
@@ -29,7 +34,7 @@ export class TeleportController {
             t.playerEnteredAt = null;
             t.frozenAt = null;
             t.justTeleported = false;
-            foreground.push(t.originItem, t.targetItem);
+            this.items.push(t.originItem, t.targetItem);
             if (t.platform) {
                 platforms.push(t.platform);
             }
@@ -37,7 +42,7 @@ export class TeleportController {
                 platforms.push(t.targetPlatform);
             }
         }
-        return { foreground, platforms };
+        return { platforms };
     }
 
     update(now, player) {

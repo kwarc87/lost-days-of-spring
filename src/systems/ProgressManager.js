@@ -28,7 +28,7 @@ export class ProgressManager {
 
     // stats: result of buildLevelStats(). nextLevelId is null when there is no next
     // story level (last level or a bonus level) — the current level and loadout then stay unchanged.
-    // nextLevelLoadout: { maxLife, weapon } the player takes into the next level.
+    // nextLevelLoadout: { maxLife, weaponKey, jetPack } the player takes into the next level.
     recordLevelCompleted(levelId, stats, nextLevelId, nextLevelLoadout) {
         this.progress.completedLevels[levelId] = {
             completedAt: new Date().toISOString(),

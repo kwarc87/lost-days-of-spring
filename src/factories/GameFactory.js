@@ -1,4 +1,5 @@
 ﻿import { MESSAGES } from "../messages.js";
+import { WEAPONS } from "../config/weapons.js";
 
 let _nextCheckpointPlatformId = 9001;
 let _nextTeleportPlatformId = 8001;
@@ -149,7 +150,7 @@ export const GameFactory = {
             life: maxLife,
             maxLife,
             posture,
-            weapon: checkpoint?.weapon ?? loadout?.weapon ?? GameFactory.weapon(),
+            weapon: GameFactory.weapon(checkpoint?.weaponKey ?? loadout?.weaponKey),
             jetPack: checkpoint?.jetPack ?? loadout?.jetPack ?? false,
             coinsCount: checkpoint?.coinsCount ?? 0,
             splintersCount: checkpoint?.splintersCount ?? 0,
@@ -538,28 +539,12 @@ export const GameFactory = {
         }
         return base;
     },
-    weapon: (overrides = {}) => ({
-        id: 1,
-        color: "#ffc300",
-        speed: 16,
-        shootFrequency: 125,
-        ammo: {
-            vx: 0,
-            vy: 0,
-            w: 12,
-            h: 12,
-            damage: 5,
-        },
-        ...overrides,
-    }),
-    // Weapon from the first weapon upgrade pickup; also the starting weapon of later levels.
-    upgradedWeapon: () =>
-        GameFactory.weapon({
-            id: 2,
-            color: "#C1311B",
-            speed: 18,
-            ammo: { vx: 0, vy: 0, w: 12, h: 12, damage: 8 },
-        }),
+    // Returns a fresh copy (so a player's weapon never shares state with the registry) tagged
+    // with its key, which is the only thing saved. An unknown key falls back to the basic weapon.
+    weapon: (key) => {
+        const validKey = key in WEAPONS ? key : "basic";
+        return { ...structuredClone(WEAPONS[validKey]), key: validKey };
+    },
     cannon: ({ id, x, y, targetY, ...rest } = {}) => ({
         id,
         x,
@@ -1611,13 +1596,15 @@ export const GameFactory = {
                     : message !== undefined && { message }),
                 ...rest,
             }),
-        weaponUpgrades: ({ id, x, y, ...rest } = {}) =>
+        // `weapon` is a key from the WEAPONS registry (e.g. "upgrade001").
+        weaponUpgrades: ({ id, x, y, weapon, ...rest } = {}) =>
             GameFactory.collectible({
                 id,
                 x: x * GameFactory.GRID,
                 y: y * GameFactory.GRID,
                 w: 64,
                 h: 64,
+                weapon: GameFactory.weapon(weapon),
                 message: {
                     lines: MESSAGES.WEAPON_UPGRADED,
                     relatedTo: "viewPort",

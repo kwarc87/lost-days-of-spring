@@ -644,7 +644,7 @@ export class LostDaysOfSpring {
             getNextStoryLevelId(this.currentLevelId),
             {
                 maxLife: this.player.maxLife,
-                weapon: this.player.weapon,
+                weaponKey: this.player.weapon.key,
                 jetPack: this.player.jetPack,
             }
         );

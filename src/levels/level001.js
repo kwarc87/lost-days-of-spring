@@ -1393,19 +1393,7 @@ export const LEVEL_001 = {
                 id: 1,
                 x: 95,
                 y: 75.5,
-                weapon: {
-                    id: 2,  
-                    color: "#C1311B",
-                    speed: 18,
-                    shootFrequency: 125,
-                    ammo: {
-                        vx: 0,
-                        vy: 0,
-                        w: 12,
-                        h: 12,
-                        damage: 8,
-                    },
-                }
+                weapon: "upgrade001",
             }),
         ],
     },

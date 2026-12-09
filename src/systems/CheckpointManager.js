@@ -119,7 +119,7 @@ export class CheckpointManager {
             coinsCount: player.coinsCount,
             splintersCount: player.splintersCount,
             artifactsCount: player.artifactsCount,
-            weapon: player.weapon,
+            weaponKey: player.weapon.key,
             jetPack: player.jetPack,
             maxLife: player.maxLife,
             collectedCoinIds: new Set(coins.filter((c) => c.collected).map((c) => c.id)),

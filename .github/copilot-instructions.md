@@ -63,7 +63,7 @@ Read this file first; see `README.md` for the public description.
 ```
 index.html                 entry: preloads images/fonts, creates LostDaysOfSpring, loadLevel(), start()
 src/core/LostDaysOfSpring.js   game "orchestrator": owns state, fixed-timestep loop, input mode dispatch
-src/config/                keysMap.js (key bindings), physics.js (gravity etc.)
+src/config/                keysMap.js (key bindings), physics.js (gravity etc.), weapons.js (WEAPONS registry)
 src/factories/GameFactory.js   data factories for ALL game objects + colors/sizes (SCALE, GRID)
 src/levels/                level001.js, level002.js (story levels), bonus001.js (bonus/playground levels), levelsConfig.js (id -> structuredClone, STORY_LEVEL_IDS order)
 src/systems/               *Controller / *Manager classes – one logical subsystem each
@@ -131,6 +131,7 @@ Each logical subsystem lives in its own module under `src/systems/` (Camera, Che
 - `CheckpointManager` keeps the respawn **memento** (snapshot of player stats, collected ids, alive enemies, triggered elevators, shown messages, discovered map, timing). `CheckpointStorage` serializes it to `localStorage` (key `ldos_checkpoint`; `Set`s stored as arrays).
 - **Invariant:** every collectible/enemy/elevator/message/checkpoint **`id` must be unique and stable** within a level, because saved progress is keyed by ids. Never renumber ids of existing level content. Factory-generated platform ids start at 8001 (teleports) and 9001 (checkpoints) – do not collide with them.
 - When adding new persistent state (e.g. unlocked abilities, ability levels), extend the snapshot (`buildCheckpointContext` / `CheckpointManager.snapshot`), `playerRespawnState`, and `CheckpointStorage` set fields consistently, and keep old saves from crashing (use defaults).
+- Weapons live in the `WEAPONS` registry (`src/config/weapons.js`); levels and saves reference them by key (`weapon: "upgrade001"` in pickups, `weaponKey` in the checkpoint and loadout), and `GameFactory.weapon(key)` builds the object. Never save the whole weapon object. New weapon → add an entry to `WEAPONS`.
 
 ## 6. Conventions checklist
 

@@ -127,6 +127,11 @@ export const ENTITY_RENDERERS = {
         mapDraw: () => null,
         cull: true,
     },
+    teleport: {
+        draw: DefaultWorldRenderer.drawEnvironmentItem.bind(DefaultWorldRenderer),
+        mapDraw: () => null,
+        cull: true,
+    },
     envParallax: {
         draw: DefaultWorldRenderer.drawParallaxEnvironmentItem.bind(DefaultWorldRenderer),
         mapDraw: () => null,
