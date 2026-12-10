@@ -19,3 +19,5 @@ npm-debug.log*
 dist/
 .cache/
 
+# original/working asset files (licensed, not for redistribution)
+assets-src/
