@@ -19,6 +19,7 @@ import { MessageController } from "../systems/MessageController.js";
 import { PlayerPhysicsController } from "../systems/PlayerPhysicsController.js";
 import { EditorSceneRenderer } from "./EditorSceneRenderer.js";
 import { EditorPanel, loadLastKindKey } from "./EditorPanel.js";
+import { EditorStats, EDITOR_STATS_ROWS } from "./EditorStats.js";
 import { EditorToggle } from "./EditorToggle.js";
 import { EditorZoom } from "./EditorZoom.js";
 import { EDITOR_OBJECT_KINDS } from "./editorObjectKinds.js";
@@ -88,6 +89,7 @@ export class LevelEditor {
             document.getElementById("editor-panel"),
             document.getElementById("editor-delete-panel")
         );
+        this.stats = new EditorStats(document.getElementById("editor-stats"));
         this.status = document.getElementById("editor-status");
         this.undoButton = document.getElementById("editor-undo");
 
@@ -210,6 +212,7 @@ export class LevelEditor {
 
     start() {
         this.loadLevel();
+        this.stats.show(this.countObjects());
         this.restoreCameraFromUrl();
         this.attachMouse();
         this.attachKeyboard();
@@ -434,6 +437,15 @@ export class LevelEditor {
             }
         }
         return ids;
+    }
+
+    // Counts all loaded objects, also the ones hidden by the view toggles.
+    countObjects() {
+        const counts = {};
+        for (const { group } of EDITOR_STATS_ROWS) {
+            counts[group] = ID_GROUPS[group](this).reduce((sum, items) => sum + items.length, 0);
+        }
+        return counts;
     }
 
     getNewId(kind) {

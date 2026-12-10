@@ -2338,6 +2338,8 @@ export const LEVEL_001 = {
         GameFactory.grid.environment.electronic002({ x: 33, y: 139, w: 2, h: 1 }),
         GameFactory.grid.environment.electronics({ x: 36, y: 139, w: 3, h: 1 }),
         GameFactory.grid.environment.electronic001({ x: 41, y: 137, w: 2, h: 1 }),
+        GameFactory.grid.environment.graffiti({ x: 314, y: 88, text: "not bad at all!" }),
+        GameFactory.grid.environment.graffiti({ x: 326, y: 87, text: "LMAO", tilt: 12, fontSize: 14 }),
     ],
     backgroundItems: [
         //electronics floor 0

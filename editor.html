@@ -47,6 +47,39 @@
                 font: inherit;
                 cursor: pointer;
             }
+            /* Top-right HUD card; slides left of the right panel while that one is open */
+            #editor-stats {
+                position: fixed;
+                top: 8px;
+                right: 8px;
+                min-width: 150px;
+                padding: 8px 10px;
+                background: rgba(15, 23, 32, 0.8);
+                border-radius: 6px;
+                pointer-events: none;
+            }
+            #editor-panel:not([hidden]) ~ #editor-stats {
+                right: 288px;
+            }
+            .editor-stats-row {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 2px 0;
+            }
+            .editor-stats-swatch {
+                width: 10px;
+                height: 10px;
+                border-radius: 50%;
+            }
+            .editor-stats-label {
+                flex: 1;
+                opacity: 0.8;
+            }
+            .editor-stats-count {
+                font-weight: bold;
+                font-variant-numeric: tabular-nums;
+            }
             #editor-panel,
             #editor-delete-panel {
                 position: fixed;
@@ -136,6 +169,7 @@
         </div>
         <aside id="editor-panel" hidden></aside>
         <aside id="editor-delete-panel" hidden></aside>
+        <aside id="editor-stats" hidden></aside>
         <script type="module">
             import { LevelEditor } from "./src/editor/LevelEditor.js";
             import { resolveLevelId } from "./src/levels/levelsConfig.js";

@@ -894,7 +894,7 @@ export const MESSAGES = {
                 displayTime: 10000,
             },
             BATTERY001: {
-                lines: [{ text: "You have no idea how often these came in handy." }],
+                lines: [{ text: "You have no idea how" }, { text: "often these came in handy." }],
                 displayTime: 5000,
             },
             WALKIE_TALKIE001: {
@@ -938,8 +938,16 @@ export const MESSAGES = {
                     { text: "Jimmy used it to write his first games." },
                 ],
             },
+            DISK002: {
+                lines: [{ text: "Norton Commander." }],
+                displayTime: 3000,
+            },
+            DISK003: {
+                lines: [{ text: "Lost Days Of Spring." }, { text: "Patch v 1.1" }],
+                displayTime: 5000,
+            },
             CHIP001: {
-                lines: [{ text: "A Z80 chip. Looks like a bug that learned math." }],
+                lines: [{ text: "A Z80 chip. Looks like" }, { text: "a bug that learned math." }],
                 displayTime: 5000,
             },
             MOUSE001: {
@@ -953,12 +961,19 @@ export const MESSAGES = {
                 displayTime: 3000,
             },
             VRHEADSET001: {
-                lines: [{ text: "Back then, we pictured virtual reality a little differently." }],
+                lines: [
+                    { text: "Back then, we pictured" },
+                    { text: "virtual reality a little differently." },
+                ],
                 displayTime: 5000,
             },
             CASETTE002: {
                 lines: [{ text: "Tangerine Dream - Electronic Meditation" }],
                 displayTime: 5000,
+            },
+            CASETTE003: {
+                lines: [{ text: "Radiohead - OK Computer" }],
+                displayTime: 4000,
             },
             GAMEBOY001: {
                 lines: [{ text: "Even Dad used to play Mario now and then." }],
@@ -992,6 +1007,12 @@ export const MESSAGES = {
                     { text: "exactly what those screws looked like." },
                 ],
             },
+            SCREW002: {
+                lines: [
+                    { text: "Another screw for the collection." },
+                    { text: "I’ll have a whole PC put together in a while." },
+                ],
+            },
             POWERCABLE001: {
                 lines: [{ text: "Just the power cable from our PC." }],
                 displayTime: 5000,
@@ -1005,6 +1026,175 @@ export const MESSAGES = {
                     { text: "Maybe that’s exactly what was missing..." },
                 ],
                 displayTime: 5000,
+            },
+            CALCULATOR001: {
+                lines: [{ text: "A lifesaver in math class." }],
+                displayTime: 3000,
+            },
+            THERMALPASTE001: {
+                lines: [
+                    { text: "Thermal paste for the CPU. You know what real gambling is?" },
+                    { text: "Overclocking a Pentium to get Max Payne running" },
+                    { text: "and hoping your PC doesn’t go up in smoke." },
+                ],
+                displayTime: 11000,
+            },
+            SWARM001: {
+                lines: [
+                    { text: "This is how we pictured" },
+                    { text: "the swarm from Noise from Outer Space," },
+                    { text: "sealed inside a special container" },
+                ],
+                displayTime: 8000,
+            },
+            SWARM002: {
+                lines: [
+                    { text: "Do you know what the Swarm is?" },
+                    { text: "The Swarm is emergence in its purest form." },
+                    { text: "A collective mind in perfect harmony." },
+                    { text: "The Swarm is power." },
+                    { text: "The Swarm is a mystery..." },
+                ],
+                displayTime: 12000,
+            },
+            SWARM003: {
+                lines: [
+                    { text: "A little piece broke off. It kept" },
+                    { text: "moving like it knew where it was going." },
+                ],
+            },
+            SWARM004: {
+                lines: [
+                    { text: "Another specimen of the Swarm." },
+                    { text: "It looks like a little green star." },
+                ],
+            },
+            SWARM005: {
+                lines: [
+                    { text: "I thought I saw a face in this one." },
+                    { text: "Then it made the same face I was making." },
+                ],
+            },
+            TSHIRT001: {
+                lines: [{ text: "Just my black T-shirt." }],
+                displayTime: 3000,
+            },
+            TV001: {
+                lines: [
+                    { text: "When we stayed at Grandma’s over the summer," },
+                    { text: "she’d let us watch MacGyver." },
+                    { text: "I loved that guy. And Grandma, of course." },
+                ],
+                displayTime: 9000,
+            },
+            SEVENBALL: {
+                lines: [{ text: "Seven’s always been my lucky number." }],
+                displayTime: 4000,
+            },
+            LIBRARYCARD001: {
+                lines: [
+                    { text: "My card for the neighborhood library!" },
+                    { text: "I finally found it!" },
+                ],
+                displayTime: 6000,
+            },
+            REDBUTTON001: {
+                lines: [{ text: "A big red button." }, { text: "Tough choices can be... tough." }],
+                displayTime: 5000,
+            },
+            GREENBUTTON001: {
+                lines: [{ text: "A big green button." }],
+                displayTime: 3000,
+            },
+            MOUSE002: {
+                lines: [{ text: "A stylish black computer mouse." }],
+                displayTime: 3000,
+            },
+            SCREWDRIVER001: {
+                lines: [
+                    { text: "Now I can actually put a PC together all by myself!" },
+                    { text: "Jimmy was figuring this stuff out back in the ’90s." },
+                ],
+                displayTime: 9000,
+            },
+            LOCK001: {
+                lines: [
+                    { text: "Padlock. Just like the ones" },
+                    { text: "we used on our lockers at school." },
+                ],
+                displayTime: 5000,
+            },
+            TUXEDO001: {
+                lines: [{ text: "This is exactly what I wore to prom." }],
+                displayTime: 4000,
+            },
+            BOX001: {
+                lines: [
+                    { text: "And our Voodoo 3 graphics card" },
+                    { text: "came in a box just like this" },
+                    { text: "We’d been waiting forever for that thing." },
+                ],
+                displayTime: 8000,
+            },
+            GIFT001: {
+                lines: [
+                    { text: "And this is what I got Jimmy for his birthday." },
+                    { text: "A whopping 64 MB of RAM!" },
+                ],
+                displayTime: 6000,
+            },
+            CD002: {
+                lines: [{ text: "'SWARM Operating System, build 0.342313'" }],
+                displayTime: 4000,
+            },
+            HEADPHONES001: {
+                lines: [{ text: "Perfect for playing first-person shooters." }],
+                displayTime: 4000,
+            },
+            CONSOLE001: {
+                lines: [{ text: "Jimmy’s old handheld console." }],
+                displayTime: 3000,
+            },
+            PROCESSOR002: {
+                lines: [{ text: "INTEL PENTIUM 200 MMX" }],
+                displayTime: 4000,
+            },
+            WEBCAM001: {
+                lines: [{ text: "Our first webcam" }],
+                displayTime: 3000,
+            },
+            LAPTOP001: {
+                lines: [
+                    { text: "I remember that old laptop. The motherboard" },
+                    { text: "was so messed up that even Jimmy couldn’t fix it." },
+                ],
+            },
+            BOOK001: {
+                lines: [{ text: "'Graphics Programming in Turbo Pascal 6.0'" }],
+                displayTime: 4000,
+            },
+            TABLEWARE001: {
+                lines: [
+                    { text: "Aunt Meggy had a whole" },
+                    { text: "set of gold dishes. Luxury!" },
+                ],
+                displayTime: 5000,
+            },
+            TABLEWARE002: {
+                lines: [{ text: "A spoon from that set" }],
+                displayTime: 3000,
+            },
+            TABLEWARE003: {
+                lines: [{ text: "And a fork." }],
+                displayTime: 3000,
+            },
+            HEADPHONES002: {
+                lines: [
+                    { text: "These were my favorite headphones" },
+                    { text: "back when I was a teenager. I still remember" },
+                    { text: "Jimmy playing me some grunge on them!" },
+                ],
+                displayTime: 9000,
             },
         },
     },
