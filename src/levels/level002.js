@@ -1412,6 +1412,8 @@ export const LEVEL_002 = {
         GameFactory.grid.evilEye({ id: 70, startX: 297, targetX: 297, startY: 29, targetY: 43, speed: 5, health: 75, mainColor: "#db9510", secondaryColor: "#db9510" }),
         GameFactory.grid.evilEye({ id: 71, startX: 253, targetX: 253, startY: 33, targetY: 43, speed: 5, health: 75, mainColor: "#db9510", secondaryColor: "#db9510" }),
         GameFactory.grid.evilEye({ id: 72, startX: 265, targetX: 265, startY: 33, targetY: 43, speed: 7, health: 100, mainColor: "#bd067b", secondaryColor: "#bd067b" }),
+        GameFactory.grid.sludge({ id: 68, startX: 255, targetX: 266, startY: 71, targetY: 71, speed: 4, health: 150, mainColor: "#e61b09", secondaryColor: "#e61b09" }),
+        GameFactory.grid.sludge({ id: 69, startX: 211, targetX: 219, startY: 71, targetY: 71, speed: 4, health: 150, mainColor: "#e61b09", secondaryColor: "#e61b09" }),
     ],
     cannons: [
         GameFactory.grid.cannon({ id: 1, x: 45, y: 127, targetY: 133 }),
@@ -1794,6 +1796,8 @@ export const LEVEL_002 = {
             ...GameFactory.grid.rectOfCollectibles({ startId: 2033, x: 216, y: 51, w: 4, h: 1 }),
             ...GameFactory.grid.rectOfCollectibles({ startId: 2037, x: 231, y: 51, w: 2, h: 1 }),
             ...GameFactory.grid.rectOfCollectibles({ startId: 2039, x: 231, y: 45, w: 2, h: 1 }),
+            ...GameFactory.grid.rectOfCollectibles({ startId: 2041, x: 199, y: 65, w: 4, h: 1 }),
+            ...GameFactory.grid.rectOfCollectibles({ startId: 2045, x: 208, y: 66, w: 2, h: 5 }),
         ],
         splinters: [
             GameFactory.grid.splinters({ id: 1, x: 37, y: 115 }),
@@ -1892,6 +1896,10 @@ export const LEVEL_002 = {
             GameFactory.grid.splinters({ id: 94, x: 271, y: 60 }),
             GameFactory.grid.splinters({ id: 95, x: 384.5, y: 89 }),
             GameFactory.grid.splinters({ id: 96, x: 365, y: 76 }),
+            GameFactory.grid.splinters({ id: 97, x: 203, y: 65 }),
+            GameFactory.grid.splinters({ id: 98, x: 234, y: 63 }),
+            GameFactory.grid.splinters({ id: 99, x: 210, y: 64 }),
+            GameFactory.grid.splinters({ id: 100, x: 278.5, y: 53 }),
         ],
         heartContainers: [
             GameFactory.grid.heartContainers({ id: 1, x: 60.5, y: 108.5 }),
@@ -1983,26 +1991,26 @@ export const LEVEL_002 = {
             GameFactory.grid.artifact({ id: 37, x: 38, y: 89, cordX: 12, cordY: 7, message: MESSAGES.LEVEL_2.ARTIFACTS.TICKET001 }), //ticket001
             GameFactory.grid.artifact({ id: 62, x: 454, y: 5.5, cordX: 26, cordY: 4, message: MESSAGES.LEVEL_2.ARTIFACTS.TOOTHBRUSH001 }), //toothbrush001
             GameFactory.grid.artifact({ id: 57, x: 495.5, y: 4.5, cordX: 19, cordY: 0, message: MESSAGES.LEVEL_2.ARTIFACTS.SWEATER001 }), //sweater001
-            GameFactory.grid.artifact({ id: 69, x: 223.5, y: 66.5, url: "textures/icons-sf.png", cordX: 9, cordY: 0, message: MESSAGES.LEVEL_2.SWARM006 }), //swarm006
+            GameFactory.grid.artifact({ id: 69, x: 223.5, y: 66.5, url: "textures/icons-sf.png", cordX: 9, cordY: 0, message: MESSAGES.LEVEL_2.ARTIFACTS.SWARM006 }), //swarm006
             GameFactory.grid.artifact({ id: 71, x: 323, y: 71, cordX: 3, cordY: 8, message: MESSAGES.LEVEL_2.ARTIFACTS.GLASSESS001 }), //glasses001
             GameFactory.grid.artifact({ id: 84, x: 289, y: 37, cordX: 0, cordY: 0, message: MESSAGES.LEVEL_2.ARTIFACTS.CD003 }), //CD003
             GameFactory.grid.artifact({ id: 88, x: 288, y: 54, cordX: 23, cordY: 5, message: MESSAGES.LEVEL_2.ARTIFACTS.CASETTE004 }), //casette004
             GameFactory.grid.artifact({ id: 78, x: 323, y: 49, cordX: 5, cordY: 2, message: MESSAGES.LEVEL_2.ARTIFACTS.CIGARETTE001 }), //cigarette001
             GameFactory.grid.artifact({ id: 70, x: 296.5, y: 56.5, cordX: 17, cordY: 7, message: MESSAGES.LEVEL_2.ARTIFACTS.DESK001 }), //desk001
             GameFactory.grid.artifact({ id: 72, x: 314.5, y: 56.5, cordX: 17, cordY: 6, message: MESSAGES.LEVEL_2.ARTIFACTS.CHAIR001 }), //chair001
+            GameFactory.grid.artifact({ id: 3, x: 40, y: 101, cordX: 4, cordY: 13, message: MESSAGES.LEVEL_2.ARTIFACTS.BOOK002 }), //book002
+            GameFactory.grid.artifact({ id: 36, x: 49.5, y: 79.5, cordX: 1, cordY: 12, message: MESSAGES.LEVEL_2.ARTIFACTS.NOTE003 }), //note003
+            GameFactory.grid.artifact({ id: 5, x: 102.5, y: 114, cordX: 2, cordY: 0, message: MESSAGES.LEVEL_2.ARTIFACTS.PENCIL001 }), //pencil
+            GameFactory.grid.artifact({ id: 6, x: 117, y: 108, cordX: 4, cordY: 6, message: MESSAGES.LEVEL_2.ARTIFACTS.CASH001 }), //cash
+            GameFactory.grid.artifact({ id: 33, x: 59.5, y: 89.5, cordX: 17, cordY: 9, message: MESSAGES.LEVEL_2.ARTIFACTS.MARBLES001 }), //marbles001
+            GameFactory.grid.artifact({ id: 34, x: 11.5, y: 63.5, cordX: 23, cordY: 4, message: MESSAGES.LEVEL_2.ARTIFACTS.CASETTE005 }), //casette005
+            GameFactory.grid.artifact({ id: 39, x: 85.5, y: 79.5, cordX: 16, cordY: 1, message: MESSAGES.LEVEL_2.ARTIFACTS.AQUARIUM001 }), //aquarium001
+            GameFactory.grid.artifact({ id: 42, x: 75.5, y: 87.5, cordX: 22, cordY: 8, message: MESSAGES.LEVEL_2.ARTIFACTS.BOXING001 }), //boxing001
 
-            GameFactory.grid.artifact({ id: 3, x: 40, y: 101, cordX: 7, cordY: 1, message: "" }), //dice
-            GameFactory.grid.artifact({ id: 5, x: 102.5, y: 114, cordX: 4, cordY: 6, message: MESSAGES.LEVEL_1.ARTIFACTS.CASH }), //cash
-            GameFactory.grid.artifact({ id: 6, x: 117, y: 108, cordX: 15, cordY: 9, message: MESSAGES.LEVEL_1.ARTIFACTS.FLOWER }), //flower
-            GameFactory.grid.artifact({ id: 33, x: 59.5, y: 89.5, cordX: 24, cordY: 11, message: "" }),
-            GameFactory.grid.artifact({ id: 34, x: 11.5, y: 63.5, cordX: 23, cordY: 4, message: "" }),
-            GameFactory.grid.artifact({ id: 36, x: 49.5, y: 79.5, cordX: 1, cordY: 12, message: "" }),
-            
-            GameFactory.grid.artifact({ id: 38, x: 128.5, y: 86, cordX: 24, cordY: 15, message: "" }),
-            GameFactory.grid.artifact({ id: 39, x: 85.5, y: 79.5, cordX: 21, cordY: 15, message: "" }),
+
+            GameFactory.grid.artifact({ id: 38, x: 128.5, y: 86, cordX: 24, cordY: 8, message: "" }),
             GameFactory.grid.artifact({ id: 40, x: 128.5, y: 94.5, cordX: 20, cordY: 3, message: "" }),
             GameFactory.grid.artifact({ id: 41, x: 106.5, y: 79.5, cordX: 20, cordY: 4, message: "" }),
-            GameFactory.grid.artifact({ id: 42, x: 75.5, y: 87.5, cordX: 20, cordY: 5, message: "" }),
             GameFactory.grid.artifact({ id: 43, x: 145, y: 93, cordX: 19, cordY: 2, message: "" }),
             GameFactory.grid.artifact({ id: 51, x: 445.5, y: 45.5, cordX: 12, cordY: 7, message: "" }),
             GameFactory.grid.artifact({ id: 22, x: 376, y: 132, cordX: 20, cordY: 8, message: "" }),
@@ -4643,6 +4651,29 @@ export const LEVEL_002 = {
         GameFactory.grid.environment.terminalDirection({ x: 202.75, y: 71, direction: "left" }),
         GameFactory.grid.environment.terminalDirection({ x: 234, y: 55, direction: "left" }),
         GameFactory.grid.environment.terminalDirection({ x: 197, y: 60, direction: "left" }),
+        GameFactory.grid.environment.wallInside({ x: 207, y: 63 }),
+        GameFactory.grid.environment.wallInside({ x: 199, y: 70 }),
+        GameFactory.grid.environment.wallInside({ x: 195, y: 73 }),
+        GameFactory.grid.environment.wallInside({ x: 189, y: 74 }),
+        GameFactory.grid.environment.wallInside({ x: 200, y: 62 }),
+        GameFactory.grid.environment.wallInside({ x: 224, y: 23 }),
+        GameFactory.grid.environment.wallInside({ x: 218, y: 27 }),
+        GameFactory.grid.environment.wallInside({ x: 204, y: 29 }),
+        GameFactory.grid.environment.wallInside({ x: 194, y: 27 }),
+        GameFactory.grid.environment.electronics({ x: 202, y: 60, w: 4 }),
+        GameFactory.grid.environment.electronics({ x: 211, y: 74, w: 4 }),
+        GameFactory.grid.environment.electronics({ x: 202, y: 74, w: 3 }),
+        GameFactory.grid.environment.electronics({ x: 197, y: 62, w: 3 }),
+        GameFactory.grid.environment.electronics({ x: 199, y: 68, w: 3 }),
+        GameFactory.grid.environment.electronics({ x: 210, y: 61, w: 1, h: 2 }),
+        GameFactory.grid.environment.electronics({ x: 198, y: 69, w: 1, h: 2 }),
+        GameFactory.grid.environment.electronics({ x: 200, y: 69, w: 1, h: 2 }),
+        GameFactory.grid.environment.electronic003({ x: 199, y: 69, w: 1, h: 1 }),
+        GameFactory.grid.environment.electronic003({ x: 203, y: 61, w: 1, h: 1 }),
+        GameFactory.grid.environment.electronic003({ x: 205, y: 73, w: 1, h: 1 }),
+        GameFactory.grid.environment.electronic003({ x: 232, y: 73, w: 1, h: 1 }),
+        GameFactory.grid.environment.electronic003({ x: 225, y: 70, w: 1, h: 1 }),
+        GameFactory.grid.environment.electronic003({ x: 208, y: 64, w: 1, h: 1 }),
     ],
     foregroundItems: [
         //flowers and mushrooms (fountain)
@@ -5664,6 +5695,18 @@ export const LEVEL_002 = {
         GameFactory.grid.environment.groundCover({ x: 196, y: 60, w: 1, h: 1, layout: "groundOnlyLeft" }),
         GameFactory.grid.environment.groundCover({ x: 210, y: 60, w: 2, h: 1, layout: "groundOnlyRight" }),
         GameFactory.grid.environment.plant001({ x: 127, y: 115 }),
+        GameFactory.grid.environment.plant007({ x: 209, y: 63 }),
+        GameFactory.grid.environment.plant007({ x: 205, y: 67 }),
+        GameFactory.grid.environment.plant007({ x: 209, y: 59 }),
+        GameFactory.grid.environment.plant007({ x: 199, y: 59 }),
+        GameFactory.grid.environment.plant007({ x: 197, y: 62 }),
+        GameFactory.grid.environment.plant007({ x: 196, y: 70 }),
+        GameFactory.grid.environment.plant007({ x: 201, y: 69 }),
+        GameFactory.grid.environment.plant008({ x: 204, y: 61 }),
+        GameFactory.grid.environment.plant008({ x: 207, y: 69 }),
+        GameFactory.grid.environment.plant008({ x: 192.5, y: 71 }),
+        GameFactory.grid.environment.plant008({ x: 195.5, y: 61 }),
+        GameFactory.grid.environment.plant008({ x: 211, y: 62 }),
     ],
     checkpoints: [
         GameFactory.grid.checkpoint({ id: 1, x: 315, y: 108, w: 1, h: 3, reached: false }),

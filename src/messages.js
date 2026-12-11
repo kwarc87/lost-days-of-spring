@@ -945,6 +945,10 @@ export const MESSAGES = {
                 displayTime: 3000,
             },
             CASETTE004: {
+                lines: [{ text: "The biggest grunge hits of the summer of ’96." }],
+                displayTime: 5000,
+            },
+            CASETTE005: {
                 lines: [{ text: "Voivod - Nothingface" }],
                 displayTime: 3000,
             },
@@ -986,6 +990,29 @@ export const MESSAGES = {
                     { text: "- J." },
                 ],
                 displayTime: 8000,
+            },
+            NOTE002: {
+                lines: [
+                    { text: "My parents won't be home on August 15," },
+                    { text: "so I'm throwing a party at my place." },
+                    { text: "Maybe we'll finally get out of the losers' club." },
+                    { text: " " },
+                    { text: "It's gonna be AWESOME. You gotta be there." },
+                    { text: " " },
+                    { text: "See ya, Nathan" },
+                ],
+                displayTime: 12000,
+            },
+            NOTE003: {
+                lines: [
+                    { text: "Colin, do you remember the very" },
+                    { text: "first Noise from Outer Space comic?" },
+                    { text: "Remember how we got the idea for the Swarm?" },
+                    { text: "Nathan loved it!" },
+                    { text: " " },
+                    { text: "- J." },
+                ],
+                displayTime: 5000,
             },
             DISK001: {
                 lines: [
@@ -1036,18 +1063,7 @@ export const MESSAGES = {
                 lines: [{ text: "An old CRT monitor." }],
                 displayTime: 3000,
             },
-            NOTE002: {
-                lines: [
-                    { text: "My parents won't be home on August 15," },
-                    { text: "so I'm throwing a party at my place." },
-                    { text: "Maybe we'll finally get out of the losers' club." },
-                    { text: " " },
-                    { text: "It's gonna be AWESOME. You gotta be there." },
-                    { text: " " },
-                    { text: "See ya, Nathan" },
-                ],
-                displayTime: 12000,
-            },
+
             SCREW001: {
                 lines: [
                     { text: "A screw from our PC. Funny how I still remember" },
@@ -1223,6 +1239,10 @@ export const MESSAGES = {
                 lines: [{ text: "'Graphics Programming in Turbo Pascal 6.0'" }],
                 displayTime: 4000,
             },
+            BOOK002: {
+                lines: [{ text: "'2001: A Space Odyssey - Arthura C. Clarke'" }],
+                displayTime: 4000,
+            },
             TABLEWARE001: {
                 lines: [
                     { text: "Aunt Meggy had a whole" },
@@ -1281,6 +1301,39 @@ export const MESSAGES = {
                 lines: [
                     { text: "I’ll remember these uncomfortable" },
                     { text: "school chairs for the rest of my life." },
+                ],
+            },
+            PENCIL001: {
+                lines: [
+                    { text: "A 2B pencil. We used it to draw" },
+                    { text: "the first panels of Noise from Outer Space." },
+                ],
+            },
+            CASH001: {
+                lines: [
+                    { text: "$524. The first money I earned from" },
+                    { text: "our Noise from Outer Space comics." },
+                    { text: "I still remember the exact amount." },
+                ],
+                displayTime: 8000,
+            },
+            MARBLES001: {
+                lines: [
+                    { text: "We used to play with these after school." },
+                    { text: "If you knocked a marble out of the circle, you got to keep it." },
+                ],
+            },
+            AQUARIUM001: {
+                lines: [
+                    { text: "Jimmy’s friend Toby had a huge" },
+                    { text: "aquarium with some really exotic fish." },
+                ],
+            },
+            BOXING001: {
+                lines: [
+                    { text: "Remember Big Mike?" },
+                    { text: "The guy from the gym?" },
+                    { text: "Did I mention he practiced boxing, too?" },
                 ],
             },
         },
