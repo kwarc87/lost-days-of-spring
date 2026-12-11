@@ -4954,7 +4954,7 @@ export const LEVEL_001 = {
         GameFactory.grid.message({ id: "msg-6", x: 275, y: 132, w: 14, h: 4, offsetX: 0, offsetY: -3, lines: MESSAGES.LEVEL_1.MINI_MAP_HINT }),
         GameFactory.grid.message({ id: "msg-7", x: 350, y: 132, w: 10, h: 10, offsetX: 0, offsetY: -2, lines: MESSAGES.LEVEL_1.WELCOME, displayTime: 7000 }),
         GameFactory.grid.message({ id: "msg-8", x: 453, y: 132, w: 17, h: 7, offsetX: 0, offsetY: -2, title: MESSAGES.LEVEL_1.INTRO.title, lines: MESSAGES.LEVEL_1.INTRO.lines, displayTime: 7000 }),
-        GameFactory.grid.message({ id: "msg-9", x: 485, y: 120, w: 19, h: 8, offsetX: 0, offsetY: -2, lines: MESSAGES.LEVEL_1.FULLSCREEN_HINT }),
+        GameFactory.grid.message({ id: "msg-9", x: 485, y: 120, w: 19, h: 9, offsetX: 0, offsetY: -2, lines: MESSAGES.LEVEL_1.FULLSCREEN_HINT }),
     ],
     checkpoints: [
         GameFactory.grid.checkpoint({ id: 1, x: 473, y: 122, w: 1, h: 3, reached: false }),

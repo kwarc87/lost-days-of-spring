@@ -18,7 +18,7 @@ export function findIdAfterHighest(usedIds, firstId) {
 
 function formatValue(value) {
     if (Array.isArray(value)) {
-        return `[${value.join(", ")}]`;
+        return `[${value.map(formatValue).join(", ")}]`;
     }
     return typeof value === "string" ? JSON.stringify(value) : String(value);
 }

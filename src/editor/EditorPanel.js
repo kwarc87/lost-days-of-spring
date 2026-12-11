@@ -216,7 +216,7 @@ function createInput(field, initialValue) {
     if (field.input === "select") {
         return createSelect(field.options, true);
     }
-    if (field.input === "textarea") {
+    if (field.input === "textarea" || field.input === "textLines") {
         const textarea = document.createElement("textarea");
         textarea.rows = 3;
         textarea.value = initialValue ?? "";
@@ -245,6 +245,9 @@ function readInputValue(field, input) {
     }
     if (field.input === "numberList") {
         return input.value.split(",").map(Number);
+    }
+    if (field.input === "textLines") {
+        return input.value.split("\n").filter((line) => line.trim() !== "");
     }
     return field.input === "number" ? Number(input.value) : input.value;
 }

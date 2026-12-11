@@ -103,18 +103,18 @@ export const MESSAGES = {
             ],
         },
     ],
-    WEAPON_UPGRADED: [{ text: "Weapon has been upgraded", color: "#ffffff" }],
+    WEAPON_UPGRADED: [{ text: "Weapon upgraded", color: "#ffffff" }],
     HEART_CONTAINER_COLLECTED: [{ text: "Max life increased", color: "#ffffff" }],
     JETPACK_COLLECTED: [
-        { text: "Jetpack acquired", color: "#ffffff" },
+        { text: "You found a jetpack!", color: "#ffffff" },
         {
             segments: [
                 { text: "Press ", color: "#fff" },
                 { text: "jump ", color: "#f5c542" },
-                { text: "again in mid-air ", color: "#fff" },
+                { text: "again in the air ", color: "#fff" },
             ],
         },
-        { text: "to boost higher", color: "#fff" },
+        { text: "to fly higher", color: "#fff" },
     ],
 
     // ── Level 1 ───────────────────────────────────────────────────────────────
@@ -158,16 +158,16 @@ export const MESSAGES = {
             {
                 segments: [
                     {
-                        text: "To move forward / backward use ",
+                        text: "To move, use ",
                         color: "#fff",
                     },
                 ],
             },
             {
                 segments: [
-                    { text: "ARROW RIGHT", color: "#f5c542" },
-                    { text: " / ", color: "#fff" },
                     { text: "ARROW LEFT", color: "#f5c542" },
+                    { text: " / ", color: "#fff" },
+                    { text: "ARROW RIGHT", color: "#f5c542" },
                 ],
             },
         ],
@@ -232,7 +232,7 @@ export const MESSAGES = {
                     },
                     { text: "m ", color: "#f5c542" },
                     {
-                        text: "to display the minimap and track yout progress",
+                        text: "to open the map and track your progress",
                         color: "#fff",
                     },
                 ],
@@ -296,14 +296,14 @@ export const MESSAGES = {
                     {
                         text: "There was something classy about the game,",
                     },
-                    { text: " and we got totally hooked." },
+                    { text: "and we got totally hooked." },
                 ],
                 displayTime: 9000,
             },
             LIGHTER: {
                 lines: [
-                    { text: "Never liked smoking, but" },
-                    { text: "could be useful in some other ways." },
+                    { text: "I never liked smoking," },
+                    { text: "but a lighter can be useful." },
                 ],
                 displayTime: 5000,
             },
@@ -311,7 +311,7 @@ export const MESSAGES = {
                 lines: [
                     { text: "Having the poster of an NBA" },
                     {
-                        text: " player made you at least 20% cooler,",
+                        text: "player made you at least 20% cooler,",
                     },
                     { text: "even though I was never good at playing basketball." },
                 ],
@@ -373,9 +373,9 @@ export const MESSAGES = {
             },
             HOCKEYSTICK: {
                 lines: [
-                    { text: "Hockey never really clicked for me." },
+                    { text: "I never got into hockey." },
                     {
-                        text: "Toby - friend of Jimmy - couldn't get enough of it.",
+                        text: "Toby, Jimmy's friend, loved it.",
                     },
                 ],
                 displayTime: 5000,
@@ -426,15 +426,15 @@ export const MESSAGES = {
             },
             FOOTBALL: {
                 lines: [
-                    { text: "My worst nightmare in PE." },
-                    { text: "Somehow, Jimmy was even worse at it than I was." },
+                    { text: "My worst nightmare in gym class." },
+                    { text: "Jimmy was even worse at it than me." },
                 ],
             },
             CARD001: {
                 lines: [
-                    { text: "Jimmy could bluff with a straight face." },
+                    { text: "Jimmy was great at bluffing." },
                     {
-                        text: "I gave myself away every time.",
+                        text: "I always gave myself away.",
                     },
                 ],
                 displayTime: 5000,
@@ -500,8 +500,8 @@ export const MESSAGES = {
             },
             BATTERY: {
                 lines: [
-                    { text: "I had a whole army of these before" },
-                    { text: "I learned dead batteries could be toxic." },
+                    { text: "I collected lots of dead batteries," },
+                    { text: "until I learned they can be toxic." },
                 ],
             },
             WALKIE_TALKIE: {
@@ -533,7 +533,7 @@ export const MESSAGES = {
             STYLUS_PHONE: {
                 lines: [
                     { text: "It had a stylus..." },
-                    { text: "...and a whopping 128 MB of storage." },
+                    { text: "...and a huge 128 MB of storage." },
                 ],
                 displayTime: 5000,
             },
@@ -597,7 +597,7 @@ export const MESSAGES = {
             TOASTER: {
                 lines: [
                     {
-                        text: "Mom made the best mozzarella and chorizo toasties.",
+                        text: "Mom made the best mozzarella and chorizo sandwiches.",
                     },
                 ],
             },
@@ -605,7 +605,7 @@ export const MESSAGES = {
                 lines: [
                     { text: "A trusty flashlight." },
                     {
-                        text: "Nighttime trips to the woods behind Joe's junkyard.",
+                        text: "We used it on night trips to the woods behind Joe's junkyard.",
                     },
                 ],
             },
@@ -718,17 +718,17 @@ export const MESSAGES = {
             },
             FIRE_EXTINGUISHER: {
                 lines: [
-                    { text: "Things got really dangerous" },
-                    { text: "when Mr. Green's lab caught fire" },
+                    { text: "It got dangerous" },
+                    { text: "when Mr. Green's lab caught fire." },
                 ],
             },
             RAINY_BOOTS: {
-                lines: [{ text: "The official footwear of rainy days." }],
+                lines: [{ text: "Perfect shoes for rainy days." }],
                 displayTime: 5000,
             },
             PAPER_CLIP: {
                 lines: [
-                    { text: "Jimmy’s crew was just him, Toby, and Nathan." },
+                    { text: "Jimmy's crew was just him, Toby, and Nathan." },
                     { text: "Nathan could open any school locker with one of these." },
                 ],
                 displayTime: 8000,
@@ -763,16 +763,16 @@ export const MESSAGES = {
             },
             BASEBALL: {
                 lines: [
-                    { text: "Toby was the sportiest guy in Jimmy’s crew." },
-                    { text: "He was a pretty good pitcher." },
+                    { text: "Toby was the best athlete in Jimmy's crew." },
+                    { text: "He was a great pitcher." },
                 ],
             },
             SNEAKERS: {
                 lines: [
                     {
-                        text: "Sneakers. Grunge never really took over our school",
+                        text: "Sneakers. Grunge wasn't huge at our school,",
                     },
-                    { text: "but it definitely had its crowd." },
+                    { text: "but it had fans." },
                 ],
             },
             BARBELL: {
@@ -847,7 +847,7 @@ export const MESSAGES = {
                 ],
             },
             BAG: {
-                lines: [{ text: "Just my school backpack" }],
+                lines: [{ text: "Just my school backpack." }],
                 displayTime: 5000,
             },
             GIFT: {
@@ -874,24 +874,79 @@ export const MESSAGES = {
                 { text: "That was the party Jimmy skipped because" },
                 { text: "he was working on Lost Days Of Spring." },
                 { text: "" },
-                { text: "That’s when it all started to fall apart..." },
+                { text: "That's when it all started to fall apart..." },
             ],
+        },
+        MEMORY002: {
+            lines: [
+                { text: "Jimmy always loved computers and technology" },
+                { text: "He got me interested in them, too." },
+            ],
+        },
+        MEMORY003: {
+            lines: [
+                { text: "That maze was strange." },
+                { text: "I feel like it told me something about Jimmy." },
+                { text: '"Sometimes a passion can turn into an obsession."' },
+                { text: "Those were his own words." },
+            ],
+        },
+        MEMORY004: {
+            lines: [
+                { text: "In our comics, the Swarm was intelligent." },
+                { text: "But was it conscious?" },
+                { text: "That was the big question in our story." },
+                { text: "I mean, what is consciousness?" },
+                { text: "Is AI conscious?" },
+            ],
+        },
+        MEMORY005: {
+            lines: [
+                { text: "Did I mention that Jimmy worked" },
+                { text: "for an AI company as an adult?" },
+                { text: "Back then, AI was still in its early days." },
+            ],
+        },
+        MEMORY006: {
+            lines: [{ text: "Finally..." }],
         },
         ARTIFACTS: {
             CD001: {
                 lines: [
-                    { text: "This CD’s got a bunch of screensavers Jimmy made." },
+                    { text: "This CD's got a bunch of screensavers Jimmy made." },
                     { text: "Anyone even still remember what a screensaver is?" },
+                ],
+            },
+            CD002: {
+                lines: [{ text: "SWARM Operating System, build 0.342313" }],
+                displayTime: 4000,
+            },
+            CD003: {
+                lines: [
+                    { text: "SWARM Operating System, build 0.419426." },
+                    { text: "Early alpha. Do not access." },
                 ],
             },
             CASSETTE001: {
                 lines: [
                     { text: "You could get games on these, too!" },
                     { text: "A buddy of mine had a Commodore 64." },
-                    { text: "We’d hit Play and hold our breath, " },
+                    { text: "We'd hit Play and hold our breath, " },
                     { text: "hoping the game would load." },
                 ],
                 displayTime: 10000,
+            },
+            CASETTE002: {
+                lines: [{ text: "Tangerine Dream - Electronic Meditation" }],
+                displayTime: 4000,
+            },
+            CASETTE003: {
+                lines: [{ text: "Radiohead - OK Computer" }],
+                displayTime: 3000,
+            },
+            CASETTE004: {
+                lines: [{ text: "Voivod - Nothingface" }],
+                displayTime: 3000,
             },
             BATTERY001: {
                 lines: [{ text: "You have no idea how" }, { text: "often these came in handy." }],
@@ -925,7 +980,7 @@ export const MESSAGES = {
             },
             NOTE001: {
                 lines: [
-                    { text: "I’ve always loved computers." },
+                    { text: "I've always loved computers." },
                     { text: "But sometimes a passion " },
                     { text: "can turn into an obsession..." },
                     { text: "- J." },
@@ -953,7 +1008,7 @@ export const MESSAGES = {
             MOUSE001: {
                 lines: [
                     { text: "An old computer mouse." },
-                    { text: "Gotta be the kind with a ball inside!" },
+                    { text: "Probably the kind with a ball inside!" },
                 ],
             },
             UFO001: {
@@ -966,14 +1021,6 @@ export const MESSAGES = {
                     { text: "virtual reality a little differently." },
                 ],
                 displayTime: 5000,
-            },
-            CASETTE002: {
-                lines: [{ text: "Tangerine Dream - Electronic Meditation" }],
-                displayTime: 5000,
-            },
-            CASETTE003: {
-                lines: [{ text: "Radiohead - OK Computer" }],
-                displayTime: 4000,
             },
             GAMEBOY001: {
                 lines: [{ text: "Even Dad used to play Mario now and then." }],
@@ -991,11 +1038,11 @@ export const MESSAGES = {
             },
             NOTE002: {
                 lines: [
-                    { text: "My parents won’t be home on August 15," },
-                    { text: "so I’m throwing a party at my place." },
-                    { text: "Maybe we’ll finally get out of the losers’ club." },
+                    { text: "My parents won't be home on August 15," },
+                    { text: "so I'm throwing a party at my place." },
+                    { text: "Maybe we'll finally get out of the losers' club." },
                     { text: " " },
-                    { text: "It’s gonna be AWESOME. You gotta be there." },
+                    { text: "It's gonna be AWESOME. You gotta be there." },
                     { text: " " },
                     { text: "See ya, Nathan" },
                 ],
@@ -1010,7 +1057,7 @@ export const MESSAGES = {
             SCREW002: {
                 lines: [
                     { text: "Another screw for the collection." },
-                    { text: "I’ll have a whole PC put together in a while." },
+                    { text: "I'll have a whole PC put together in a while." },
                 ],
             },
             POWERCABLE001: {
@@ -1018,12 +1065,12 @@ export const MESSAGES = {
                 displayTime: 5000,
             },
             REDFLAG001: {
-                lines: [{ text: "A red flag means no swimming." }, { text: " Yeah, very funny" }],
+                lines: [{ text: "A red flag means no swimming." }, { text: "Yeah, very funny" }],
             },
             YING001: {
                 lines: [
                     { text: "An ancient Chinese symbol of balance." },
-                    { text: "Maybe that’s exactly what was missing..." },
+                    { text: "Maybe that's exactly what was missing..." },
                 ],
                 displayTime: 5000,
             },
@@ -1035,7 +1082,7 @@ export const MESSAGES = {
                 lines: [
                     { text: "Thermal paste for the CPU. You know what real gambling is?" },
                     { text: "Overclocking a Pentium to get Max Payne running" },
-                    { text: "and hoping your PC doesn’t go up in smoke." },
+                    { text: "and hoping your PC doesn't go up in smoke." },
                 ],
                 displayTime: 11000,
             },
@@ -1075,20 +1122,26 @@ export const MESSAGES = {
                     { text: "Then it made the same face I was making." },
                 ],
             },
+            SWARM006: {
+                lines: [
+                    { text: "The Swarm took the shape" },
+                    { text: "of a computer processor. Interesting..." },
+                ],
+            },
             TSHIRT001: {
                 lines: [{ text: "Just my black T-shirt." }],
                 displayTime: 3000,
             },
             TV001: {
                 lines: [
-                    { text: "When we stayed at Grandma’s over the summer," },
-                    { text: "she’d let us watch MacGyver." },
+                    { text: "When we stayed at Grandma's over the summer," },
+                    { text: "she'd let us watch MacGyver." },
                     { text: "I loved that guy. And Grandma, of course." },
                 ],
                 displayTime: 9000,
             },
             SEVENBALL: {
-                lines: [{ text: "Seven’s always been my lucky number." }],
+                lines: [{ text: "Seven's always been my lucky number." }],
                 displayTime: 4000,
             },
             LIBRARYCARD001: {
@@ -1113,7 +1166,7 @@ export const MESSAGES = {
             SCREWDRIVER001: {
                 lines: [
                     { text: "Now I can actually put a PC together all by myself!" },
-                    { text: "Jimmy was figuring this stuff out back in the ’90s." },
+                    { text: "Jimmy was figuring this stuff out back in the '90s." },
                 ],
                 displayTime: 9000,
             },
@@ -1131,8 +1184,8 @@ export const MESSAGES = {
             BOX001: {
                 lines: [
                     { text: "And our Voodoo 3 graphics card" },
-                    { text: "came in a box just like this" },
-                    { text: "We’d been waiting forever for that thing." },
+                    { text: "came in a box just like this." },
+                    { text: "We'd been waiting forever for that thing." },
                 ],
                 displayTime: 8000,
             },
@@ -1143,16 +1196,13 @@ export const MESSAGES = {
                 ],
                 displayTime: 6000,
             },
-            CD002: {
-                lines: [{ text: "'SWARM Operating System, build 0.342313'" }],
-                displayTime: 4000,
-            },
+
             HEADPHONES001: {
                 lines: [{ text: "Perfect for playing first-person shooters." }],
                 displayTime: 4000,
             },
             CONSOLE001: {
-                lines: [{ text: "Jimmy’s old handheld console." }],
+                lines: [{ text: "Jimmy's old handheld console." }],
                 displayTime: 3000,
             },
             PROCESSOR002: {
@@ -1166,7 +1216,7 @@ export const MESSAGES = {
             LAPTOP001: {
                 lines: [
                     { text: "I remember that old laptop. The motherboard" },
-                    { text: "was so messed up that even Jimmy couldn’t fix it." },
+                    { text: "was so messed up that even Jimmy couldn't fix it." },
                 ],
             },
             BOOK001: {
@@ -1195,6 +1245,43 @@ export const MESSAGES = {
                     { text: "Jimmy playing me some grunge on them!" },
                 ],
                 displayTime: 9000,
+            },
+            TICKET001: {
+                lines: [{ text: "A ticket to see the new Star Wars movie!" }],
+                displayTime: 4000,
+            },
+            TOOTHBRUSH001: {
+                lines: [
+                    { text: "You could use a toothbrush" },
+                    { text: "to clean dust out of a PC, too." },
+                ],
+                displayTime: 5000,
+            },
+            SWEATER001: {
+                lines: [
+                    { text: "My old sweater. It looks like" },
+                    { text: "something Freddy Krueger would wear" },
+                ],
+            },
+            GLASSESS001: {
+                lines: [{ text: "Jimmy’s glasses from his school days." }],
+                displayTime: 4000,
+            },
+            CIGARETTE001: {
+                lines: [
+                    { text: "Our director smoked these all the time." },
+                    { text: "Luckily, I never started smoking them." },
+                ],
+            },
+            DESK001: {
+                lines: [{ text: "We had desks just like this at our school." }],
+                displayTime: 5000,
+            },
+            CHAIR001: {
+                lines: [
+                    { text: "I’ll remember these uncomfortable" },
+                    { text: "school chairs for the rest of my life." },
+                ],
             },
         },
     },

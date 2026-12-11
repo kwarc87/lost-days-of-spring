@@ -121,6 +121,21 @@ function drawDeleteTargets(ctx, rects, lineWidth, zoom) {
     ctx.restore();
 }
 
+function drawMessageZones(ctx, messages, lineWidth, zoom) {
+    ctx.save();
+    ctx.fillStyle = "rgba(168, 85, 247, 0.15)";
+    ctx.strokeStyle = "rgba(168, 85, 247, 0.9)";
+    ctx.lineWidth = lineWidth;
+    for (const { x, y, w, h } of messages) {
+        ctx.fillRect(x, y, w, h);
+        ctx.strokeRect(x, y, w, h);
+    }
+    for (const { x, y, id } of messages) {
+        drawIdLabel(ctx, id, x, y, zoom);
+    }
+    ctx.restore();
+}
+
 export const EditorSceneRenderer = {
     draw(ctx, editor, now) {
         const camera = editor.cameraController.camera;
@@ -144,6 +159,7 @@ export const EditorSceneRenderer = {
         if (editor.showDebug) {
             DebugGridRenderer.draw(ctx, camera, editor.worldSize);
             drawTeleports(ctx, editor.teleportController.getTeleports());
+            drawMessageZones(ctx, editor.messages, markerWidth * 0.5, zoom);
             drawTileHighlight(ctx, editor.hoveredTile, "rgba(255, 255, 255, 0.6)", markerWidth);
         }
         // Objects that "Delete" would remove (also in preview mode)

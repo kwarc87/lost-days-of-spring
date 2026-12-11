@@ -56,6 +56,7 @@ const ID_GROUPS = {
     cannons: (editor) => [editor.combatController.getCannons()],
     teleports: (editor) => [editor.teleportController.getTeleports()],
     pools: (editor) => [editor.pools],
+    messages: (editor) => [editor.messages],
 };
 
 // Returns the server's JSON answer; throws with the server's error message when the request fails.
@@ -195,6 +196,8 @@ export class LevelEditor {
         this.parallaxItems = loaded.parallaxItems;
         this.background = loaded.background;
         this.pools = levelData.pools ?? [];
+        // Only the level's own messages (the message controller also holds hack panel and checkpoint ones)
+        this.messages = levelData.messages ?? [];
 
         // Drawn at the level start position as a reference point
         this.player = GameFactory.player({ weapon: GameFactory.weapon() });
@@ -452,9 +455,20 @@ export class LevelEditor {
         if (kind.id === null) {
             return null;
         }
-        const usedIds = this.collectUsedIds(kind.id.group);
-        const findId = kind.id.block ? findIdAfterHighest : findFirstFreeId;
-        return findId(usedIds, kind.id.firstId);
+        const { group, firstId, block, prefix = "" } = kind.id;
+        const usedIds = this.collectUsedIds(group);
+        const findId = block ? findIdAfterHighest : findFirstFreeId;
+        if (!prefix) {
+            return findId(usedIds, firstId);
+        }
+        // Ids like "msg-3": the number is chosen among the ids with the same prefix
+        const usedNumbers = new Set(
+            [...usedIds]
+                .filter((id) => typeof id === "string" && id.startsWith(prefix))
+                .map((id) => Number(id.slice(prefix.length)))
+                .filter(Number.isInteger)
+        );
+        return `${prefix}${findId(usedNumbers, firstId)}`;
     }
 
     openForm(kindKey) {

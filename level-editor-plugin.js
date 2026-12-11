@@ -246,7 +246,10 @@ function assertTrustedRequest(req) {
 
 function isAllowedValue(value) {
     if (Array.isArray(value)) {
-        return value.every((item) => typeof item === "number" && Number.isFinite(item));
+        return value.every(
+            (item) =>
+                typeof item === "string" || (typeof item === "number" && Number.isFinite(item))
+        );
     }
     return (
         typeof value === "string" ||
@@ -274,7 +277,7 @@ function validateEntryRequest(kinds, { kind: kindKey, factoryName, props }) {
             throw new Error(`Field "${name}" is not allowed for ${kindKey}`);
         }
         if (!isAllowedValue(value)) {
-            throw new Error(`Field "${name}" must be a number, string, boolean or list of numbers`);
+            throw new Error(`Field "${name}" must be a number, string, boolean or list of them`);
         }
     }
     return kind;

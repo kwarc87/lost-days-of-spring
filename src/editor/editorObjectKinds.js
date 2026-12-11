@@ -9,7 +9,8 @@ import { platformCaves } from "../renderers/PlatformRenderers.js";
 //
 // id: null when the kind has no id, otherwise
 // { field: name of the id prop, firstId, group: which ids it must not collide with (see
-// ID_GROUPS in LevelEditor.js), block: true when the entry uses a range of ids from `field` }.
+// ID_GROUPS in LevelEditor.js), block: true when the entry uses a range of ids from `field`,
+// prefix (optional): the id is a string "<prefix><number>" instead of a plain number }.
 //
 // fixedProps (optional): props always added to the saved entry, without a form field.
 
@@ -330,6 +331,32 @@ export const EDITOR_OBJECT_KINDS = {
             // Ids of the temporary platforms it controls, comma-separated, e.g. 3001, 3002
             { name: "platformIds", input: "numberList" },
             { name: "hintMessage", input: "checkbox" },
+        ],
+    },
+    message: {
+        label: "Message",
+        section: "messages",
+        id: { field: "id", firstId: 0, group: "messages", block: false, prefix: "msg-" },
+        factoryPath: "GameFactory.grid",
+        factoryOwner: GameFactory.grid,
+        factoryNames: ["message"],
+        // The message shows when the player enters the x/y/w/h zone. Texts are white; colors
+        // and key highlights need a hand-written entry (see MESSAGES in messages.js).
+        // offsetX/offsetY move the panel (tiles), displayTime and delay are in ms.
+        // lines: one line of text per line of the field.
+        fields: [
+            { name: "x", input: "number" },
+            { name: "y", input: "number" },
+            { name: "w", input: "number", defaultValue: 10 },
+            { name: "h", input: "number", defaultValue: 10 },
+            { name: "title", input: "text" },
+            { name: "lines", input: "textLines" },
+            { name: "offsetX", input: "number" },
+            { name: "offsetY", input: "number" },
+            { name: "displayTime", input: "number" },
+            { name: "delay", input: "number" },
+            { name: "relatedTo", input: "select", options: ["viewPort", "hitBox"] },
+            { name: "strategy", input: "select", options: ["single", "multiple"] },
         ],
     },
     terminal: {

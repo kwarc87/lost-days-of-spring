@@ -5,6 +5,10 @@ let _nextCheckpointPlatformId = 9001;
 let _nextTeleportPlatformId = 8001;
 let _nextPoolPlatformId = 7001;
 
+// Message texts are objects ({ text, color } or { segments }); a plain string is
+// shorthand for white text, so short messages can be written (and generated) by hand.
+const toMessageText = (text) => (typeof text === "string" ? { text } : text);
+
 export const GameFactory = {
     // Sprite/world scale. Single source of truth: every world-pixel quantity
     // derives from this. GRID = 16px tile * SCALE.
@@ -481,8 +485,8 @@ export const GameFactory = {
         h,
         offsetX,
         offsetY,
-        ...(title !== undefined && { title }),
-        lines: lines ?? [],
+        ...(title !== undefined && { title: toMessageText(title) }),
+        lines: (lines ?? []).map(toMessageText),
         relatedTo,
         strategy,
         ...(displayTime !== undefined && { displayTime }),
