@@ -439,7 +439,7 @@ export const platformCaves = {
         ...BASE_CRACKS_TILESET,
         sprites: onlyTopRightClean(CRACKS_FULL),
     },
-    cracksSimple: {
+    plain: {
         ...BASE_CRACKS_TILESET,
         sprites: repeatAllTiles3x3(CRACKS_FULL.mid),
     },
@@ -457,6 +457,14 @@ export const platformCaves = {
     boardOneDirection: {
         ...BASE_TILESET,
         sprites: oneDirectionBoard3x3({ x: 32, y: 16 }),
+    },
+    boardOneDirectionLeftCap: {
+        ...BASE_TILESET,
+        sprites: oneDirectionBoard3x3({ x: 32, y: 16, connectorRight: { x: 128, y: 16 } }),
+    },
+    boardOneDirectionRightCap: {
+        ...BASE_TILESET,
+        sprites: oneDirectionBoard3x3({ x: 32, y: 16, connectorLeft: { x: 128, y: 16 } }),
     },
     boardRightCap: {
         ...BASE_TILESET,
@@ -639,6 +647,14 @@ export const platformCaves = {
     },
 };
 
+function getLayoutDef(layout) {
+    return platformCaves[layout] ?? platformCaves.ground;
+}
+
+function isImgReady(img) {
+    return img.complete && img.naturalWidth > 0;
+}
+
 function getTileKey(col, row, cols, rows) {
     const isLeft = col === 0;
     const isRight = col === cols - 1;
@@ -674,9 +690,19 @@ function getTileKey(col, row, cols, rows) {
     return "mid";
 }
 
+// A one row / one column thick platform only resolves top / left keys, so layouts may provide
+// `oneRow` / `oneCol` maps that override them for that case.
+function getSpriteDef(sprites, key, cols, rows) {
+    return (
+        (rows === 1 && sprites.oneRow?.[key]) ||
+        (cols === 1 && sprites.oneCol?.[key]) ||
+        sprites[key]
+    );
+}
+
 // A sprite def is a single sprite, an array of variants cycled per tile, or a function
 // `(col, cols) => sprite` for layouts that depend on the platform width.
-function pickSpriteVariant(spriteDef, key, col, row, cols) {
+function pickSpriteVariant(spriteDef, sprites, col, row, cols) {
     if (typeof spriteDef === "function") {
         return spriteDef(col, cols);
     }
@@ -686,7 +712,10 @@ function pickSpriteVariant(spriteDef, key, col, row, cols) {
     if (spriteDef.length === 0) {
         return null;
     }
-    const idx = key === "left" || key === "right" ? row : col;
+    // Side-column variants alternate down the rows, also when reused for corner tiles
+    // (e.g. `onlyLeft` puts `left` into bLeft); all other variants alternate along the columns.
+    const isSideColumn = spriteDef === sprites.left || spriteDef === sprites.right;
+    const idx = isSideColumn ? row : col;
     return spriteDef[idx % spriteDef.length];
 }
 
@@ -719,10 +748,21 @@ function cullRange(cameraPos, cameraSize, margin, platformPos, tileSize, count) 
     return { start, end };
 }
 
-function drawTiled(ctx, platform, def, showDebug, camera) {
+// Resolves the sprite for one tile of the platform, or null when the layout has none there.
+function resolveSprite(def, key, col, row, cols, rows) {
+    const spriteDef = getSpriteDef(def.sprites, key, cols, rows);
+    if (!spriteDef) {
+        return null;
+    }
+    return pickSpriteVariant(spriteDef, def.sprites, col, row, cols);
+}
+
+// Shared geometry of a tiled platform: pixel-snapped origin, size in tiles and the range of
+// tiles visible in the camera. Returns null when there is nothing to draw.
+function getTileGrid(ctx, platform, def, camera) {
     const { w, h } = platform;
     if (!def?.sprites || w <= 0 || h <= 0) {
-        return;
+        return null;
     }
 
     const x = Math.round(platform.x);
@@ -742,8 +782,19 @@ function drawTiled(ctx, platform, def, showDebug, camera) {
     const { start: startCol, end: endCol } = cullRange(camX, camW, margin, x, tileWidth, cols);
     const { start: startRow, end: endRow } = cullRange(camY, camH, margin, y, tileHeight, rows);
 
+    return { x, y, cols, rows, tileWidth, tileHeight, startCol, endCol, startRow, endRow };
+}
+
+function drawTiled(ctx, platform, def, showDebug, camera) {
+    const grid = getTileGrid(ctx, platform, def, camera);
+    if (!grid) {
+        return;
+    }
+    const { x, y, cols, rows, tileWidth, tileHeight, startCol, endCol, startRow, endRow } = grid;
+    const { w, h } = platform;
+
     const img = getImg(def.path);
-    const imgReady = img.complete && img.naturalWidth > 0;
+    const imgReady = isImgReady(img);
     if (!def.midFill && !def.bodyFill && !imgReady) {
         return;
     }
@@ -793,12 +844,7 @@ function drawTiled(ctx, platform, def, showDebug, camera) {
                     continue;
                 }
 
-                const spriteDef = def.sprites[key];
-                if (!spriteDef) {
-                    continue;
-                }
-
-                const sprite = pickSpriteVariant(spriteDef, key, col, row, cols);
+                const sprite = resolveSprite(def, key, col, row, cols, rows);
                 if (!sprite) {
                     continue;
                 }
@@ -825,6 +871,42 @@ function drawTiled(ctx, platform, def, showDebug, camera) {
     }
 }
 
+// Second pass for platforms with `overhangOnTop`: redraws whole bottom-row tiles that have
+// `padBottom` (they hang below the hitbox), so they can be layered above the player, enemies etc.
+// (see SceneRenderer).
+function drawBottomOverhang(ctx, platform, def, camera) {
+    const grid = getTileGrid(ctx, platform, def, camera);
+    if (!grid) {
+        return;
+    }
+    const { x, y, cols, rows, tileWidth, tileHeight, startCol, endCol, startRow, endRow } = grid;
+
+    const lastRow = rows - 1;
+    if (lastRow < startRow || lastRow > endRow) {
+        return;
+    }
+
+    const img = getImg(def.path);
+    if (!isImgReady(img)) {
+        return;
+    }
+
+    const prevSmoothing = ctx.imageSmoothingEnabled;
+    ctx.imageSmoothingEnabled = false;
+
+    for (let col = startCol; col <= endCol; col++) {
+        const key = getTileKey(col, lastRow, cols, rows);
+        const sprite = resolveSprite(def, key, col, lastRow, cols, rows);
+        if (!sprite?.padBottom) {
+            continue;
+        }
+
+        drawSprite(ctx, img, sprite, def, x + col * tileWidth, y + lastRow * tileHeight);
+    }
+
+    ctx.imageSmoothingEnabled = prevSmoothing;
+}
+
 const SIMPLE_PLATFORM_DEFAULT_COLOR = "#3b1158";
 
 function drawSimpleTiled(ctx, platform) {
@@ -843,13 +925,13 @@ export const DefaultPlatformRenderer = {
             drawSimpleTiled(ctx, platform);
             return;
         }
-        drawTiled(
-            ctx,
-            platform,
-            platformCaves[platform.layout] ?? platformCaves.ground,
-            showDebug,
-            camera
-        );
+        drawTiled(ctx, platform, getLayoutDef(platform.layout), showDebug, camera);
+    },
+    drawOverhang(ctx, platform, { camera } = {}) {
+        if (platform.layout === "simple") {
+            return;
+        }
+        drawBottomOverhang(ctx, platform, getLayoutDef(platform.layout), camera);
     },
     drawHiddenWall(ctx, wall, { debug: showDebug = false, camera } = {}) {
         const opacityTarget = wall.entered
@@ -871,7 +953,7 @@ export const DefaultPlatformRenderer = {
 
         const prev = ctx.globalAlpha;
         ctx.globalAlpha = prev * opacity;
-        drawTiled(ctx, wall, platformCaves[wall.layout] ?? platformCaves.ground, showDebug, camera);
+        drawTiled(ctx, wall, getLayoutDef(wall.layout), showDebug, camera);
         ctx.globalAlpha = prev;
     },
     drawTemporaryPlatform(ctx, platform, opts) {

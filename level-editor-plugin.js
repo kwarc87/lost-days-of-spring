@@ -4,8 +4,8 @@ import path from "node:path";
 // Dev-only Vite plugin used by the level editor (editor.html). The browser cannot write
 // files, so the editor POSTs the new object as plain data here; this plugin validates it,
 // builds one line of level code and inserts it at the end of the right section of
-// src/levels/levelXXX.js. It can also find the entries under a tile and delete them, and
-// it keeps the undo history.
+// src/levels/levelXXX.js. It can also find the entries under a tile, replace or delete them,
+// and it keeps the undo history.
 //
 // Security: only requests from the editor page on this computer are accepted (see
 // assertTrustedRequest), and the client never sends code – only values that are
@@ -16,6 +16,7 @@ import path from "node:path";
 const ADD_ENTRY_ENDPOINT = "/__level-editor/add-entry";
 const FIND_ENTRIES_ENDPOINT = "/__level-editor/find-entries";
 const DELETE_ENTRIES_ENDPOINT = "/__level-editor/delete-entries";
+const REPLACE_ENTRY_ENDPOINT = "/__level-editor/replace-entry";
 const UNDO_ENDPOINT = "/__level-editor/undo";
 
 // The same modules the editor uses, loaded through Vite so they always match the client.
@@ -164,8 +165,62 @@ function findSectionOrNull(source, section) {
     }
 }
 
-// Entries whose objects overlap the tile: { section, lineIndex, line, rects }.
-export function findEntriesAtTile(source, sections, tile, { evaluationContext, hitTest }) {
+// A call with one object literal: `GameFactory.grid.solid({ ... })`, optionally spread.
+const ENTRY_CALL_PATTERN = /^(?:\.\.\.)?([\w.]+)\.(\w+)\(\s*(\{.*\})\s*\),?$/;
+
+function isPlainObject(value) {
+    return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+// Reads an entry line back into what the editor form edits: { kindKey, factoryName, props },
+// or null when the line cannot be edited (no matching kind, arguments that are not plain
+// values such as MESSAGES.x, props the form does not have, ...). The object literal comes from
+// the level file itself and is evaluated without access to anything (like evaluateEntryLine).
+export function parseEntryLine(code, section, kinds) {
+    const match = ENTRY_CALL_PATTERN.exec(code);
+    if (!match) {
+        return null;
+    }
+    const [, factoryPath, factoryName, argsLiteral] = match;
+    let props;
+    try {
+        props = new Function(`return (${argsLiteral});`)();
+    } catch {
+        return null;
+    }
+    if (!isPlainObject(props) || !Object.values(props).every(isAllowedValue)) {
+        return null;
+    }
+    for (const [kindKey, kind] of Object.entries(kinds)) {
+        if (
+            kind.section !== section ||
+            kind.factoryPath !== factoryPath ||
+            !kind.factoryNames.includes(factoryName)
+        ) {
+            continue;
+        }
+        const fixedProps = kind.fixedProps ?? {};
+        const fieldNames = new Set(kind.fields.map((field) => field.name));
+        if (kind.id !== null) {
+            fieldNames.add(kind.id.field);
+        }
+        // Fixed props are not in the form, so the line must have exactly their fixed values
+        const hasFixedValues = Object.entries(fixedProps).every(
+            ([name, value]) => JSON.stringify(props[name]) === JSON.stringify(value)
+        );
+        const formProps = Object.fromEntries(
+            Object.entries(props).filter(([name]) => !Object.hasOwn(fixedProps, name))
+        );
+        if (hasFixedValues && Object.keys(formProps).every((name) => fieldNames.has(name))) {
+            return { kindKey, factoryName, props: formProps };
+        }
+    }
+    return null;
+}
+
+// Entries whose objects overlap the tile: { section, lineIndex, line, rects, edit }, where
+// `edit` is what parseEntryLine returns (null when the entry cannot be edited).
+export function findEntriesAtTile(source, sections, tile, { evaluationContext, hitTest, kinds }) {
     const entries = [];
     for (const section of sections) {
         const found = findSectionOrNull(source, section);
@@ -184,7 +239,13 @@ export function findEntriesAtTile(source, sections, tile, { evaluationContext, h
             }
             const rects = hitTest.getEntryRects(section, objects);
             if (hitTest.isTileHit(rects, tile, evaluationContext.GameFactory.GRID)) {
-                entries.push({ section, lineIndex, line: lines[lineIndex].trim(), rects });
+                entries.push({
+                    section,
+                    lineIndex,
+                    line: lines[lineIndex].trim(),
+                    rects,
+                    edit: parseEntryLine(code, section, kinds),
+                });
             }
         }
     }
@@ -192,24 +253,65 @@ export function findEntriesAtTile(source, sections, tile, { evaluationContext, h
 }
 
 // The client sends back what the server found earlier ({ section, lineIndex, line }); an entry
-// is only removed when that exact line is still there, so a stale request cannot delete
-// anything else. Returns the new source and the removed lines (ascending, for undo).
+// is only changed when that exact line is still there, so a stale request cannot touch
+// anything else.
+function assertEntryUnchanged(source, lines, sections, { section, lineIndex, line }) {
+    const found = sections.includes(section) ? findSectionOrNull(source, section) : null;
+    const inSection =
+        found &&
+        Number.isInteger(lineIndex) &&
+        lineIndex > found.sectionStart &&
+        lineIndex < found.sectionEnd;
+    if (
+        !inSection ||
+        lines[lineIndex].trim() !== line ||
+        !ENTRY_LINE_PATTERN.test(getEntryCode(lines[lineIndex]))
+    ) {
+        throw new Error("The level file changed since the entries were found, try again");
+    }
+}
+
+// Replaces the code of one entry, keeping its indentation and trailing comment.
+// Returns the new source and both full lines (for undo).
+export function replaceEntry(source, sections, entry, newCode) {
+    const eol = source.includes("\r\n") ? "\r\n" : "\n";
+    const lines = source.split(eol);
+    assertEntryUnchanged(source, lines, sections, entry);
+    const oldLine = lines[entry.lineIndex];
+    const indent = oldLine.slice(0, oldLine.length - oldLine.trimStart().length);
+    const comment = oldLine.slice(stripLineComment(oldLine).length);
+    const newLine = indent + newCode + comment;
+    lines[entry.lineIndex] = newLine;
+    return { source: lines.join(eol), oldLine, newLine };
+}
+
+// Undo of replaceEntry: swaps the line back, looked up by its exact text (the occurrence
+// nearest to the old index), so manual edits elsewhere in the file survive.
+export function replaceLine(source, index, currentLine, replacement) {
+    const eol = source.includes("\r\n") ? "\r\n" : "\n";
+    const lines = source.split(eol);
+    let foundIndex = -1;
+    lines.forEach((line, i) => {
+        const isCloser = foundIndex === -1 || Math.abs(i - index) < Math.abs(foundIndex - index);
+        if (line === currentLine && isCloser) {
+            foundIndex = i;
+        }
+    });
+    if (foundIndex === -1) {
+        throw new Error(`Entry not found (edited by hand?): ${currentLine.trim()}`);
+    }
+    lines[foundIndex] = replacement;
+    return lines.join(eol);
+}
+
+// Returns the new source and the removed lines (ascending, for undo).
 export function removeEntries(source, sections, entries) {
     const eol = source.includes("\r\n") ? "\r\n" : "\n";
     const lines = source.split(eol);
     const indexes = new Set();
-    for (const { section, lineIndex, line } of entries) {
-        const found = sections.includes(section) ? findSectionOrNull(source, section) : null;
-        const inSection = found && lineIndex > found.sectionStart && lineIndex < found.sectionEnd;
-        if (
-            !inSection ||
-            !Number.isInteger(lineIndex) ||
-            lines[lineIndex].trim() !== line ||
-            !ENTRY_LINE_PATTERN.test(getEntryCode(lines[lineIndex]))
-        ) {
-            throw new Error("The level file changed since the entries were found, try again");
-        }
-        indexes.add(lineIndex);
+    for (const entry of entries) {
+        assertEntryUnchanged(source, lines, sections, entry);
+        indexes.add(entry.lineIndex);
     }
     const removed = [...indexes]
         .sort((a, b) => a - b)
@@ -336,7 +438,8 @@ export function levelEditorPlugin() {
     // Undo history per level file: what was changed, not file snapshots (Command pattern),
     // so manual edits made in the meantime survive an undo. Lives only in dev-server memory,
     // so a server restart clears it.
-    // Operations: { type: "add", section, entryLine } or { type: "delete", removed }.
+    // Operations: { type: "add", section, entryLine }, { type: "delete", removed } or
+    // { type: "replace", lineIndex, oldLine, newLine }.
     const undoStacks = new Map(); // filePath -> [operation]
 
     const getUndoStack = (filePath) => {
@@ -350,6 +453,8 @@ export function levelEditorPlugin() {
     const UNDO_ACTIONS = {
         add: (source, { section, entryLine }) => removeEntryFromSection(source, section, entryLine),
         delete: (source, { removed }) => restoreLines(source, removed),
+        replace: (source, { lineIndex, oldLine, newLine }) =>
+            replaceLine(source, lineIndex, newLine, oldLine),
     };
 
     return {
@@ -384,9 +489,43 @@ export function levelEditorPlugin() {
                     fs.readFileSync(filePath, "utf8"),
                     getEditableSections(EDITOR_OBJECT_KINDS),
                     { x, y },
-                    { evaluationContext: { GameFactory, MESSAGES }, hitTest }
+                    {
+                        evaluationContext: { GameFactory, MESSAGES },
+                        hitTest,
+                        kinds: EDITOR_OBJECT_KINDS,
+                    }
                 );
                 return { entries };
+            });
+
+            usePostEndpoint(server, REPLACE_ENTRY_ENDPOINT, async (request) => {
+                const { EDITOR_OBJECT_KINDS } = await server.ssrLoadModule(OBJECT_KINDS_MODULE);
+                const { buildEntryLine } = await server.ssrLoadModule(ENTRY_BUILDER_MODULE);
+                const kind = validateEntryRequest(EDITOR_OBJECT_KINDS, request);
+                if (request.entry?.section !== kind.section) {
+                    throw new Error("The entry is not in the section of this kind");
+                }
+                const newCode = buildEntryLine(kind, request.factoryName, request.props);
+                const filePath = getLevelFilePath(server.config.root, request.level);
+                let operation;
+                updateFile(filePath, (source) => {
+                    const { entry } = request;
+                    const result = replaceEntry(
+                        source,
+                        getEditableSections(EDITOR_OBJECT_KINDS),
+                        entry,
+                        newCode
+                    );
+                    operation = {
+                        type: "replace",
+                        lineIndex: entry.lineIndex,
+                        oldLine: result.oldLine,
+                        newLine: result.newLine,
+                    };
+                    return result.source;
+                });
+                getUndoStack(filePath).push(operation);
+                return { ok: true };
             });
 
             usePostEndpoint(server, DELETE_ENTRIES_ENDPOINT, async (request) => {

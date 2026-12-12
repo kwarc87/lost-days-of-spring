@@ -913,8 +913,10 @@ export const MESSAGES = {
         ARTIFACTS: {
             CD001: {
                 lines: [
-                    { text: "This CD's got a bunch of screensavers Jimmy made." },
-                    { text: "Anyone even still remember what a screensaver is?" },
+                    { text: "This CD's got a bunch of" },
+                    { text: "screensavers Jimmy made." },
+                    { text: "Anyone even still remember" },
+                    { text: "what a screensaver is?" },
                 ],
             },
             CD002: {
@@ -974,10 +976,9 @@ export const MESSAGES = {
             },
             NOTEBOOK001: {
                 lines: [
-                    { text: "Jimmy and I drew the first panels " },
-                    { text: "of 'Noise from Outer Space' in this notebook " },
-                    { text: "when we were kids. Years later, " },
-                    { text: "when I was an adult, an established publisher " },
+                    { text: "Jimmy and I drew the first panels of" },
+                    { text: "'Noise from Outer Space' in this notebook when we were kids." },
+                    { text: " Years later, when I was an adult, an established publisher" },
                     { text: "put it out as a proper comic series." },
                 ],
                 displayTime: 12000,
@@ -1026,6 +1027,13 @@ export const MESSAGES = {
             },
             DISK003: {
                 lines: [{ text: "Lost Days Of Spring." }, { text: "Patch v 1.1" }],
+                displayTime: 5000,
+            },
+            DISK004: {
+                lines: [
+                    { text: "The best collection of computer" },
+                    { text: "viruses by Jimmy La Mehr." },
+                ],
                 displayTime: 5000,
             },
             CHIP001: {
@@ -1334,6 +1342,30 @@ export const MESSAGES = {
                     { text: "Remember Big Mike?" },
                     { text: "The guy from the gym?" },
                     { text: "Did I mention he practiced boxing, too?" },
+                ],
+            },
+            LUNCHBAG001: {
+                lines: [{ text: "My school lunch bag." }, { text: "Inside are Mom’s cookies!" }],
+                displayTime: 5000,
+            },
+            MAGNET001: {
+                lines: [
+                    { text: "Did you know a strong magnet" },
+                    { text: "can erase data on a floppy disk?" },
+                ],
+                displayTime: 6000,
+            },
+            SHOELACE001: {
+                lines: [
+                    { text: "Just a shoelace from a sneaker.shoelace" },
+                    { text: "There was a whole collection of shoes" },
+                    { text: "hanging from a nearby power line." },
+                ],
+            },
+            LIGHTER001: {
+                lines: [
+                    { text: "'Twisted firestarter' - parents in the ’90s " },
+                    { text: "didn’t exactly love rave music." },
                 ],
             },
         },

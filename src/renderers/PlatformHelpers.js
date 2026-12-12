@@ -17,7 +17,9 @@ export function repeatHorizontal3x3(left, mid, right) {
 // 8 px offsets and picked per column. An odd mid count reproduces the original strip; an even
 // one adds a smooth half tile on each side (two mid tiles get a single centered arrow instead).
 // Either way every arrow is complete and the strip stays symmetric.
-export function oneDirectionBoard3x3({ x, y }) {
+// `connectorLeft` / `connectorRight` replace the end cap with a plain connector tile, so the board
+// can merge into a neighbouring platform (like the `boardLeftCap` / `boardRightCap` layouts).
+export function oneDirectionBoard3x3({ x, y, connectorLeft, connectorRight }) {
     const opening = { x: x + 16, y };
     const arrow = { x: x + 32, y };
     const seam = { x: x + 48, y };
@@ -45,14 +47,19 @@ export function oneDirectionBoard3x3({ x, y }) {
             return smoothStart;
         }
         if (index === count - 1) {
-            return closing;
+            // `closing` already contains a piece of the right cap, so a connector needs a flat tile.
+            return connectorRight ?? closing;
         }
         return index % 2 === 1 ? arrowLeft : arrowRight;
     };
 
     // padLeft covers the dark tail of `closing` and the seam at the end of `centeredArrowRight`;
     // on other tiles it redraws the same pixels.
-    return repeatHorizontal3x3({ x, y }, mid, { x: x + 64, y, padLeft: 2 });
+    return repeatHorizontal3x3(
+        connectorLeft ?? { x, y },
+        mid,
+        connectorRight ?? { x: x + 64, y, padLeft: 2 }
+    );
 }
 
 export function repeatAllTiles3x3(tile) {
@@ -458,6 +465,9 @@ export function onlyLeftClean({ left, mid }) {
     };
 }
 
+// `oneRow` / `oneCol` are optional overrides used when the platform is a single row / column
+// thick (see getSpriteDef): the renderer resolves such a strip to the top / left keys, which in
+// the helpers below would show the plain `mid` tile instead of the patterned side.
 export function onlyRight({ mid, right }) {
     return {
         tLeft: mid,
@@ -469,6 +479,7 @@ export function onlyRight({ mid, right }) {
         bLeft: mid,
         bMid: mid,
         bRight: right,
+        oneCol: { tLeft: right, left: right, bLeft: right },
     };
 }
 
@@ -483,6 +494,7 @@ export function onlyRightClean({ mid, right }) {
         bLeft: mid,
         bMid: mid,
         bRight: mid,
+        oneCol: { tLeft: mid, left: right, bLeft: mid },
     };
 }
 
@@ -497,6 +509,7 @@ export function onlyRightTopClean({ mid, right }) {
         bLeft: mid,
         bMid: mid,
         bRight: right,
+        oneCol: { tLeft: mid, left: right, bLeft: right },
     };
 }
 
@@ -511,6 +524,7 @@ export function onlyRightBottomClean({ mid, right }) {
         bLeft: mid,
         bMid: mid,
         bRight: mid,
+        oneCol: { tLeft: right, left: right, bLeft: mid },
     };
 }
 
@@ -553,6 +567,7 @@ export function onlyBottom({ mid, bMid }) {
         bLeft: bMid,
         bMid,
         bRight: bMid,
+        oneRow: { tLeft: bMid, tMid: bMid, tRight: bMid },
     };
 }
 
@@ -567,6 +582,7 @@ export function onlyBottomClean({ mid, bMid }) {
         bLeft: mid,
         bMid,
         bRight: mid,
+        oneRow: { tLeft: mid, tMid: bMid, tRight: mid },
     };
 }
 

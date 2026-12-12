@@ -48,13 +48,13 @@ export class EditorPanel {
         this.isKindMenuShown = true;
     }
 
-    // The delete panel appears only when there is something to delete. It has one button that
-    // deletes all entries under the tile and, when they come from more than one section (layer),
-    // one button per section; the (scrollable) list of lines is below the buttons, so the
-    // buttons keep their place. Hovering a button previews what it removes via
-    // onPreview(entries). Does nothing when the kind menu is no longer shown (e.g. a form was
-    // opened in the meantime).
-    showDeleteSection(entries, onDelete, onPreview) {
+    // The delete panel appears only when there is something to delete or edit. It has one button
+    // that deletes all entries under the tile and, when they come from more than one section
+    // (layer), one button per section; the (scrollable) list of lines is below the buttons, so
+    // the buttons keep their place. A line that can be edited is a button that opens its form
+    // (onEdit(entry)). Hovering a button previews what it affects via onPreview(entries). Does
+    // nothing when the kind menu is no longer shown (e.g. a form was opened in the meantime).
+    showDeleteSection(entries, onDelete, onPreview, onEdit) {
         if (!this.isKindMenuShown) {
             return;
         }
@@ -63,15 +63,24 @@ export class EditorPanel {
             return;
         }
         const heading = document.createElement("h2");
-        heading.textContent = "Delete on this tile";
+        heading.textContent = "On this tile";
         const list = document.createElement("ul");
         list.className = "editor-delete-list";
-        for (const { section, line } of entries) {
+        for (const entry of entries) {
             const item = document.createElement("li");
-            item.textContent = `${section}: ${line}`;
-            item.title = item.textContent;
+            const text = `${entry.section}: ${entry.line}`;
+            if (entry.edit) {
+                const editButton = createButton(`Edit ${text}`, () => onEdit(entry));
+                editButton.classList.add("editor-edit-button");
+                editButton.addEventListener("mouseenter", () => onPreview([entry]));
+                item.append(editButton);
+            } else {
+                item.textContent = text;
+            }
+            item.title = text;
             list.append(item);
         }
+        list.addEventListener("mouseleave", () => onPreview(entries));
         const actions = document.createElement("div");
         actions.className = "editor-delete-actions";
         actions.append(
@@ -109,8 +118,14 @@ export class EditorPanel {
     }
 
     // onSave receives { factoryName, props } where props holds only the filled-in fields.
-    showForm(kindKey, kind, { id, x, y }, onSave, onCancel) {
-        const remembered = loadRememberedForm(kindKey);
+    // `existing` ({ factoryName, props } of a line already in the level) switches to editing:
+    // the form starts with its values instead of the clicked tile and remembered ones, and
+    // saving does not change what is remembered for new objects.
+    showForm(kindKey, kind, { id, x, y }, onSave, onCancel, existing = null) {
+        const isEditing = existing !== null;
+        const remembered = isEditing
+            ? { factoryName: existing.factoryName, fields: {} }
+            : loadRememberedForm(kindKey);
         const form = document.createElement("form");
         const factorySelect = createSelect(kind.factoryNames, false);
         restoreControlValue(factorySelect, remembered.factoryName);
@@ -125,13 +140,18 @@ export class EditorPanel {
         const tile = { x, y };
         const prefilled = {};
         for (const field of kind.fields) {
-            if (field.name in TILE_PROP_AXIS) {
+            if (!isEditing && field.name in TILE_PROP_AXIS) {
                 prefilled[field.name] = tile[TILE_PROP_AXIS[field.name]];
             }
         }
         const inputs = kind.fields.map((field) => {
-            const input = createInput(field, prefilled[field.name] ?? field.defaultValue);
-            if (!(field.name in prefilled)) {
+            const input = createInput(
+                field,
+                isEditing ? undefined : (prefilled[field.name] ?? field.defaultValue)
+            );
+            if (isEditing) {
+                restoreControlValue(input, toControlValue(field, existing.props[field.name]));
+            } else if (!(field.name in prefilled)) {
                 restoreControlValue(input, remembered.fields[field.name]);
             }
             form.append(createRow(field.name, input));
@@ -146,7 +166,9 @@ export class EditorPanel {
         form.addEventListener("submit", (e) => {
             e.preventDefault();
             saveButton.disabled = true;
-            saveRememberedForm(kindKey, factorySelect, inputs, prefilled);
+            if (!isEditing) {
+                saveRememberedForm(kindKey, factorySelect, inputs, prefilled);
+            }
             const props = id === null ? {} : { [kind.id.field]: id };
             for (const { field, input } of inputs) {
                 const value = readInputValue(field, input);
@@ -159,7 +181,7 @@ export class EditorPanel {
             });
         });
 
-        this.show(kind.label, form);
+        this.show(isEditing ? `Edit ${kind.label}` : kind.label, form);
         this.form = form;
     }
 
@@ -233,6 +255,14 @@ function createInput(field, initialValue) {
     }
     input.value = initialValue ?? "";
     return input;
+}
+
+// Lists are shown as text in the form: "1, 2, 3" for numberList, one item per line for textLines.
+function toControlValue(field, value) {
+    if (!Array.isArray(value)) {
+        return value;
+    }
+    return value.join(field.input === "textLines" ? "\n" : ",");
 }
 
 // Returns null for an empty field so it is left out of the saved entry.

@@ -80,7 +80,7 @@ export const EDITOR_OBJECT_KINDS = {
         factoryPath: "GameFactory.grid",
         factoryOwner: GameFactory.grid,
         factoryNames: ["solid", "oneDirection", "ice", "oneDirectionIce"],
-        fields: [...TILE_RECT_FIELDS, LAYOUT_FIELD],
+        fields: [...TILE_RECT_FIELDS, LAYOUT_FIELD, { name: "overhangOnTop", input: "checkbox" }],
     },
     booster: {
         label: "Booster",

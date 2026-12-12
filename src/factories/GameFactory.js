@@ -161,7 +161,7 @@ export const GameFactory = {
             artifactsCount: checkpoint?.artifactsCount ?? 0,
         });
     },
-    solid: ({ id, x, y, w, h, layout = "ground", color } = {}) => ({
+    solid: ({ id, x, y, w, h, layout = "ground", color, overhangOnTop = false } = {}) => ({
         id,
         x,
         y,
@@ -170,6 +170,7 @@ export const GameFactory = {
         type: "solid",
         layout,
         ...(color !== undefined && { color }),
+        ...(overhangOnTop && { overhangOnTop }),
     }),
     // Behaves like a solid, but slows the player down and lowers their jump.
     underWater: ({
@@ -256,7 +257,7 @@ export const GameFactory = {
         layout,
         ...rest,
     }),
-    cracks: ({ id, x, y, w, h, layout = "cracks", group = null } = {}) => ({
+    cracks: ({ id, x, y, w, h, layout = "cracks", group = null, overhangOnTop = false } = {}) => ({
         id,
         x,
         y,
@@ -265,6 +266,7 @@ export const GameFactory = {
         type: "solid",
         layout,
         group,
+        ...(overhangOnTop && { overhangOnTop }),
     }),
     // A platform that is only "real" while active (solid by default, or e.g. "oneDirection").
     // Activation is driven by a hack panel (see HackPanelController), which lists the platform
@@ -880,7 +882,7 @@ export const GameFactory = {
             cordX: 96,
             cordY: 105,
             w: 16 * GameFactory.SCALE,
-            h: 21 * GameFactory.SCALE,
+            h: 23 * GameFactory.SCALE,
             ...rest,
         }),
         plant004: ({ x, y, ...rest } = {}) => ({
@@ -890,7 +892,7 @@ export const GameFactory = {
             cordX: 128,
             cordY: 104,
             w: 16 * GameFactory.SCALE,
-            h: 22 * GameFactory.SCALE,
+            h: 24 * GameFactory.SCALE,
             ...rest,
         }),
         // Pixel units: a row of tiles alternating plant003 / plant004 (starting with plant003);
@@ -1396,7 +1398,7 @@ export const GameFactory = {
                 displayTime,
                 delay,
             }),
-        solid: ({ id, x, y, w, h, layout = "ground", color } = {}) =>
+        solid: ({ id, x, y, w, h, layout = "ground", color, overhangOnTop } = {}) =>
             GameFactory.solid({
                 id,
                 x: x * GameFactory.GRID,
@@ -1405,6 +1407,7 @@ export const GameFactory = {
                 h: h * GameFactory.GRID,
                 layout,
                 color,
+                overhangOnTop,
             }),
         underWater: ({
             id,
@@ -1486,7 +1489,7 @@ export const GameFactory = {
                 layout,
                 ...rest,
             }),
-        cracks: ({ id, x, y, w, h, layout = "cracks", group = null } = {}) =>
+        cracks: ({ id, x, y, w, h, layout = "cracks", group = null, overhangOnTop } = {}) =>
             GameFactory.cracks({
                 id,
                 x: x * GameFactory.GRID,
@@ -1495,6 +1498,7 @@ export const GameFactory = {
                 h: h * GameFactory.GRID,
                 layout,
                 group,
+                overhangOnTop,
             }),
         temporaryPlatform: ({ id, x, y, w, h, ...rest } = {}) =>
             GameFactory.temporaryPlatform({
@@ -1613,6 +1617,16 @@ export const GameFactory = {
                     lines: MESSAGES.WEAPON_UPGRADED,
                     relatedTo: "viewPort",
                     displayTime: 3000,
+                    // Weapon icon: tile (12, 3) of icons-sf.png, drawn at 3×.
+                    icon: {
+                        url: "textures/icons.png",
+                        sx: 28 * 16,
+                        sy: 11 * 16,
+                        sw: 16,
+                        sh: 16,
+                        w: 48,
+                        h: 48,
+                    },
                 },
                 ...rest,
             }),

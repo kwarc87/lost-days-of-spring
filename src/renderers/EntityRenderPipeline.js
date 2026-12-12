@@ -37,6 +37,11 @@ export const ENTITY_RENDERERS = {
         mapDraw: MapPlatformRenderer.draw.bind(MapPlatformRenderer),
         cull: true,
     },
+    platformOverhang: {
+        draw: DefaultPlatformRenderer.drawOverhang.bind(DefaultPlatformRenderer),
+        mapDraw: () => null,
+        cull: true,
+    },
     elevator: {
         draw: DefaultPlatformRenderer.draw.bind(DefaultPlatformRenderer),
         mapDraw: MapPlatformRenderer.draw.bind(MapPlatformRenderer),

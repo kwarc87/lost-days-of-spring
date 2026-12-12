@@ -29,6 +29,7 @@ import { findFirstFreeId, findIdAfterHighest } from "./levelEntryBuilder.js";
 const ADD_ENTRY_ENDPOINT = "/__level-editor/add-entry";
 const FIND_ENTRIES_ENDPOINT = "/__level-editor/find-entries";
 const DELETE_ENTRIES_ENDPOINT = "/__level-editor/delete-entries";
+const REPLACE_ENTRY_ENDPOINT = "/__level-editor/replace-entry";
 const UNDO_ENDPOINT = "/__level-editor/undo";
 
 const HIDDEN_WALLS_TOGGLE_KEY = "KeyH";
@@ -421,7 +422,7 @@ export class LevelEditor {
 
     updateStatus() {
         const tile = this.hoveredTile ? `x: ${this.hoveredTile.x}, y: ${this.hoveredTile.y}` : "-";
-        this.status.textContent = `Level ${this.levelId} | tile ${tile} | LMB drag: move map | LMB x2: add last used object | Wheel: zoom | RMB: add/delete object | Ctrl+Z: undo | ${KEYS_MAP.debugToggle}: debug | ${HIDDEN_WALLS_TOGGLE_KEY.replace("Key", "")}: hidden walls | ${COLLECTIBLES_TOGGLE_KEY.replace("Key", "")}: collectibles | ${ENEMIES_TOGGLE_KEY.replace("Key", "")}: enemies`;
+        this.status.textContent = `Level ${this.levelId} | tile ${tile} | LMB drag: move map | LMB x2: add last used object | Wheel: zoom | RMB: add/edit/delete object | Ctrl+Z: undo | ${KEYS_MAP.debugToggle}: debug | ${HIDDEN_WALLS_TOGGLE_KEY.replace("Key", "")}: hidden walls | ${COLLECTIBLES_TOGGLE_KEY.replace("Key", "")}: collectibles | ${ENEMIES_TOGGLE_KEY.replace("Key", "")}: enemies`;
     }
 
     // ====== ADDING OBJECTS ======
@@ -501,6 +502,43 @@ export class LevelEditor {
         this.saveCameraToUrl();
     }
 
+    // ====== EDITING OBJECTS ======
+
+    // Opens the form of an entry found on the clicked tile, filled with the values from the
+    // level file; the entry stays highlighted while its form is open.
+    openEditForm(entry) {
+        const { kindKey, factoryName, props } = entry.edit;
+        const kind = EDITOR_OBJECT_KINDS[kindKey];
+        this.panel.showForm(
+            kindKey,
+            kind,
+            { id: kind.id === null ? null : (props[kind.id.field] ?? null) },
+            ({ factoryName: newFactoryName, props: newProps }) =>
+                this.replaceEntry(entry, kindKey, newFactoryName, newProps),
+            () => this.closePanel(),
+            { factoryName, props }
+        );
+        this.setEntriesToDelete([entry]);
+    }
+
+    // Like saveEntry, but the server swaps the line the entry came from (it checks that the
+    // line is still there). Vite reloads the page like after saving.
+    async replaceEntry(entry, kindKey, factoryName, props) {
+        try {
+            await postToEditorServer(REPLACE_ENTRY_ENDPOINT, {
+                level: this.levelId,
+                entry: { section: entry.section, lineIndex: entry.lineIndex, line: entry.line },
+                kind: kindKey,
+                factoryName,
+                props,
+            });
+        } catch (error) {
+            window.alert(`Saving failed: ${error.message}`);
+            return;
+        }
+        this.saveCameraToUrl();
+    }
+
     // ====== DELETING OBJECTS ======
 
     setEntriesToDelete(entries) {
@@ -524,7 +562,8 @@ export class LevelEditor {
             this.panel.showDeleteSection(
                 entries,
                 (entriesToRemove) => this.deleteEntries(entriesToRemove),
-                (entriesToPreview) => this.setEntriesToDelete(entriesToPreview)
+                (entriesToPreview) => this.setEntriesToDelete(entriesToPreview),
+                (entry) => this.openEditForm(entry)
             );
         } catch (error) {
             if (this.selectedTile === tile) {
