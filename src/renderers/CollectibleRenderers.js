@@ -57,6 +57,24 @@ const HEART_COLORS = [
 ];
 
 const HEART_SCALE = GameFactory.SCALE;
+const HEART_SIZE = HEART_PIXELS.length * HEART_SCALE;
+let heartSprite = null;
+
+// The heart is static, so it is rendered once to an offscreen canvas: one drawImage per heart
+// instead of ~40 fillRect calls (the HUD draws one heart per point of maxLife every frame).
+function getHeartSprite() {
+    if (heartSprite) {
+        return heartSprite;
+    }
+
+    const sprite = document.createElement("canvas");
+    sprite.width = HEART_SIZE;
+    sprite.height = HEART_SIZE;
+    drawHeartPixels(sprite.getContext("2d"), 0, 0, HEART_SCALE);
+
+    heartSprite = sprite;
+    return heartSprite;
+}
 
 const COIN_FRAME_MS = 150;
 const COIN_SW = 12;
@@ -303,13 +321,10 @@ export const DefaultCollectibleRenderer = {
         }
     },
     drawHeart: (ctx, collectible, { debug: showDebug = false, now = performance.now() } = {}) => {
-        ctx.save();
         const x = Math.round(collectible.x);
         const y = Math.round(collectible.y) + getHeartBobOffset(collectible, now);
 
-        drawHeartPixels(ctx, x, y, HEART_SCALE);
-
-        ctx.restore();
+        ctx.drawImage(getHeartSprite(), x, y);
 
         if (showDebug) {
             ctx.save();

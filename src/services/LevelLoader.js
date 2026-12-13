@@ -1,5 +1,6 @@
 import { GameFactory } from "../factories/GameFactory.js";
 import { MapDiscovery } from "./MapDiscovery.js";
+import { SpatialGrid } from "../utils/SpatialGrid.js";
 
 // Builds a fresh level's runtime data (platforms, entities, layers, counts) and
 // wires it into the level-scoped controllers. Pure w.r.t. the caller: it only
@@ -75,14 +76,25 @@ export const LevelLoader = {
             mapDiscovery,
         });
 
+        // Decoration layers and platforms never change after loading, so they are indexed once
+        // for culling (elevators and temporary platforms live in their own controllers).
+        const platformGrid = new SpatialGrid(platforms);
+        const foregroundGrid = new SpatialGrid(foregroundItems);
+        const backgroundGrid = new SpatialGrid(backgroundItems);
+        const preBackgroundGrid = new SpatialGrid(preBackgroundItems);
+
         return {
             worldSize,
             mapDiscovery,
             platforms,
             solids,
+            platformGrid,
             foregroundItems,
             backgroundItems,
             preBackgroundItems,
+            foregroundGrid,
+            backgroundGrid,
+            preBackgroundGrid,
             parallaxItems,
             background: levelData.background,
             currentLevelCoinsCount,

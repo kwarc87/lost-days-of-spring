@@ -5,6 +5,16 @@ import { MessageRenderer } from "./MessageRenderer.js";
 import { DefaultHubRenderer } from "./HudRenderers.js";
 import { getExitLevelLines } from "../messages.js";
 
+// Objects of a static layer worth passing to drawEntity: in the game view only those in the
+// grid cells around the camera (drawEntity still culls them exactly), in the map view all.
+function nearCamera(game, grid) {
+    if (game.mapView) {
+        return grid.items;
+    }
+    const { x, y, width, height, margin } = game.cameraController.camera;
+    return grid.query(x - margin, y - margin, width + 2 * margin, height + 2 * margin);
+}
+
 // Orchestrates the whole-frame draw order (world -> layers -> entities -> UI
 // overlays). Takes the game instance as a state facade so it can call back
 // into the entity-specific draw*/render helpers that still live on it.
@@ -34,11 +44,11 @@ export const SceneRenderer = {
             drawEntity(ctx, game, "exit", exit, now);
         }
 
-        for (const i of game.preBackgroundItems) {
+        for (const i of nearCamera(game, game.preBackgroundGrid)) {
             drawEntity(ctx, game, "envPreBackground", i, now);
         }
 
-        for (const p of game.platforms) {
+        for (const p of nearCamera(game, game.platformGrid)) {
             drawEntity(ctx, game, "platform", p, now);
         }
 
@@ -46,7 +56,7 @@ export const SceneRenderer = {
             drawEntity(ctx, game, "temporaryPlatform", p, now);
         }
 
-        for (const i of game.backgroundItems) {
+        for (const i of nearCamera(game, game.backgroundGrid)) {
             drawEntity(ctx, game, "envBackground", i, now);
         }
 
@@ -62,43 +72,45 @@ export const SceneRenderer = {
             drawEntity(ctx, game, "cannonBullet", b, now);
         }
 
-        for (const c of game.collectibleController.getCoins()) {
+        const collectibleGrids = game.collectibleController.getGrids();
+
+        for (const c of nearCamera(game, collectibleGrids.coins)) {
             if (!c.collected) {
                 drawEntity(ctx, game, "coin", c, now);
             }
         }
 
-        for (const s of game.collectibleController.getSplinters()) {
+        for (const s of nearCamera(game, collectibleGrids.splinters)) {
             if (!s.collected) {
                 drawEntity(ctx, game, "splinter", s, now);
             }
         }
 
-        for (const a of game.collectibleController.getArtifacts()) {
+        for (const a of nearCamera(game, collectibleGrids.artifacts)) {
             if (!a.collected) {
                 drawEntity(ctx, game, "artifact", a, now);
             }
         }
 
-        for (const h of game.collectibleController.getHearts()) {
+        for (const h of nearCamera(game, collectibleGrids.hearts)) {
             if (!h.collected) {
                 drawEntity(ctx, game, "heart", h, now);
             }
         }
 
-        for (const c of game.collectibleController.getHeartContainers()) {
+        for (const c of nearCamera(game, collectibleGrids.heartContainers)) {
             if (!c.collected) {
                 drawEntity(ctx, game, "heartContainer", c, now);
             }
         }
 
-        for (const u of game.collectibleController.getWeaponUpgrades()) {
+        for (const u of nearCamera(game, collectibleGrids.weaponUpgrades)) {
             if (!u.collected) {
                 drawEntity(ctx, game, "weaponUpgrade", u, now);
             }
         }
 
-        for (const j of game.collectibleController.getJetPacks()) {
+        for (const j of nearCamera(game, collectibleGrids.jetPacks)) {
             if (!j.collected) {
                 drawEntity(ctx, game, "jetPack", j, now);
             }
@@ -138,7 +150,7 @@ export const SceneRenderer = {
         }
 
         // Bottom overhangs of solid tiles sit above everything except hidden walls and foreground items.
-        for (const p of game.platforms) {
+        for (const p of nearCamera(game, game.platformGrid)) {
             if (p.overhangOnTop) {
                 drawEntity(ctx, game, "platformOverhang", p, now);
             }
@@ -148,7 +160,7 @@ export const SceneRenderer = {
             drawEntity(ctx, game, "hiddenWall", wall, now);
         }
 
-        for (const i of game.foregroundItems) {
+        for (const i of nearCamera(game, game.foregroundGrid)) {
             drawEntity(ctx, game, "envForeground", i, now);
         }
 

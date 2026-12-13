@@ -174,6 +174,11 @@ export const ENTITY_RENDERERS = {
 // camera culling uniformly so callers (SceneRenderer) stay a flat draw list.
 export function drawEntity(ctx, game, key, obj, now) {
     const e = ENTITY_RENDERERS[key];
+    // Cull before building `opts`: most level objects are off-screen, so this skips
+    // thousands of short-lived allocations per frame.
+    if (e.cull && !game.mapView && !game.cameraController.isVisible(obj)) {
+        return;
+    }
     const opts = {
         debug: game.showDebug,
         now,
@@ -183,9 +188,6 @@ export function drawEntity(ctx, game, key, obj, now) {
     };
     if (game.mapView) {
         e.mapDraw(ctx, obj, opts);
-        return;
-    }
-    if (e.cull && !game.mapView && !game.cameraController.isVisible(obj)) {
         return;
     }
     e.draw(ctx, obj, opts);

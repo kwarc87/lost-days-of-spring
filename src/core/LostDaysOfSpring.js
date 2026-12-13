@@ -268,10 +268,11 @@ export class LostDaysOfSpring {
         this.worldSize = loaded.worldSize;
         this.mapDiscovery = loaded.mapDiscovery;
         this.platforms = loaded.platforms;
+        this.platformGrid = loaded.platformGrid;
         this.solids = loaded.solids;
-        this.foregroundItems = loaded.foregroundItems;
-        this.backgroundItems = loaded.backgroundItems;
-        this.preBackgroundItems = loaded.preBackgroundItems;
+        this.foregroundGrid = loaded.foregroundGrid;
+        this.backgroundGrid = loaded.backgroundGrid;
+        this.preBackgroundGrid = loaded.preBackgroundGrid;
         this.parallaxItems = loaded.parallaxItems;
         this.background = loaded.background;
         this.currentLevelCoinsCount = loaded.currentLevelCoinsCount;

@@ -1,4 +1,5 @@
 import { rectsCollide } from "../utils/collision.js";
+import { SpatialGrid } from "../utils/SpatialGrid.js";
 
 // Owns collectible definitions/state (coins, splinters, artifacts, hearts,
 // weapon upgrades, jetpacks) plus the player-pickup collision resolution.
@@ -11,6 +12,7 @@ export class CollectibleController {
         this.heartContainers = [];
         this.weaponUpgrades = [];
         this.jetPacks = [];
+        this.grids = this.buildGrids();
     }
 
     setCollectibles(collectibles) {
@@ -21,6 +23,25 @@ export class CollectibleController {
         this.heartContainers = collectibles?.heartContainers ?? [];
         this.weaponUpgrades = collectibles?.weaponUpgrades ?? [];
         this.jetPacks = collectibles?.jetPacks ?? [];
+        this.grids = this.buildGrids();
+    }
+
+    // Collectibles never move (picking one up only sets `collected`), so each list is
+    // indexed once per level for camera culling.
+    buildGrids() {
+        return {
+            coins: new SpatialGrid(this.coins),
+            splinters: new SpatialGrid(this.splinters),
+            artifacts: new SpatialGrid(this.artifacts),
+            hearts: new SpatialGrid(this.hearts),
+            heartContainers: new SpatialGrid(this.heartContainers),
+            weaponUpgrades: new SpatialGrid(this.weaponUpgrades),
+            jetPacks: new SpatialGrid(this.jetPacks),
+        };
+    }
+
+    getGrids() {
+        return this.grids;
     }
 
     getCoins() {

@@ -147,6 +147,7 @@ Each logical subsystem lives in its own module under `src/systems/` (Camera, Che
 
 - **Never draw what the camera cannot see.** Culling already exists on several levels:
   - whole objects: `drawEntity` → `CameraController.isVisible(obj, margin)` (camera rect + margin `GRID * 5`; accounts for `repeatX/repeatY`), controlled per type by the `cull` flag;
+  - static layers (pre-background, background, foreground items), platforms and collectibles: `SpatialGrid` (`utils/SpatialGrid.js`; layer and platform grids built once in `LevelLoader`, collectible grids in `CollectibleController.setCollectibles`) so `SceneRenderer` only passes objects from grid cells near the camera to `drawEntity` (`nearCamera()`; the map view still gets all). Only objects that never move/resize after loading may go into a grid (flags like `collected` may change; elevators and temporary platforms stay out); it keeps the original draw order;
   - large tiled objects (big platforms/walls): `cullRange()` in `PlatformRenderers.js` draws only the visible tile rows/columns;
   - off-screen elevators skip player/enemy interaction and use a cheaper movement path (`isVisibleInCamera` in `ElevatorController`).
     New renderable objects must go through `drawEntity` (and set `cull: true` unless they are parallax/player). Large repeated objects need per-tile culling.
