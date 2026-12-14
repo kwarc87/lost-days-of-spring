@@ -529,11 +529,11 @@ export const platformCaves = {
     },
     pipeVertical: {
         ...BASE_TILESET,
-        sprites: repeatAllTiles3x3({ x: 176, y: 16 }),
+        sprites: repeatAllTiles3x3({ x: 304, y: 16 }),
     },
     pipeHorizontal: {
         ...BASE_TILESET,
-        sprites: repeatAllTiles3x3({ x: 304, y: 16 }),
+        sprites: repeatAllTiles3x3({ x: 176, y: 16 }),
     },
     brick: {
         ...BASE_TILESET,

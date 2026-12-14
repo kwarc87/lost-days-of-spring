@@ -1368,6 +1368,37 @@ export const MESSAGES = {
                     { text: "didn’t exactly love rave music." },
                 ],
             },
+            RED_GUITAR001: {
+                lines: [
+                    { text: "My red Fender Stratocaster." },
+                    { text: "I got it in 2001, and I still have it." },
+                ],
+            },
+            MARBLES002: {
+                lines: [{ text: "One marble." }],
+            },
+            MARBLES003: {
+                lines: [{ text: "Two marbles." }],
+            },
+            MARBLES004: {
+                lines: [{ text: "Three marbles." }],
+            },
+            DICE001: {
+                lines: [
+                    { text: "For a while, I was obsessed" },
+                    { text: "with dungeon crawlers." },
+                ],
+                displayTime: 5000,
+            },
+            NEWSPAPER001: {
+                lines: [
+                    { text: "There was a time when Jimmy bought" },
+                    { text: "every gaming magazine that came out." },
+                ],
+            },
+            YARN001: {
+                lines: [{ text: "Do you know how the yarn trick works?" }],
+            },
         },
     },
 };
