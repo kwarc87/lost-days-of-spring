@@ -13,6 +13,9 @@ import { platformCaves } from "../renderers/PlatformRenderers.js";
 // prefix (optional): the id is a string "<prefix><number>" instead of a plain number }.
 //
 // fixedProps (optional): props always added to the saved entry, without a form field.
+// keptProps (optional): names of props without a form field whose value in a hand-written
+// entry is a MESSAGES.x.y reference. Editing keeps that reference as it is (new entries use
+// the fixedProps value).
 
 const PLATFORM_LAYOUTS = Object.keys(platformCaves);
 
@@ -194,6 +197,7 @@ export const EDITOR_OBJECT_KINDS = {
         ],
         // Story text is filled in by hand later (e.g. MESSAGES.LEVEL_1.ARTIFACTS.X).
         fixedProps: { message: "" },
+        keptProps: ["message"],
     },
     spikes: {
         label: "Spikes",

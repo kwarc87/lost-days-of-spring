@@ -172,31 +172,52 @@ function isPlainObject(value) {
     return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-// Reads an entry line back into what the editor form edits: { kindKey, factoryName, props },
-// or null when the line cannot be edited (no matching kind, arguments that are not plain
-// values such as MESSAGES.x, props the form does not have, ...). The object literal comes from
-// the level file itself and is evaluated without access to anything (like evaluateEntryLine).
+// Reference to the messages module, e.g. MESSAGES.LEVEL_2.ARTIFACTS.CD001
+const MESSAGE_REFERENCE = "MESSAGES(?:\\.[A-Za-z_]\\w*)+";
+
+// Takes the kept props (see keptProps in editorObjectKinds.js) out of an object literal:
+// returns the literal with each of them replaced by "" (so it can be evaluated without
+// access to anything) and the source text of what was replaced.
+function extractKeptCode(argsLiteral, keptProps = []) {
+    const keptCode = {};
+    let literal = argsLiteral;
+    for (const name of keptProps) {
+        const pattern = new RegExp(`([{,]\\s*${name}\\s*:\\s*)(${MESSAGE_REFERENCE})(?=\\s*[,}])`);
+        literal = literal.replace(pattern, (_, before, reference) => {
+            keptCode[name] = reference;
+            return `${before}""`;
+        });
+    }
+    return { literal, keptCode };
+}
+
+// Reads an entry line back into what the editor form edits: { kindKey, factoryName, props,
+// keptCode }, or null when the line cannot be edited (no matching kind, arguments that are
+// not plain values such as MESSAGES.x (unless the kind keeps them), props the form does not
+// have, ...). The object literal comes from the level file itself and is evaluated without
+// access to anything (like evaluateEntryLine).
 export function parseEntryLine(code, section, kinds) {
     const match = ENTRY_CALL_PATTERN.exec(code);
     if (!match) {
         return null;
     }
     const [, factoryPath, factoryName, argsLiteral] = match;
-    let props;
-    try {
-        props = new Function(`return (${argsLiteral});`)();
-    } catch {
-        return null;
-    }
-    if (!isPlainObject(props) || !Object.values(props).every(isAllowedValue)) {
-        return null;
-    }
     for (const [kindKey, kind] of Object.entries(kinds)) {
         if (
             kind.section !== section ||
             kind.factoryPath !== factoryPath ||
             !kind.factoryNames.includes(factoryName)
         ) {
+            continue;
+        }
+        const { literal, keptCode } = extractKeptCode(argsLiteral, kind.keptProps);
+        let props;
+        try {
+            props = new Function(`return (${literal});`)();
+        } catch {
+            continue;
+        }
+        if (!isPlainObject(props) || !Object.values(props).every(isAllowedValue)) {
             continue;
         }
         const fixedProps = kind.fixedProps ?? {};
@@ -212,7 +233,7 @@ export function parseEntryLine(code, section, kinds) {
             Object.entries(props).filter(([name]) => !Object.hasOwn(fixedProps, name))
         );
         if (hasFixedValues && Object.keys(formProps).every((name) => fieldNames.has(name))) {
-            return { kindKey, factoryName, props: formProps };
+            return { kindKey, factoryName, props: formProps, keptCode };
         }
     }
     return null;
@@ -272,6 +293,7 @@ function assertEntryUnchanged(source, lines, sections, { section, lineIndex, lin
 }
 
 // Replaces the code of one entry, keeping its indentation and trailing comment.
+// `newCode` is the new code, or a function of the old code (when it keeps parts of it).
 // Returns the new source and both full lines (for undo).
 export function replaceEntry(source, sections, entry, newCode) {
     const eol = source.includes("\r\n") ? "\r\n" : "\n";
@@ -280,7 +302,8 @@ export function replaceEntry(source, sections, entry, newCode) {
     const oldLine = lines[entry.lineIndex];
     const indent = oldLine.slice(0, oldLine.length - oldLine.trimStart().length);
     const comment = oldLine.slice(stripLineComment(oldLine).length);
-    const newLine = indent + newCode + comment;
+    const code = typeof newCode === "function" ? newCode(getEntryCode(oldLine)) : newCode;
+    const newLine = indent + code + comment;
     lines[entry.lineIndex] = newLine;
     return { source: lines.join(eol), oldLine, newLine };
 }
@@ -505,17 +528,18 @@ export function levelEditorPlugin() {
                 if (request.entry?.section !== kind.section) {
                     throw new Error("The entry is not in the section of this kind");
                 }
-                const newCode = buildEntryLine(kind, request.factoryName, request.props);
                 const filePath = getLevelFilePath(server.config.root, request.level);
+                const sections = getEditableSections(EDITOR_OBJECT_KINDS);
+                // Kept props (e.g. an artifact's MESSAGES.x) are copied from the old line
+                const buildNewCode = (oldCode) => {
+                    const old = parseEntryLine(oldCode, kind.section, EDITOR_OBJECT_KINDS);
+                    const keptCode = old?.kindKey === request.kind ? old.keptCode : {};
+                    return buildEntryLine(kind, request.factoryName, request.props, keptCode);
+                };
                 let operation;
                 updateFile(filePath, (source) => {
                     const { entry } = request;
-                    const result = replaceEntry(
-                        source,
-                        getEditableSections(EDITOR_OBJECT_KINDS),
-                        entry,
-                        newCode
-                    );
+                    const result = replaceEntry(source, sections, entry, buildNewCode);
                     operation = {
                         type: "replace",
                         lineIndex: entry.lineIndex,

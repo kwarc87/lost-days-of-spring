@@ -23,10 +23,12 @@ function formatValue(value) {
     return typeof value === "string" ? JSON.stringify(value) : String(value);
 }
 
-export function buildEntryLine(kind, factoryName, formProps) {
+// keptCode: source text of the kept props (see keptProps in editorObjectKinds.js), copied
+// as it is, e.g. { message: "MESSAGES.LEVEL_2.ARTIFACTS.CD001" }.
+export function buildEntryLine(kind, factoryName, formProps, keptCode = {}) {
     const props = { ...formProps, ...kind.fixedProps };
     const args = Object.entries(props)
-        .map(([key, value]) => `${key}: ${formatValue(value)}`)
+        .map(([key, value]) => `${key}: ${keptCode[key] ?? formatValue(value)}`)
         .join(", ");
     // Some factories (e.g. grass, rowOfSpikes) return an array that must be spread.
     const returnsArray = Array.isArray(kind.factoryOwner[factoryName](props));

@@ -13,8 +13,8 @@ function collectibles(editor, items) {
 // Keep both in sync when a new entity type is added to the game.
 const LAYERS_BELOW_PLAYER = [
     ["envParallax", (editor) => editor.parallaxItems],
-    ["exit", (editor) => editor.exitController.getExits()],
     ["envPreBackground", (editor) => editor.preBackgroundItems],
+    ["exit", (editor) => editor.exitController.getExits()],
     ["platform", (editor) => editor.platforms],
     ["temporaryPlatform", (editor) => editor.temporaryPlatformController.getTemporaryPlatforms()],
     ["envBackground", (editor) => editor.backgroundItems],

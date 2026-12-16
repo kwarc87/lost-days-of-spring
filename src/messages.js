@@ -1036,6 +1036,34 @@ export const MESSAGES = {
                 ],
                 displayTime: 5000,
             },
+            DISK005: {
+                lines: [{ text: "Lost Days Of Spring v 2.0 Disk 1/7" }],
+                displayTime: 3000,
+            },
+            DISK006: {
+                lines: [{ text: "Lost Days Of Spring v 2.0 Disk 2/7" }],
+                displayTime: 3000,
+            },
+            DISK007: {
+                lines: [{ text: "Lost Days Of Spring v 2.0 Disk 3/7" }],
+                displayTime: 3000,
+            },
+            DISK008: {
+                lines: [{ text: "Lost Days Of Spring v 2.0 Disk 4/7" }],
+                displayTime: 3000,
+            },
+            DISK009: {
+                lines: [{ text: "Lost Days Of Spring v 2.0 Disk 5/7" }],
+                displayTime: 3000,
+            },
+            DISK010: {
+                lines: [{ text: "Lost Days Of Spring v 2.0 Disk 6/7" }],
+                displayTime: 3000,
+            },
+            DISK011: {
+                lines: [{ text: "Lost Days Of Spring v 2.0 Disk 7/7" }],
+                displayTime: 3000,
+            },
             CHIP001: {
                 lines: [{ text: "A Z80 chip. Looks like" }, { text: "a bug that learned math." }],
                 displayTime: 5000,
@@ -1259,11 +1287,11 @@ export const MESSAGES = {
                 displayTime: 5000,
             },
             TABLEWARE002: {
-                lines: [{ text: "A spoon from that set" }],
+                lines: [{ text: "A spoon from Aunt Meggy set." }],
                 displayTime: 3000,
             },
             TABLEWARE003: {
-                lines: [{ text: "And a fork." }],
+                lines: [{ text: "A gold fork from Aunt Meggy set." }],
                 displayTime: 3000,
             },
             HEADPHONES002: {
@@ -1398,6 +1426,51 @@ export const MESSAGES = {
             },
             YARN001: {
                 lines: [{ text: "Do you know how the yarn trick works?" }],
+            },
+            SIXBALL001: {
+                lines: [{ text: "If man is five, then the devil is six." }],
+                displayTime: 5000,
+            },
+            PAPERCLIP001: {
+                lines: [
+                    { text: "Remember Tamagotchi?" },
+                    { text: "You could reset it with a paper clip." },
+                ],
+                displayTime: 5000,
+            },
+            VINYL001: {
+                lines: [
+                    { text: "Genesis - Selling England by the Pound" },
+                    { text: "Another vinyl from daddy's collection." },
+                ],
+            },
+            SPEAKER001: {
+                lines: [{ text: "More bass!" }],
+                displayTime: 3000,
+            },
+            JOYSTICK001: {
+                lines: [
+                    { text: "Old-school joystick. Now that’s retro!" },
+                    { text: "I played so many games with this thing." },
+                ],
+                displayTime: 8000,
+            },
+            WALKMAN001: {
+                lines: [
+                    { text: "My first Walkman. So many memories." },
+                    { text: "I played that Pearl Jam tape so many times it wore out." },
+                ],
+                displayTime: 8000,
+            },
+            ROBOTTOY001: {
+                lines: [
+                    { text: "Our old toy robot." },
+                    { text: "Can you believe Jimmy even" },
+                    { text: "reprogrammed this thing?" },
+                    { text: "After the update, it swore so much that Mom" },
+                    { text: "told us to put it away and never turn it on again." },
+                ],
+                displayTime: 12000,
             },
         },
     },

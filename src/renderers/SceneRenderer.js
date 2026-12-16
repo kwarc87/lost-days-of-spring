@@ -40,12 +40,12 @@ export const SceneRenderer = {
             drawEntity(ctx, game, "envParallax", i, now);
         }
 
-        for (const exit of game.exitController.getExits()) {
-            drawEntity(ctx, game, "exit", exit, now);
-        }
-
         for (const i of nearCamera(game, game.preBackgroundGrid)) {
             drawEntity(ctx, game, "envPreBackground", i, now);
+        }
+
+        for (const exit of game.exitController.getExits()) {
+            drawEntity(ctx, game, "exit", exit, now);
         }
 
         for (const p of nearCamera(game, game.platformGrid)) {
