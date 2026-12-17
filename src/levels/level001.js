@@ -4116,6 +4116,8 @@ export const LEVEL_001 = {
         ...GameFactory.grid.environment.grass({ x: 399, y: 32, w: 3 }),
         ...GameFactory.grid.environment.grass({ x: 394, y: 40, w: 3 }),
     ],
+    preForegroundItems: [
+    ],
     foregroundItems: [
         GameFactory.grid.environment.groundCover({ x: 276, y: 131, w: 12, h: 1, layout: "groundOnlyBottom" }),
         GameFactory.grid.environment.groundCover({ x: 344, y: 131, w: 4, h: 1, layout: "groundOnlyBottom" }),

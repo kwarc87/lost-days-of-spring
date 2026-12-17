@@ -271,6 +271,7 @@ export class LostDaysOfSpring {
         this.platformGrid = loaded.platformGrid;
         this.solids = loaded.solids;
         this.foregroundGrid = loaded.foregroundGrid;
+        this.preForegroundGrid = loaded.preForegroundGrid;
         this.backgroundGrid = loaded.backgroundGrid;
         this.preBackgroundGrid = loaded.preBackgroundGrid;
         this.parallaxItems = loaded.parallaxItems;

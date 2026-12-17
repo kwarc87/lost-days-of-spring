@@ -45,6 +45,7 @@ const LAYERS_ABOVE_PLAYER = [
     ["checkpoint", (editor) => editor.checkpointManager.checkpoints],
     ["teleport", (editor) => editor.teleportController.getItems()],
     ["platformOverhang", (editor) => editor.platforms.filter((p) => p.overhangOnTop)],
+    ["envForeground", (editor) => editor.preForegroundItems],
     [
         "hiddenWall",
         (editor) =>

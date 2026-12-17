@@ -149,11 +149,15 @@ export const SceneRenderer = {
             drawEntity(ctx, game, "teleport", item, now);
         }
 
-        // Bottom overhangs of solid tiles sit above everything except hidden walls and foreground items.
+        // Bottom overhangs sit above the world, but below both foreground layers and hidden walls.
         for (const p of nearCamera(game, game.platformGrid)) {
             if (p.overhangOnTop) {
                 drawEntity(ctx, game, "platformOverhang", p, now);
             }
+        }
+
+        for (const i of nearCamera(game, game.preForegroundGrid)) {
+            drawEntity(ctx, game, "envForeground", i, now);
         }
 
         for (const wall of game.hiddenWallController.getHiddenWalls()) {

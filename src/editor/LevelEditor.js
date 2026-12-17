@@ -192,6 +192,7 @@ export class LevelEditor {
         this.worldSize = loaded.worldSize;
         this.platforms = loaded.platforms;
         this.foregroundItems = loaded.foregroundItems;
+        this.preForegroundItems = loaded.preForegroundItems;
         this.backgroundItems = loaded.backgroundItems;
         this.preBackgroundItems = loaded.preBackgroundItems;
         this.parallaxItems = loaded.parallaxItems;

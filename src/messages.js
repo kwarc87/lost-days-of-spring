@@ -913,10 +913,8 @@ export const MESSAGES = {
         ARTIFACTS: {
             CD001: {
                 lines: [
-                    { text: "This CD's got a bunch of" },
-                    { text: "screensavers Jimmy made." },
-                    { text: "Anyone even still remember" },
-                    { text: "what a screensaver is?" },
+                    { text: "This CD's got a bunch of screensavers Jimmy made." },
+                    { text: "Anyone even still remember what a screensaver is?" },
                 ],
             },
             CD002: {
@@ -928,6 +926,7 @@ export const MESSAGES = {
                     { text: "SWARM Operating System, build 0.419426." },
                     { text: "Early alpha. Do not access." },
                 ],
+                offsetY: -11,
             },
             CASSETTE001: {
                 lines: [
@@ -981,6 +980,7 @@ export const MESSAGES = {
                     { text: " Years later, when I was an adult, an established publisher" },
                     { text: "put it out as a proper comic series." },
                 ],
+                offsetY: -11,
                 displayTime: 12000,
             },
             NOTE001: {
@@ -990,6 +990,7 @@ export const MESSAGES = {
                     { text: "can turn into an obsession..." },
                     { text: "- J." },
                 ],
+                offsetY: -10,
                 displayTime: 8000,
             },
             NOTE002: {
@@ -1002,6 +1003,7 @@ export const MESSAGES = {
                     { text: " " },
                     { text: "See ya, Nathan" },
                 ],
+                offsetY: -11,
                 displayTime: 12000,
             },
             NOTE003: {
@@ -1144,6 +1146,7 @@ export const MESSAGES = {
                     { text: "the swarm from Noise from Outer Space," },
                     { text: "sealed inside a special container" },
                 ],
+                offsetY: -10,
                 displayTime: 8000,
             },
             SWARM002: {
@@ -1154,6 +1157,7 @@ export const MESSAGES = {
                     { text: "The Swarm is power." },
                     { text: "The Swarm is a mystery..." },
                 ],
+                offsetY: -10,
                 displayTime: 12000,
             },
             SWARM003: {
@@ -1161,18 +1165,21 @@ export const MESSAGES = {
                     { text: "A little piece broke off. It kept" },
                     { text: "moving like it knew where it was going." },
                 ],
+                offsetY: -10,
             },
             SWARM004: {
                 lines: [
                     { text: "Another specimen of the Swarm." },
                     { text: "It looks like a little green star." },
                 ],
+                offsetY: -10,
             },
             SWARM005: {
                 lines: [
                     { text: "I thought I saw a face in this one." },
                     { text: "Then it made the same face I was making." },
                 ],
+                offsetY: -10,
             },
             SWARM006: {
                 lines: [
@@ -1243,7 +1250,7 @@ export const MESSAGES = {
             },
             GIFT001: {
                 lines: [
-                    { text: "And this is what I got Jimmy for his birthday." },
+                    { text: "And this is what I gave Jimmy for his birthday." },
                     { text: "A whopping 64 MB of RAM!" },
                 ],
                 displayTime: 6000,
@@ -1276,7 +1283,7 @@ export const MESSAGES = {
                 displayTime: 4000,
             },
             BOOK002: {
-                lines: [{ text: "'2001: A Space Odyssey - Arthura C. Clarke'" }],
+                lines: [{ text: "'2001: A Space Odyssey - Arthur C. Clarke'" }],
                 displayTime: 4000,
             },
             TABLEWARE001: {
@@ -1465,12 +1472,22 @@ export const MESSAGES = {
             ROBOTTOY001: {
                 lines: [
                     { text: "Our old toy robot." },
-                    { text: "Can you believe Jimmy even" },
-                    { text: "reprogrammed this thing?" },
+                    { text: "Can you believe Jimmy even reprogrammed this thing?" },
                     { text: "After the update, it swore so much that Mom" },
                     { text: "told us to put it away and never turn it on again." },
                 ],
                 displayTime: 12000,
+            },
+            YOYO001: {
+                lines: [
+                    { text: "A yo-yo! Remember how everyone" },
+                    { text: "wanted one in the late '90s?" },
+                ],
+                displayTime: 5000,
+            },
+            BIKE001: {
+                lines: [{ text: "I want to ride my bicycle." }],
+                displayTime: 3000,
             },
         },
     },

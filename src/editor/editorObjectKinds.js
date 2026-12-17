@@ -308,6 +308,16 @@ export const EDITOR_OBJECT_KINDS = {
     graffiti: graffitiKind("Graffiti (pre-background)", "preBackgroundItems"),
     backgroundItem: environmentItemKind("Background item", "backgroundItems"),
     backgroundGraffiti: graffitiKind("Graffiti (background)", "backgroundItems"),
+    preForegroundItem: environmentItemKind("Pre-foreground item", "preForegroundItems"),
+    preForegroundGroundCover: {
+        label: "Pre-foreground ground cover",
+        section: "preForegroundItems",
+        id: null,
+        factoryPath: "GameFactory.grid.environment",
+        factoryOwner: GameFactory.grid.environment,
+        factoryNames: ["groundCover"],
+        fields: [...TILE_RECT_FIELDS, LAYOUT_FIELD],
+    },
     foregroundItem: environmentItemKind("Foreground item", "foregroundItems"),
     // Visual-only platform tiles drawn above everything (e.g. to hide an elevator)
     foregroundGroundCover: {

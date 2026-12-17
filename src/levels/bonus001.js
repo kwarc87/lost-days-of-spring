@@ -472,6 +472,8 @@ export const LEVEL_BONUS_001 = {
         GameFactory.grid.environment.wallPlant001({ x: 175, y: 42 }),
         GameFactory.grid.environment.wallPlant001({ x: 182, y: 42 }),
     ],
+    preForegroundItems: [
+    ],
     foregroundItems: [
         GameFactory.grid.environment.flower001({ x: 1, y: 19 }),
         GameFactory.grid.environment.plant004({ x: 4, y: 110 }),

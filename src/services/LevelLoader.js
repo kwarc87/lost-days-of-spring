@@ -34,6 +34,7 @@ export const LevelLoader = {
         hiddenWallController.setHiddenWalls(levelData.hiddenWalls);
         hackPanelController.setHackPanels(levelData.hackPanels);
         const foregroundItems = levelData.foregroundItems ?? [];
+        const preForegroundItems = levelData.preForegroundItems ?? [];
         const backgroundItems = levelData.backgroundItems ?? [];
         const preBackgroundItems = levelData.preBackgroundItems ?? [];
         const parallaxItems = levelData.parallax ?? [];
@@ -80,6 +81,7 @@ export const LevelLoader = {
         // for culling (elevators and temporary platforms live in their own controllers).
         const platformGrid = new SpatialGrid(platforms);
         const foregroundGrid = new SpatialGrid(foregroundItems);
+        const preForegroundGrid = new SpatialGrid(preForegroundItems);
         const backgroundGrid = new SpatialGrid(backgroundItems);
         const preBackgroundGrid = new SpatialGrid(preBackgroundItems);
 
@@ -90,9 +92,11 @@ export const LevelLoader = {
             solids,
             platformGrid,
             foregroundItems,
+            preForegroundItems,
             backgroundItems,
             preBackgroundItems,
             foregroundGrid,
+            preForegroundGrid,
             backgroundGrid,
             preBackgroundGrid,
             parallaxItems,
