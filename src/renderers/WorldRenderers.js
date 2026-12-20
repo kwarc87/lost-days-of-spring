@@ -120,6 +120,28 @@ function drawTerminalArrow(ctx, item, now = 0) {
     }
 }
 
+function drawTransformedTerminalArrow(ctx, item, now) {
+    const rotate = item.rotate ?? 0;
+    const flipHorizontal = item.flipHorizontal ?? false;
+    const flipVertical = item.flipVertical ?? false;
+    if (rotate === 0 && !flipHorizontal && !flipVertical) {
+        drawTerminalArrow(ctx, item, now);
+        return;
+    }
+
+    const centerX = Math.round(item.x) + Math.round(item.w) / 2;
+    const centerY = Math.round(item.y) + Math.round(item.h) / 2;
+    ctx.save();
+    ctx.translate(centerX, centerY);
+    if (rotate !== 0) {
+        ctx.rotate((rotate * Math.PI) / 180);
+    }
+    ctx.scale(flipHorizontal ? -1 : 1, flipVertical ? -1 : 1);
+    ctx.translate(-centerX, -centerY);
+    drawTerminalArrow(ctx, item, now);
+    ctx.restore();
+}
+
 // Draws a single environment item in world space
 function drawEnvironmentItem(ctx, item) {
     const prev = ctx.imageSmoothingEnabled;
@@ -144,6 +166,8 @@ function drawEnvironmentItem(ctx, item) {
     const contrast = item.contrast ?? 1;
     const opacity = item.opacity ?? 1;
     const rotate = item.rotate ?? 0;
+    const flipHorizontal = item.flipHorizontal ?? false;
+    const flipVertical = item.flipVertical ?? false;
 
     const baseX = Math.round(item.x);
     const baseY = Math.round(item.y);
@@ -167,10 +191,13 @@ function drawEnvironmentItem(ctx, item) {
             const cellSrcW = Math.round(srcW * colShare);
             const dx = baseX + col * drawW;
             const dy = baseY + row * drawH;
-            if (rotate !== 0) {
+            if (rotate !== 0 || flipHorizontal || flipVertical) {
                 ctx.save();
                 ctx.translate(dx + cellW / 2, dy + cellH / 2);
-                ctx.rotate((rotate * Math.PI) / 180);
+                if (rotate !== 0) {
+                    ctx.rotate((rotate * Math.PI) / 180);
+                }
+                ctx.scale(flipHorizontal ? -1 : 1, flipVertical ? -1 : 1);
                 ctx.drawImage(
                     img,
                     srcX,
@@ -277,7 +304,7 @@ export const DefaultWorldRenderer = {
         }
         drawEnvironmentItem(ctx, item);
         if (item.direction) {
-            drawTerminalArrow(ctx, item, now);
+            drawTransformedTerminalArrow(ctx, item, now);
         }
     },
     drawParallaxEnvironmentItem(ctx, item, { camera, now } = {}) {
@@ -292,7 +319,7 @@ export const DefaultWorldRenderer = {
         }
         drawEnvironmentItem(ctx, item);
         if (item.direction) {
-            drawTerminalArrow(ctx, item, now);
+            drawTransformedTerminalArrow(ctx, item, now);
         }
         ctx.restore();
     },

@@ -48,6 +48,9 @@ const environmentItemKind = (label, section) => ({
         { name: "y", input: "number" },
         { name: "w", input: "number" },
         { name: "h", input: "number" },
+        { name: "rotate", input: "number" },
+        { name: "flipHorizontal", input: "checkbox" },
+        { name: "flipVertical", input: "checkbox" },
     ],
 });
 
