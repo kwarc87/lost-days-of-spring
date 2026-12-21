@@ -134,7 +134,7 @@ export const MESSAGES = {
         ],
         INTRO: {
             title: {
-                text: "Lost Days Of Spring v1.0",
+                text: "Lost Days Of Spring v3.0 - level 001",
                 color: "#ffffff",
             },
             lines: [
@@ -869,6 +869,32 @@ export const MESSAGES = {
         },
     },
     LEVEL_2: {
+        INTRO: {
+            title: {
+                text: "Lost Days Of Spring v3.0 - level 002",
+                color: "#ffffff",
+            },
+            lines: [
+                {
+                    text: "Don’t forget the",
+                    color: "#ffffff",
+                },
+                {
+                    segments: [
+                        { text: "coins", color: "#f5c542" },
+                        { text: ", ", color: "#ffffff" },
+                        { text: "splinters", color: "#5ce8d0" },
+                        { text: " and ", color: "#ffffff" },
+                        { text: "artifacts", color: "#4772da" },
+                        { text: ".", color: "#ffffff" },
+                    ],
+                },
+                {
+                    text: "Go, go, go!",
+                    color: "#ffffff",
+                },
+            ],
+        },
         MEMORY001: {
             lines: [
                 { text: "That was the party Jimmy skipped because" },
@@ -910,6 +936,20 @@ export const MESSAGES = {
         MEMORY006: {
             lines: [{ text: "Finally..." }],
         },
+        MEMORY007: {
+            lines: [
+                {
+                    text: "Captain Solaris was the main character in our Noise from Outer Space saga.",
+                },
+                { text: "Jimmy created him after reading one of Stanislaw Lem's books." },
+                { text: " " },
+                { text: "He was practical and smart." },
+                { text: " " },
+                { text: "He traveled across the galaxy alone," },
+                { text: "trying to find out what the Swarm really was." },
+            ],
+            displayTime: 12000,
+        },
         ARTIFACTS: {
             CD001: {
                 lines: [
@@ -927,6 +967,23 @@ export const MESSAGES = {
                     { text: "Early alpha. Do not access." },
                 ],
                 offsetY: -11,
+            },
+            CD004: {
+                lines: [
+                    { text: "SWARM Operating System, build 0.94371" },
+                    { text: " " },
+                    {
+                        text: "An intelligent algorithm that searches the web and collects information about a person.",
+                    },
+                    {
+                        text: "A simple language model that uses this information to imitate their personality.",
+                    },
+                    { text: " " },
+                    { text: "The first step toward real AI." },
+                    { text: " " },
+                    { text: "By Jimmy La Mehr." },
+                ],
+                displayTime: 12000,
             },
             CASSETTE001: {
                 lines: [
@@ -954,7 +1011,7 @@ export const MESSAGES = {
                 displayTime: 3000,
             },
             BATTERY001: {
-                lines: [{ text: "You have no idea how" }, { text: "often these came in handy." }],
+                lines: [{ text: "You have no idea how" }, { text: "useful these were." }],
                 displayTime: 5000,
             },
             WALKIE_TALKIE001: {
@@ -977,8 +1034,8 @@ export const MESSAGES = {
                 lines: [
                     { text: "Jimmy and I drew the first panels of" },
                     { text: "'Noise from Outer Space' in this notebook when we were kids." },
-                    { text: " Years later, when I was an adult, an established publisher" },
-                    { text: "put it out as a proper comic series." },
+                    { text: "Years later, when I was an adult, an established publisher" },
+                    { text: "released it as a proper comic series." },
                 ],
                 offsetY: -11,
                 displayTime: 12000,
@@ -996,10 +1053,10 @@ export const MESSAGES = {
             NOTE002: {
                 lines: [
                     { text: "My parents won't be home on August 15," },
-                    { text: "so I'm throwing a party at my place." },
+                    { text: "so I'm organizing a party at my place." },
                     { text: "Maybe we'll finally get out of the losers' club." },
                     { text: " " },
-                    { text: "It's gonna be AWESOME. You gotta be there." },
+                    { text: "It's gonna be AWESOME. You gotta be there Jimmy." },
                     { text: " " },
                     { text: "See ya, Nathan" },
                 ],
@@ -1008,6 +1065,21 @@ export const MESSAGES = {
             },
             NOTE003: {
                 lines: [
+                    { text: "Colin, have you ever dreamed of being free from your body?" },
+                    {
+                        text: "Wouldn’t it be wonderful to exist as an idea? Just data in the cloud, without the limits of a body.",
+                    },
+                    {
+                        text: "You could be in many places at once. You could store information instantly and never forget anything.",
+                    },
+                    { text: "You could be like the Swarm…" },
+                    { text: " " },
+                    { text: "- J." },
+                ],
+                displayTime: 12000,
+            },
+            NOTE004: {
+                lines: [
                     { text: "Colin, do you remember the very" },
                     { text: "first Noise from Outer Space comic?" },
                     { text: "Remember how we got the idea for the Swarm?" },
@@ -1015,8 +1087,9 @@ export const MESSAGES = {
                     { text: " " },
                     { text: "- J." },
                 ],
-                displayTime: 5000,
+                displayTime: 10000,
             },
+
             DISK001: {
                 lines: [
                     { text: "Turbo Pascal." },
@@ -1065,6 +1138,38 @@ export const MESSAGES = {
             DISK011: {
                 lines: [{ text: "Lost Days Of Spring v 2.0 Disk 7/7" }],
                 displayTime: 3000,
+            },
+            DISK012: {
+                lines: [{ text: "Lost Days Of Spring - Version 2.1 Patch" }],
+                displayTime: 3000,
+            },
+            DISK013: {
+                lines: [
+                    { text: "A floppy disk with the MIDI files for Lost Days Of Spring." },
+                    { text: "Of the two of us, I was definitely the more musical one." },
+                    { text: "I wrote all the music for this platformer." },
+                ],
+                displayTime: 3000,
+            },
+            DISK014: {
+                lines: [{ text: "A collection of essential algorithms by Jimmy La Mehr." }],
+                displayTime: 5000,
+            },
+            DISK015: {
+                lines: [{ text: "Lost Days Of Spring — Additional Level Pack — Disk 1/4" }],
+                displayTime: 4000,
+            },
+            DISK016: {
+                lines: [{ text: "Lost Days Of Spring — Additional Level Pack — Disk 2/4" }],
+                displayTime: 4000,
+            },
+            DISK017: {
+                lines: [{ text: "Lost Days Of Spring — Additional Level Pack — Disk 3/4" }],
+                displayTime: 4000,
+            },
+            DISK018: {
+                lines: [{ text: "Lost Days Of Spring — Additional Level Pack — Disk 4/4" }],
+                displayTime: 4000,
             },
             CHIP001: {
                 lines: [{ text: "A Z80 chip. Looks like" }, { text: "a bug that learned math." }],
@@ -1187,6 +1292,17 @@ export const MESSAGES = {
                     { text: "of a computer processor. Interesting..." },
                 ],
             },
+            SWARM007: {
+                lines: [
+                    { text: "A piece of a meteorite covered in the Swarm." },
+                    { text: "This is how the Swarm traveled across the galaxy," },
+                    { text: "causing all kinds of trouble." },
+                    { text: " " },
+                    { text: "That’s how many of Captain Solaris’s adventures began." },
+                    { text: "He was an expert on the Swarm." },
+                ],
+                displayTime: 12000,
+            },
             TSHIRT001: {
                 lines: [{ text: "Just my black T-shirt." }],
                 displayTime: 3000,
@@ -1264,8 +1380,15 @@ export const MESSAGES = {
                 lines: [{ text: "Jimmy's old handheld console." }],
                 displayTime: 3000,
             },
-            PROCESSOR002: {
+            PROCESSOR001: {
                 lines: [{ text: "INTEL PENTIUM 200 MMX" }],
+                displayTime: 4000,
+            },
+            PROCESSOR002: {
+                lines: [
+                    { text: "A Pentium III from 2002." },
+                    { text: "This one was made for servers." },
+                ],
                 displayTime: 4000,
             },
             WEBCAM001: {
@@ -1284,6 +1407,10 @@ export const MESSAGES = {
             },
             BOOK002: {
                 lines: [{ text: "'2001: A Space Odyssey - Arthur C. Clarke'" }],
+                displayTime: 4000,
+            },
+            BOOK003: {
+                lines: [{ text: "'Simulacra and Simulation - Jean Baudrillard'" }],
                 displayTime: 4000,
             },
             TABLEWARE001: {
@@ -1425,10 +1552,22 @@ export const MESSAGES = {
                 ],
                 displayTime: 5000,
             },
+            DICE002: {
+                lines: [
+                    { text: "Jimmy’s friend Nathan loved" },
+                    { text: "playing Dungeons & Dragons." },
+                ],
+            },
             NEWSPAPER001: {
                 lines: [
                     { text: "There was a time when Jimmy bought" },
                     { text: "every gaming magazine that came out." },
+                ],
+            },
+            NEWSPAPER002: {
+                lines: [
+                    { text: "PC Maniac." },
+                    { text: "How to Set Up Your Own Server and Store Your Data in the Cloud." },
                 ],
             },
             YARN001: {
@@ -1488,6 +1627,40 @@ export const MESSAGES = {
             BIKE001: {
                 lines: [{ text: "I want to ride my bicycle." }],
                 displayTime: 3000,
+            },
+            FISHINGROD001: {
+                lines: [{ text: "Dad liked to fish." }, { text: "It was just a hobby for him." }],
+            },
+            LEAFLET001: {
+                lines: [
+                    { text: "A price list from a computer store in 1999." },
+                    { text: "$169 for a 2.1 GB hard drive." },
+                    { text: "Wow, it’s hard to believe how much technology has changed." },
+                ],
+                displayTime: 8000,
+            },
+            LAPTOP002: {
+                lines: [{ text: "Just Jimmy’s old laptop" }],
+                displayTime: 3000,
+            },
+            HIPFLASK001: {
+                lines: [
+                    { text: "Big Mike had one of these." },
+                    { text: "He was always showing it off." },
+                    { text: "He wasn’t a nice guy." },
+                ],
+            },
+            PAPERAIRPLANE001: {
+                lines: [
+                    { text: "This one flew twice as high as a normal paper plane" },
+                    {
+                        text: "I made the first version. Jimmy turned it into a little miracle of engineering.",
+                    },
+                ],
+            },
+            FLASHLIGHT001: {
+                lines: [{ text: "It’s pretty dark here." }, { text: "This could be useful." }],
+                displayTime: 5000,
             },
         },
     },

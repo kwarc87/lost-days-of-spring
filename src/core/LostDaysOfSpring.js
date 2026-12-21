@@ -45,6 +45,16 @@ import { TransitionRenderer } from "../renderers/TransitionRenderer.js";
 import { ArtifactGalleryRenderer } from "../renderers/ArtifactGalleryRenderer.js";
 import { buildLevelStats, computePlayTimeMs } from "../utils/levelStats.js";
 
+const LEVEL_COMPLETION_REQUIREMENTS = {
+    artifacts: 0.75,
+    coins: 0.75,
+    splinters: 0.5,
+};
+
+function hasCollectedRequiredAmount(collectedCount, totalCount, requiredRatio) {
+    return collectedCount >= Math.ceil(totalCount * requiredRatio);
+}
+
 export class LostDaysOfSpring {
     constructor(
         canvasId,
@@ -210,15 +220,27 @@ export class LostDaysOfSpring {
     }
 
     get hasEnoughCoins() {
-        return this.player.coinsCount >= this.currentLevelCoinsCount / 2;
+        return hasCollectedRequiredAmount(
+            this.player.coinsCount,
+            this.currentLevelCoinsCount,
+            LEVEL_COMPLETION_REQUIREMENTS.coins
+        );
     }
 
     get hasEnoughSplinters() {
-        return this.player.splintersCount >= this.currentLevelSplintersCount / 2;
+        return hasCollectedRequiredAmount(
+            this.player.splintersCount,
+            this.currentLevelSplintersCount,
+            LEVEL_COMPLETION_REQUIREMENTS.splinters
+        );
     }
 
     get hasEnoughArtifacts() {
-        return this.player.artifactsCount >= this.currentLevelArtifactsCount / 2;
+        return hasCollectedRequiredAmount(
+            this.player.artifactsCount,
+            this.currentLevelArtifactsCount,
+            LEVEL_COMPLETION_REQUIREMENTS.artifacts
+        );
     }
 
     loadLevel(levelId, now = performance.now()) {

@@ -520,7 +520,7 @@ export const LEVEL_BONUS_001 = {
         GameFactory.grid.environment.plant001({ x: 190, y: 56 }),
     ],
     exits: [
-        GameFactory.grid.exit({ id: 1, x: 185, y: 49, w: 76, h: 108 }),
+        GameFactory.grid.exit({ id: 1, x: 183, y: 47 }),
     ],
     messages: [
         GameFactory.grid.message({ id: "msg-1", x: 0, y: 100, w: 5, h: 10, offsetX: 0, offsetY: -5, title: MESSAGES.LEVEL_1.INTRO.title, lines: MESSAGES.LEVEL_1.INTRO.lines, relatedTo: "viewPort", strategy: "single" }),

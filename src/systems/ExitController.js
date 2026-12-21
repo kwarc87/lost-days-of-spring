@@ -17,12 +17,12 @@ export class ExitController {
     }
 
     hitbox(exit) {
-        const m = exit.triggerMargin;
+        const scale = exit.dw / exit.w;
         return {
-            x: exit.x - m,
-            y: exit.y - m,
-            w: exit.dw + m * 2,
-            h: exit.dh + m,
+            x: exit.x + exit.trigger.x * scale,
+            y: exit.y + exit.trigger.y * scale,
+            w: exit.trigger.w * scale,
+            h: exit.trigger.h * scale,
         };
     }
 

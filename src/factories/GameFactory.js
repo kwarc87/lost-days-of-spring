@@ -449,20 +449,25 @@ export const GameFactory = {
             h,
         };
     },
-    exit: ({ id, x, y, w, h, ...rest } = {}) => ({
+    // The gate sprite lives in tilesets-2.png (151x144 px source crop).
+    // `stoneFill` and `trigger` are rects in source pixels, relative to the crop:
+    // stoneFill is painted black over the stone slab inside the gate (see ExitRenderers.js),
+    // trigger is the doorway where the player activates the exit.
+    exit: ({ id, x, y, w = 151, h = 144, ...rest } = {}) => ({
         id,
         x,
         y,
         w,
         h,
-        // dw/dh = world-space render/hitbox size; w/h stay unscaled — also used
+        // dw/dh = world-space sprite size; w/h stay unscaled — also used
         // as the sprite source-crop size in ExitRenderers.js.
         dw: w * GameFactory.SCALE,
         dh: h * GameFactory.SCALE,
-        cordX: 108,
-        cordY: 36,
-        url: "textures/all-props.png",
-        triggerMargin: GameFactory.GRID * 3,
+        cordX: 201,
+        cordY: 32,
+        url: "textures/tilesets-2.png",
+        stoneFill: { x: 39, y: 70, w: 64, h: 67 },
+        trigger: { x: 39, y: 32, w: 64, h: 112 },
         ...rest,
     }),
     message: ({
@@ -1326,13 +1331,11 @@ export const GameFactory = {
                 targetY: targetY * GameFactory.GRID,
                 ...rest,
             }),
-        exit: ({ id, x, y, w = 80, h = 112, ...rest } = {}) =>
+        exit: ({ id, x, y, ...rest } = {}) =>
             GameFactory.exit({
                 id,
                 x: x * GameFactory.GRID,
                 y: y * GameFactory.GRID,
-                w,
-                h,
                 ...rest,
             }),
         // With hintMessage: true the message is shown whenever the player overlaps the panel:
