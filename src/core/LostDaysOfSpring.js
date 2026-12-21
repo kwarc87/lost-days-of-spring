@@ -46,8 +46,8 @@ import { ArtifactGalleryRenderer } from "../renderers/ArtifactGalleryRenderer.js
 import { buildLevelStats, computePlayTimeMs } from "../utils/levelStats.js";
 
 const LEVEL_COMPLETION_REQUIREMENTS = {
-    artifacts: 0.75,
-    coins: 0.75,
+    artifacts: 0.7,
+    coins: 0.7,
     splinters: 0.5,
 };
 
