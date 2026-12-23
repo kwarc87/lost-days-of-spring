@@ -2,11 +2,9 @@ import { LEVELS, getNextStoryLevelId } from "../levels/levelsConfig.js";
 import { GameFactory } from "../factories/GameFactory.js";
 import { CameraController } from "../systems/CameraController.js";
 import { PLAYER_DYING_DURATION_MS } from "../renderers/PlayerRenderers.js";
-import {
-    DefaultPauseRenderer,
-    PAUSE_MENU_ACTION,
-    PAUSE_MENU_ITEM_COUNT,
-} from "../renderers/PauseRenderers.js";
+import { DefaultPauseRenderer } from "../renderers/PauseRenderers.js";
+import { PAUSE_MENU_ACTION, PAUSE_MENU_ITEMS } from "../config/pauseMenu.js";
+import { MESSAGES } from "../messages.js";
 import { DebugHudRenderer } from "../renderers/DebugRenderers.js";
 import { SceneRenderer } from "../renderers/SceneRenderer.js";
 import { DefaultLevelCompleteRenderer } from "../renderers/LevelCompleteRenderers.js";
@@ -201,23 +199,28 @@ export class LostDaysOfSpring {
         this.initControls();
 
         this.displayController.resizeCanvasToFit();
-        this.displayController.attach(() => this.redrawPausePanelIfPaused());
+        this.displayController.attach(() => this.redrawPauseScreenIfPaused());
     }
 
-    redrawPausePanelIfPaused() {
+    redrawPauseScreenIfPaused() {
         if (this.pauseController.isPaused) {
-            this.drawPausePanel();
+            this.redrawPauseScreen();
         }
     }
 
-    drawPausePanel() {
-        DefaultPauseRenderer.drawPausePanel(
-            this.ctx,
-            this.canvas,
-            this.pauseController.menuIndex,
-            this.getCurrentPlayTimeMs(),
-            this.displayController.isFullscreen
-        );
+    // The menu and the confirmation panels differ in size, so the game frame is drawn again
+    // under the overlay instead of painting just a new panel over the old one.
+    redrawPauseScreen() {
+        this.draw(this.simulatedTime);
+        DefaultPauseRenderer.drawPauseScreen(this.ctx, this.canvas, {
+            selectedIndex: this.pauseController.menuIndex,
+            isFullscreen: this.displayController.isFullscreen,
+            confirmAction: this.pauseController.confirmAction,
+            confirmIndex: this.pauseController.confirmIndex,
+            levelName: MESSAGES.LEVEL_STATS.LEVEL_NAME(this.currentLevelId),
+            playTimeMs: this.getCurrentPlayTimeMs(),
+            deathCount: this.deathCount,
+        });
     }
 
     get hasEnoughCoins() {
@@ -1063,13 +1066,17 @@ export class LostDaysOfSpring {
     }
 
     handlePauseMenuKey(code) {
+        if (this.pauseController.confirmAction !== null) {
+            this.handleConfirmationKey(code);
+            return;
+        }
+
         switch (code) {
             case this.keysMap.menuUp:
             case this.keysMap.menuDown: {
-                const count = PAUSE_MENU_ITEM_COUNT;
                 const dir = code === this.keysMap.menuUp ? -1 : 1;
-                this.pauseController.moveMenuIndex(dir, count);
-                this.drawPausePanel();
+                this.pauseController.moveMenuIndex(dir, PAUSE_MENU_ITEMS.length);
+                this.redrawPauseScreen();
                 break;
             }
             case this.keysMap.menuConfirm:
@@ -1083,17 +1090,39 @@ export class LostDaysOfSpring {
         }
     }
 
+    // Destructive actions are confirmed first; ESC goes back to the menu, not to the game.
+    handleConfirmationKey(code) {
+        switch (code) {
+            case this.keysMap.menuUp:
+            case this.keysMap.menuDown:
+            case this.keysMap.left:
+            case this.keysMap.right:
+                this.pauseController.toggleConfirmIndex();
+                this.redrawPauseScreen();
+                break;
+            case this.keysMap.menuConfirm:
+            case this.keysMap.menuConfirmAlt: {
+                const { confirmAction, confirmIndex } = this.pauseController;
+                this.pauseController.cancelConfirmation();
+                if (confirmIndex === 1) {
+                    this.runPauseMenuAction(confirmAction);
+                } else {
+                    this.redrawPauseScreen();
+                }
+                break;
+            }
+            case this.keysMap.escape:
+            case this.keysMap.pause:
+                this.pauseController.cancelConfirmation();
+                this.redrawPauseScreen();
+                break;
+        }
+    }
+
     openPauseMenu() {
         this.stop();
         this.pauseController.open(performance.now());
-        this.draw(this.simulatedTime);
-        DefaultPauseRenderer.drawPauseScreen(
-            this.ctx,
-            this.canvas,
-            this.pauseController.menuIndex,
-            this.getCurrentPlayTimeMs(),
-            this.displayController.isFullscreen
-        );
+        this.redrawPauseScreen();
     }
 
     resumeFromPause() {
@@ -1118,8 +1147,16 @@ export class LostDaysOfSpring {
     }
 
     confirmPauseMenuItem() {
-        const action = this.pauseController.menuIndex;
+        const item = PAUSE_MENU_ITEMS[this.pauseController.menuIndex];
+        if (item.confirm) {
+            this.pauseController.askConfirmation(item.action);
+            this.redrawPauseScreen();
+            return;
+        }
+        this.runPauseMenuAction(item.action);
+    }
 
+    runPauseMenuAction(action) {
         if (action === PAUSE_MENU_ACTION.RESUME) {
             this.closePauseMenu();
             return;

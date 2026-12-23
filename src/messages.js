@@ -105,8 +105,43 @@ export const MESSAGES = {
     // ── Pause ─────────────────────────────────────────────────────────────────
     PAUSE: {
         TITLE: { text: "PAUSED", color: "#f5c542" },
-        RESUME: { text: "Resume", color: "#ffffff" },
-        RESTART: { text: "Restart", color: "#ffffff" },
+        ITEMS: {
+            RESUME: "Resume game",
+            GALLERY: "Artifact gallery",
+            LEVEL_STATS: "Level statistics",
+            ENTER_FULLSCREEN: "Enter fullscreen",
+            EXIT_FULLSCREEN: "Exit fullscreen",
+            RESET_TO_CHECKPOINT: "Back to last checkpoint",
+            RESTART_LEVEL: "Restart level",
+            RESET_PROGRESS: "Reset progress",
+            RETURN_TO_TITLE: "Return to main screen",
+        },
+        COLORS: {
+            ITEM: "#c8d6e5",
+            ITEM_SELECTED: "#ffffff",
+            DANGER: "#e8707a",
+            DANGER_SELECTED: "#ffc2c8",
+            KEY_HINT: "#7a8a99",
+            ACCENT: "#f5c542",
+        },
+        HINTS: {
+            MENU: { primary: "ENTER \u2013 select", secondary: "ESC \u2013 resume" },
+            CONFIRM: { primary: "ENTER \u2013 confirm", secondary: "ESC \u2013 cancel" },
+        },
+        CANCEL: "Cancel",
+        // Destructive actions ask first; the safe choice (Cancel) is preselected.
+        CONFIRM: {
+            RESTART_LEVEL: {
+                title: "RESTART LEVEL?",
+                lines: ["Your checkpoint and everything", "collected in this level will be lost."],
+                confirmLabel: "Restart level",
+            },
+            RESET_PROGRESS: {
+                title: "RESET PROGRESS?",
+                lines: ["All story progress and level", "statistics will be erased."],
+                confirmLabel: "Reset progress",
+            },
+        },
     },
     CHECKPOINT: [{ text: "CHECKPOINT", color: "#f5c542" }],
     HACK_PANEL: [

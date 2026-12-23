@@ -4,6 +4,10 @@ export class PauseController {
     constructor() {
         this.isPaused = false;
         this.menuIndex = 0;
+        // Action waiting for confirmation (null when the menu itself is shown) and the
+        // highlighted choice: 0 = cancel (the safe default), 1 = confirm.
+        this.confirmAction = null;
+        this.confirmIndex = 0;
         this.startAt = 0;
         this.totalPausedTime = 0;
     }
@@ -13,6 +17,7 @@ export class PauseController {
     resetMenu() {
         this.isPaused = false;
         this.menuIndex = 0;
+        this.cancelConfirmation();
         this.startAt = 0;
     }
 
@@ -36,6 +41,7 @@ export class PauseController {
     open(now) {
         this.isPaused = true;
         this.menuIndex = 0;
+        this.cancelConfirmation();
         this.beginFreeze(now);
     }
 
@@ -45,6 +51,20 @@ export class PauseController {
 
     moveMenuIndex(direction, itemCount) {
         this.menuIndex = (this.menuIndex + direction + itemCount) % itemCount;
+    }
+
+    askConfirmation(action) {
+        this.confirmAction = action;
+        this.confirmIndex = 0;
+    }
+
+    cancelConfirmation() {
+        this.confirmAction = null;
+        this.confirmIndex = 0;
+    }
+
+    toggleConfirmIndex() {
+        this.confirmIndex = this.confirmIndex === 0 ? 1 : 0;
     }
 
     // Shifts the player's own pause-sensitive timestamps forward by the freeze duration.
