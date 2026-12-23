@@ -1,4 +1,5 @@
 import { ProgressStorage } from "../services/ProgressStorage.js";
+import { isPerfectRun } from "../utils/levelStats.js";
 
 // Owns the story progress (current level + results of completed levels) and
 // persists it through ProgressStorage. Counterpart of CheckpointManager, which
@@ -42,6 +43,7 @@ export class ProgressManager {
                 ids: stats.collectedArtifactIds,
             },
             enemies: { defeated: stats.enemiesDefeated, total: stats.currentLevelEnemiesCount },
+            perfect: isPerfectRun(stats),
         };
         // Remember the state the level started with so it can be replayed later. Only story
         // progress knows it: a level played outside the story order has no start loadout.

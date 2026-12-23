@@ -89,6 +89,7 @@ export class LostDaysOfSpring {
         this.levelStartAt = 0; // timestamp (ms) when the level was loaded
         this.accumulatedPlayTime = 0; // play time (ms) carried over from previous sessions via checkpoint
         this.gameOverDelay = 15000; // ms until auto-restart after game over
+        this.levelCompleteInputDelay = 700; // ms before the level-complete screen accepts keys
         this.worldGroundId = "world-ground";
         this.verticalHitRecoilMultiplier = 1.5;
         this.mapDiscovery = null;
@@ -440,7 +441,27 @@ export class LostDaysOfSpring {
         }
     }
 
+    // Handled on keydown (not polled) so the Enter press that completed the level cannot
+    // dismiss the screen; the short delay also protects against double presses.
+    handleLevelCompleteKeyDown(e) {
+        const ready = this.simulatedTime - this.levelCompleteAt >= this.levelCompleteInputDelay;
+        if (e.repeat || !ready || this.pendingLevelId !== null) {
+            return;
+        }
+
+        if (e.code === this.keysMap.enter || e.code === this.keysMap.escape) {
+            this.leaveCompletedLevel();
+        } else if (e.code === this.keysMap.restartLevel) {
+            this.restartCompletedLevel();
+        }
+    }
+
     handleGameplayKeyDown(e) {
+        if (this.levelComplete) {
+            this.handleLevelCompleteKeyDown(e);
+            return;
+        }
+
         if (
             (e.code === this.keysMap.escape || e.code === this.keysMap.pause) &&
             !e.repeat &&
@@ -514,19 +535,9 @@ export class LostDaysOfSpring {
             return;
         }
 
-        // Dismiss level-complete or game-over screen
-        if (this.inputController.isDown("escape")) {
-            if (this.levelComplete) {
-                this.leaveCompletedLevel();
-                return;
-            }
-            if (this.gameOver) {
-                this.resetGame();
-                return;
-            }
-        }
-        if (this.levelComplete && this.inputController.isDown("restartLevel")) {
-            this.restartCompletedLevel();
+        // Dismiss game-over screen (the level-complete screen is handled in handleLevelCompleteKeyDown)
+        if (this.gameOver && this.inputController.isDown("escape")) {
+            this.resetGame();
             return;
         }
 
@@ -894,7 +905,7 @@ export class LostDaysOfSpring {
     draw(now = performance.now()) {
         SceneRenderer.draw(this.ctx, this, now);
         if (this.levelComplete) {
-            this.drawLevelComplete();
+            this.drawLevelComplete(now);
         }
         if (this.gameOver) {
             this.drawGameOver(now);
@@ -918,9 +929,9 @@ export class LostDaysOfSpring {
         });
     }
 
-    drawLevelComplete() {
+    drawLevelComplete(now) {
         const stats = this.buildLevelStats(this.levelCompleteAt);
-        DefaultLevelCompleteRenderer.draw(this.ctx, this.canvas, stats);
+        DefaultLevelCompleteRenderer.draw(this.ctx, this.canvas, stats, now - this.levelCompleteAt);
     }
 
     drawGameOver(now) {
@@ -928,7 +939,7 @@ export class LostDaysOfSpring {
         const remaining = Math.max(0, Math.ceil((this.gameOverDelay - elapsed) / 1000));
         const stats = this.buildLevelStats(this.gameOverAt);
 
-        DefaultGameOverRenderer.draw(this.ctx, this.canvas, stats, remaining);
+        DefaultGameOverRenderer.draw(this.ctx, this.canvas, stats, remaining, elapsed);
     }
 
     getCurrentPlayTimeMs() {

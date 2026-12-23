@@ -1,5 +1,7 @@
 import { MessageRenderer } from "./MessageRenderer.js";
+import { drawPixelIcon, getPixelIconSprite } from "./PixelIcons.js";
 import { MESSAGES, formatPlayTime } from "../messages.js";
+import { isPerfectRecord } from "../utils/levelStats.js";
 
 const PAD_X = 32;
 const PAD_Y = 24;
@@ -8,6 +10,8 @@ const LINE_H = 18;
 const ROW_GAP = 14;
 const SECTION_GAP = 24;
 const COLUMN_GAP = 40;
+const STAR_GAP = 12; // between a level name and its Perfection star
+const LEGEND_H = 24;
 const TITLE_FONT = `normal 24px "Silkscreen", monospace`;
 const BODY_FONT = `normal 18px "Silkscreen", monospace`;
 
@@ -68,13 +72,20 @@ export const LevelStatsRenderer = {
         const rows = entries.map(([levelId, record]) =>
             COLUMNS.map((column) => column.format(levelId, record))
         );
+        const perfectRows = entries.map(([, record]) => isPerfectRecord(record));
+        const hasPerfect = perfectRows.includes(true);
+        const starW = getPixelIconSprite("star").width;
 
         ctx.font = BODY_FONT;
+        // The first column also holds the Perfection star after the level name
+        const cellWidth = (row, rowIndex, i) =>
+            ctx.measureText(row[i]).width +
+            (i === 0 && perfectRows[rowIndex] ? STAR_GAP + starW : 0);
         const columnWidths = COLUMNS.map((column, i) =>
             Math.ceil(
                 Math.max(
                     ctx.measureText(column.header).width,
-                    ...rows.map((row) => ctx.measureText(row[i]).width)
+                    ...rows.map((row, rowIndex) => cellWidth(row, rowIndex, i))
                 )
             )
         );
@@ -87,13 +98,15 @@ export const LevelStatsRenderer = {
 
         const contentW = Math.max(hasRows ? tableW : emptyW, titleW, hintW);
         const headerAndRowsH = LINE_H + (ROW_GAP + LINE_H) * rows.length;
+        const bodyH = hasRows ? headerAndRowsH : LINE_H;
         const panelW = contentW + PAD_X * 2;
         const panelH =
             PAD_Y +
             TITLE_H +
             SECTION_GAP +
-            (hasRows ? headerAndRowsH : LINE_H) +
+            bodyH +
             SECTION_GAP +
+            (hasPerfect ? LEGEND_H + SECTION_GAP : 0) +
             LINE_H +
             PAD_Y;
         const panelX = Math.round((w - panelW) / 2);
@@ -132,6 +145,10 @@ export const LevelStatsRenderer = {
                 rows.forEach((row, rowIndex) => {
                     const rowY = bodyY + (LINE_H + ROW_GAP) * (rowIndex + 1);
                     ctx.fillText(row[i], columnX, rowY);
+                    if (i === 0 && perfectRows[rowIndex]) {
+                        const starX = columnX + ctx.measureText(row[i]).width + STAR_GAP;
+                        drawPixelIcon(ctx, "star", starX, rowY, starW, LINE_H);
+                    }
                 });
                 columnX += columnWidths[i] + COLUMN_GAP;
             });
@@ -140,8 +157,24 @@ export const LevelStatsRenderer = {
             ctx.fillText(EMPTY_TEXT, w / 2, bodyY);
         }
 
+        // Legend explaining the star, only when some level has it
         ctx.textAlign = "center";
         ctx.fillStyle = HEADER_COLOR;
+        if (hasPerfect) {
+            const legendText = MESSAGES.STATS.PERFECTION.LEGEND;
+            const legendW = starW + STAR_GAP + Math.ceil(ctx.measureText(legendText).width);
+            const legendX = Math.round((w - legendW) / 2);
+            const legendY = bodyY + bodyH + SECTION_GAP;
+            drawPixelIcon(ctx, "star", legendX, legendY, starW, LEGEND_H);
+            ctx.textAlign = "left";
+            ctx.fillText(
+                legendText,
+                legendX + starW + STAR_GAP,
+                legendY + Math.round((LEGEND_H - LINE_H) / 2)
+            );
+            ctx.textAlign = "center";
+        }
+
         ctx.fillText(CLOSE_HINT, w / 2, panelY + panelH - PAD_Y - LINE_H);
 
         ctx.restore();
