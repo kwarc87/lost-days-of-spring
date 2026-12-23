@@ -1,6 +1,5 @@
 import { GameFactory } from "../factories/GameFactory.js";
 import { getImg } from "../utils/imgCache.js";
-import { DefaultPlatformRenderer } from "./PlatformRenderers.js";
 
 const TITLE_BACKGROUND = GameFactory.backgrounds.planetDesert();
 const TITLE_LAYER_SWAY = [
@@ -106,78 +105,6 @@ export const TitleScreenRenderer = {
             OUTLINE_COLOR,
             TEXT_OUTLINE_WIDTH / 2
         );
-
-        // ── Skull decorations ──────────────────────────────────
-        const skull = getImg("textures/skull.png");
-        if (skull.complete && skull.naturalWidth > 0) {
-            const sw = 81,
-                sh = 97;
-            const scale = GameFactory.SCALE;
-            const dw = sw * scale;
-            const dh = sh * scale;
-            const dy = Math.round(h / 2 - dh / 2);
-
-            ctx.drawImage(skull, 0, 0, sw, sh, -25, dy, dw, dh);
-
-            ctx.save();
-            ctx.translate(w, 0);
-            ctx.scale(-1, 1);
-            ctx.drawImage(skull, 0, 0, sw, sh, -25, dy, dw, dh);
-            ctx.restore();
-        }
-
-        // ── Side wall platforms ────────────────────────────────
-        const TILE = 64;
-
-        ctx.save();
-        ctx.translate(0, h);
-        ctx.rotate(-Math.PI / 2);
-        DefaultPlatformRenderer.draw(
-            ctx,
-            {
-                x: -TILE,
-                y: -TILE,
-                w: h + TILE * 2,
-                h: TILE * 3,
-                layout: "ground",
-            },
-            {
-                debug: false,
-                camera: {
-                    x: -TILE,
-                    y: -TILE,
-                    width: h + TILE * 2,
-                    height: TILE * 3,
-                    margin: 0,
-                },
-            }
-        );
-        ctx.restore();
-
-        ctx.save();
-        ctx.translate(w, 0);
-        ctx.rotate(Math.PI / 2);
-        DefaultPlatformRenderer.draw(
-            ctx,
-            {
-                x: -TILE,
-                y: -TILE,
-                w: h + TILE * 2,
-                h: TILE * 3,
-                layout: "ground",
-            },
-            {
-                debug: false,
-                camera: {
-                    x: -TILE,
-                    y: -TILE,
-                    width: h + TILE * 2,
-                    height: TILE * 3,
-                    margin: 0,
-                },
-            }
-        );
-        ctx.restore();
 
         ctx.restore();
     },

@@ -78,7 +78,7 @@ Legend:
 | Used   | `textures/all-props.png`  | Props                   |
 | Used   | `textures/tilesets.png`   | Main tileset (composite, mostly packs 2 + 3, plus other sources) |
 | Source | `assets-src/tilesets-2.png` | Working file for `tilesets.png` (not shipped) |
-| Used   | `textures/skull.png`      | Skull (title screen)    |
+| Planned | `textures/skull.png`    | Skull (formerly the title screen decoration) |
 
 ## 4. Warped Space Marine (ansimuz)
 
