@@ -321,6 +321,7 @@ export const MESSAGES = {
                         text: "\u00a9 Game created by Jimmy La Mehr (1997)",
                     },
                 ],
+                offsetY: -12,
             },
             CASSETTE001: {
                 lines: [
@@ -845,6 +846,7 @@ export const MESSAGES = {
                         text: "the whole spring making that platformer.",
                     },
                 ],
+                offsetY: -12,
                 displayTime: 12000,
             },
             KITE: {
