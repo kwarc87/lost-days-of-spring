@@ -112,7 +112,7 @@ export const TitleScreenRenderer = {
         if (skull.complete && skull.naturalWidth > 0) {
             const sw = 81,
                 sh = 97;
-            const scale = 4;
+            const scale = GameFactory.SCALE;
             const dw = sw * scale;
             const dh = sh * scale;
             const dy = Math.round(h / 2 - dh / 2);

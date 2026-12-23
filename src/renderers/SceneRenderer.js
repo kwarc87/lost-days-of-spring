@@ -204,8 +204,8 @@ export const SceneRenderer = {
             const exit = game.exitController.findActiveExit(game.player);
             if (exit) {
                 const camera = game.cameraController.camera;
-                const anchorX = exit.x - camera.x + exit.dw / 2;
-                const anchorY = exit.y - camera.y + exit.dh / 2;
+                const anchorX = exit.x - camera.x + exit.w / 2;
+                const anchorY = exit.y - camera.y + exit.h / 2;
                 const lines = getExitLevelLines(
                     game.hasEnoughCoins,
                     game.hasEnoughSplinters,

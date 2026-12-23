@@ -449,20 +449,23 @@ export const GameFactory = {
             h,
         };
     },
-    // The gate sprite lives in tilesets-2.png (151x144 px source crop).
+    // The gate sprite lives in tilesets-2.png (144x144 px source crop = 9x9 grid tiles).
     // `stoneFill` and `trigger` are rects in source pixels, relative to the crop:
     // stoneFill is painted black over the stone slab inside the gate (see ExitRenderers.js),
     // trigger is the doorway where the player activates the exit.
-    exit: ({ id, x, y, w = 151, h = 144, ...rest } = {}) => ({
+    exit: ({
+        id,
+        x,
+        y,
+        w = 144 * GameFactory.SCALE,
+        h = 144 * GameFactory.SCALE,
+        ...rest
+    } = {}) => ({
         id,
         x,
         y,
         w,
         h,
-        // dw/dh = world-space sprite size; w/h stay unscaled — also used
-        // as the sprite source-crop size in ExitRenderers.js.
-        dw: w * GameFactory.SCALE,
-        dh: h * GameFactory.SCALE,
         cordX: 201,
         cordY: 32,
         url: "textures/tilesets-2.png",
@@ -560,8 +563,8 @@ export const GameFactory = {
         id,
         x,
         y,
-        w: 128,
-        h: 128,
+        w: 32 * GameFactory.SCALE,
+        h: 32 * GameFactory.SCALE,
         targetY,
         color: "#35fffd",
         speed: 12,

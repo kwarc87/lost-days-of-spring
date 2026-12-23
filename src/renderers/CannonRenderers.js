@@ -1,3 +1,4 @@
+import { GameFactory } from "../factories/GameFactory.js";
 import { getImg } from "../utils/imgCache.js";
 
 const SPRITE_URL = "textures/tilesets.png";
@@ -5,8 +6,8 @@ const SRC_X = 29;
 const SRC_Y = 190;
 const SRC_W = 32;
 const SRC_H = 32;
-const DST_W = 128;
-const DST_H = 128;
+const DST_W = SRC_W * GameFactory.SCALE;
+const DST_H = SRC_H * GameFactory.SCALE;
 
 export const CannonRenderer = {
     draw: (ctx, cannon, { debug = false } = {}) => {

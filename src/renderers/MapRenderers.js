@@ -187,21 +187,20 @@ export const MapExitRenderer = {
     draw: (ctx, exit) => {
         const x = Math.round(exit.x);
         const y = Math.round(exit.y);
-        const dw = exit.dw;
-        const dh = exit.dh;
+        const { w, h } = exit;
 
-        const poleW = Math.max(3, Math.round(dw * 0.07));
-        const poleX = x + Math.round(dw * 0.2);
+        const poleW = Math.max(3, Math.round(w * 0.07));
+        const poleX = x + Math.round(w * 0.2);
 
         // Pole
         ctx.fillStyle = "#22cc44";
-        ctx.fillRect(poleX, y, poleW, dh);
+        ctx.fillRect(poleX, y, poleW, h);
 
         // Flag — triangle pointing right
         const flagLeft = poleX + poleW;
-        const flagRight = x + Math.round(dw * 0.85);
+        const flagRight = x + Math.round(w * 0.85);
         const flagTop = y;
-        const flagBottom = y + Math.round(dh * 0.45);
+        const flagBottom = y + Math.round(h * 0.45);
         const flagMidY = flagTop + Math.round((flagBottom - flagTop) * 0.5);
 
         ctx.fillStyle = "#22cc44";

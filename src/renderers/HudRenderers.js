@@ -1,3 +1,4 @@
+import { GameFactory } from "../factories/GameFactory.js";
 import { DefaultCollectibleRenderer } from "./CollectibleRenderers.js";
 import { MessageRenderer } from "./MessageRenderer.js";
 import { MESSAGES } from "../messages.js";
@@ -24,8 +25,8 @@ export const DefaultHubRenderer = {
         // ── Hearts panel (top-left) ──────────────────────────────────────────
         const life = player.life ?? 0;
         const maxLife = player.maxLife;
-        const heartW = 32; // 8px × HEART_SCALE 4
-        const heartH = 32;
+        const heartW = 8 * GameFactory.SCALE; // 8px heart sprite
+        const heartH = heartW;
         const heartGap = 8;
         const heartPadX = 14;
         const heartPadY = 10;

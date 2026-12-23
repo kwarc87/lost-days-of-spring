@@ -1,4 +1,5 @@
 import { rectsCollide } from "../utils/collision.js";
+import { GameFactory } from "../factories/GameFactory.js";
 
 // Owns level exit definitions and the player-at-exit collision state.
 export class ExitController {
@@ -17,7 +18,7 @@ export class ExitController {
     }
 
     hitbox(exit) {
-        const scale = exit.dw / exit.w;
+        const scale = GameFactory.SCALE;
         return {
             x: exit.x + exit.trigger.x * scale,
             y: exit.y + exit.trigger.y * scale,

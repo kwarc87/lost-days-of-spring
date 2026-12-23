@@ -2564,7 +2564,7 @@ export const LEVEL_002 = {
             GameFactory.grid.artifact({ id: 57, x: 495.5, y: 4.5, cordX: 19, cordY: 0, message: MESSAGES.LEVEL_2.ARTIFACTS.SWEATER001 }), //sweater001
             GameFactory.grid.artifact({ id: 27, x: 478.5, y: 15.5, cordX: 23, cordY: 2, message: MESSAGES.LEVEL_2.ARTIFACTS.CASETTE003 }), //casette003
             GameFactory.grid.artifact({ id: 66, x: 459.5, y: 35, cordX: 3, cordY: 3, message: MESSAGES.LEVEL_2.ARTIFACTS.HIPFLASK001 }), //hipflask001
-            GameFactory.grid.artifact({ id: 91, x: 391, y: 84, cordX: 21, cordY: 2, message: MESSAGES.LEVEL_2.ARTIFACTS.FLASHLIGHT001 }), //flashlight001
+            GameFactory.grid.artifact({ id: 91, x: 391, y: 84, cordX: 9, cordY: 1, message: MESSAGES.LEVEL_2.ARTIFACTS.FLASHLIGHT001 }), //flashlight001
             GameFactory.grid.artifact({ id: 51, x: 445.5, y: 45.5, cordX: 29, cordY: 6, message: MESSAGES.LEVEL_2.ARTIFACTS.DISK014 }), //disk014
             GameFactory.grid.artifact({ id: 35, x: 313.5, y: 13.5, cordX: 12, cordY: 13, message: MESSAGES.LEVEL_2.ARTIFACTS.TUXEDO001 }), //tuxedo001
             GameFactory.grid.artifact({ id: 79, x: 250.5, y: 5, cordX: 14, cordY: 2, message: MESSAGES.LEVEL_2.ARTIFACTS.TABLEWARE001 }), //tableware001

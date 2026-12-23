@@ -2342,6 +2342,11 @@ export const LEVEL_001 = {
         GameFactory.grid.environment.electronic001({ x: 41, y: 137, w: 2, h: 1 }),
         GameFactory.grid.environment.graffiti({ x: 314, y: 88, text: "not bad at all!" }),
         GameFactory.grid.environment.graffiti({ x: 326, y: 87, text: "LMAO", tilt: 12, fontSize: 14 }),
+        GameFactory.grid.environment.wallSharpLeft({ x: 501, y: 7, h: 4 }),
+        GameFactory.grid.environment.wallSharpLeft({ x: 501, y: 11, h: 8 }),
+        GameFactory.grid.environment.wallSharpRight({ x: 513, y: 7, h: 6 }),
+        GameFactory.grid.environment.wallSharpRight({ x: 513, y: 13, h: 6 }),
+        GameFactory.grid.environment.wallClean({ x: 503, y: 7, w: 10, h: 12 }),
     ],
     backgroundItems: [
         //electronics floor 0
@@ -4990,7 +4995,7 @@ export const LEVEL_001 = {
         GameFactory.grid.checkpoint({ id: 6, x: 89.75, y: 41, w: 1, h: 3, reached: false }),
     ],
     exits: [
-        GameFactory.grid.exit({ id: 1, x: 503.5625, y: 9 }),
+        GameFactory.grid.exit({ id: 1, x: 503.5, y: 9 }),
     ],
     parallax: [
         GameFactory.grid.environment.hills001({ x: 40, y: 18, parallaxX: 0.15, parallaxY: 0.075 }),

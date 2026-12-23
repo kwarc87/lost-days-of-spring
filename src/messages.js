@@ -1066,16 +1066,15 @@ export const MESSAGES = {
             NOTE003: {
                 lines: [
                     { text: "Colin, have you ever dreamed of being free from your body?" },
-                    {
-                        text: "Wouldn’t it be wonderful to exist as an idea? Just data in the cloud, without the limits of a body.",
-                    },
-                    {
-                        text: "You could be in many places at once. You could store information instantly and never forget anything.",
-                    },
+                    { text: "Wouldn’t it be wonderful to exist as an idea?" },
+                    { text: "Just data in the cloud, without the limits of a body." },
+                    { text: "You could be in many places at once." },
+                    { text: "You could store information instantly and never forget anything." },
                     { text: "You could be like the Swarm…" },
                     { text: " " },
                     { text: "- J." },
                 ],
+                offsetY: -11,
                 displayTime: 12000,
             },
             NOTE004: {
@@ -1087,6 +1086,7 @@ export const MESSAGES = {
                     { text: " " },
                     { text: "- J." },
                 ],
+                offsetY: -10,
                 displayTime: 10000,
             },
 
@@ -1149,7 +1149,7 @@ export const MESSAGES = {
                     { text: "Of the two of us, I was definitely the more musical one." },
                     { text: "I wrote all the music for this platformer." },
                 ],
-                displayTime: 3000,
+                displayTime: 12000,
             },
             DISK014: {
                 lines: [{ text: "A collection of essential algorithms by Jimmy La Mehr." }],
@@ -1301,6 +1301,7 @@ export const MESSAGES = {
                     { text: "That’s how many of Captain Solaris’s adventures began." },
                     { text: "He was an expert on the Swarm." },
                 ],
+                offsetY: -11,
                 displayTime: 12000,
             },
             TSHIRT001: {
@@ -1653,9 +1654,8 @@ export const MESSAGES = {
             PAPERAIRPLANE001: {
                 lines: [
                     { text: "This one flew twice as high as a normal paper plane" },
-                    {
-                        text: "I made the first version. Jimmy turned it into a little miracle of engineering.",
-                    },
+                    { text: "I made the first version." },
+                    { text: "Jimmy turned it into a little miracle of engineering." },
                 ],
             },
             FLASHLIGHT001: {

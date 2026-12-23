@@ -16,8 +16,8 @@ const WEAPON_IMG_PATH = "textures/tilesets.png";
 const WEAPON_FRAME_MS = 250;
 const WEAPON_SW = 16;
 const WEAPON_SH = 16;
-// Weapon pickup rendered at scale 3 (rounded from 2 × 4/3 to stay crisp).
-const WEAPON_SCALE = 4;
+// Weapon pickup rendered at the global sprite scale.
+const WEAPON_SCALE = GameFactory.SCALE;
 
 const WEAPON_FRAMES = [...Array.from({ length: 5 }, (_, i) => ({ sx: i * 80, sy: 324 }))];
 
@@ -35,7 +35,7 @@ const JETPACK_FRAMES = [
     })),
 ];
 
-// 8×8 pixel art heart with outline — rendered at scale=3 → 24×24px
+// 8×8 pixel art heart with outline — rendered at GameFactory.SCALE (8 × 4 = 32×32px)
 // 0=transparent  1=outline  2=body  3=highlight  4=shadow
 const HEART_PIXELS = [
     [0, 1, 1, 0, 0, 1, 1, 0],
