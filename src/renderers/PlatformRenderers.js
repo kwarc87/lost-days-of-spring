@@ -4,6 +4,7 @@
     oneDirectionBoard3x3,
     repeatAllTiles3x3,
     repeatTopRowOnly3x3,
+    repeatTopBand3x3,
     topCap3x3,
     bottomCap3x3,
     leftCap3x3,
@@ -66,6 +67,11 @@ const BASE_TILESET = {
 const BRIDGE_TILESET = {
     ...BASE_TILESET,
     drawRowsBottomUp: true,
+};
+
+const TILESET_2 = {
+    ...BASE_TILESET,
+    path: "textures/tilesets-2.png",
 };
 
 const GROUND_FULL = {
@@ -454,6 +460,11 @@ export const platformCaves = {
         bodyFill: "#2a6091",
         sprites: repeatTopRowOnly3x3({ x: 352, y: 48 }),
     },
+    groundBrick: {
+        ...TILESET_2,
+        bodyFill: "#3b1158",
+        sprites: repeatTopBand3x3({ x: 16, y: 64, widthTiles: 4, heightTiles: 2 }),
+    },
     boardOneDirection: {
         ...BASE_TILESET,
         sprites: oneDirectionBoard3x3({ x: 32, y: 16 }),
@@ -701,10 +712,10 @@ function getSpriteDef(sprites, key, cols, rows) {
 }
 
 // A sprite def is a single sprite, an array of variants cycled per tile, or a function
-// `(col, cols) => sprite` for layouts that depend on the platform width.
+// `(col, cols, row) => sprite` for layouts that depend on the platform width or the row.
 function pickSpriteVariant(spriteDef, sprites, col, row, cols) {
     if (typeof spriteDef === "function") {
-        return spriteDef(col, cols);
+        return spriteDef(col, cols, row);
     }
     if (!Array.isArray(spriteDef)) {
         return spriteDef;

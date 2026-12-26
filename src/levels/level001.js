@@ -900,7 +900,7 @@ export const LEVEL_001 = {
             GameFactory.grid.artifact({ id: 56, x: 459.5, y: 34, cordX: 5, cordY: 13, message: MESSAGES.LEVEL_1.ARTIFACTS.BOOK002 }), //book 002
             GameFactory.grid.artifact({ id: 57, x: 406, y: 35, cordX: 2, cordY: 5, message: MESSAGES.LEVEL_1.ARTIFACTS.BRUSH }), //brush
             GameFactory.grid.artifact({ id: 58, x: 417, y: 40, cordX: 7, cordY: 3, message: MESSAGES.LEVEL_1.ARTIFACTS.WRENCH }), //wrench
-            GameFactory.grid.artifact({ id: 59, x: 374.5, y: 43, cordX: 4, cordY: 8, message: MESSAGES.LEVEL_1.ARTIFACTS.LIFE_PRESERVER }), //life preserver
+            GameFactory.grid.artifact({ id: 59, x: 374.5, y: 43, cordX: 0, cordY: 1, message: MESSAGES.LEVEL_1.ARTIFACTS.PAPER_CLIP }), //paper clip
             GameFactory.grid.artifact({ id: 60, x: 354, y: 37, cordX: 5, cordY: 8, message: MESSAGES.LEVEL_1.ARTIFACTS.MAGNET }), //magnet
             GameFactory.grid.artifact({ id: 61, x: 267.5, y: 46, cordX: 6, cordY: 8, message: MESSAGES.LEVEL_1.ARTIFACTS.FLYER }), //flyer
             GameFactory.grid.artifact({ id: 62, x: 294, y: 46, cordX: 18, cordY: 8, message: MESSAGES.LEVEL_1.ARTIFACTS.TRAFFIC_CONE }), //traffic cone
@@ -938,7 +938,7 @@ export const LEVEL_001 = {
             GameFactory.grid.artifact({ id: 94, x: 382.5, y: 12, cordX: 20, cordY: 12, message: MESSAGES.LEVEL_1.ARTIFACTS.RAINY_BOOTS }), //rainy boots
             GameFactory.grid.artifact({ id: 95, x: 389, y: 14, cordX: 6, cordY: 3, message: MESSAGES.LEVEL_1.ARTIFACTS.PILL002 }), //pill 002
             GameFactory.grid.artifact({ id: 96, x: 401.5, y: 19, cordX: 0, cordY: 10, message: MESSAGES.LEVEL_1.ARTIFACTS.TRIANGLE }), //triangle
-            GameFactory.grid.artifact({ id: 97, x: 419, y: 13, cordX: 0, cordY: 1, message: MESSAGES.LEVEL_1.ARTIFACTS.PAPER_CLIP }), //paper clip
+            GameFactory.grid.artifact({ id: 97, x: 419, y: 13, cordX: 4, cordY: 8, message: MESSAGES.LEVEL_1.ARTIFACTS.LIFE_PRESERVER }), //life preserver
             GameFactory.grid.artifact({ id: 98, x: 428.5, y: 9.5, cordX: 0, cordY: 2, message: MESSAGES.LEVEL_1.ARTIFACTS.BASEBALL }), //baseball
             GameFactory.grid.artifact({ id: 99, x: 489.5, y: 19.5, cordX: 4, cordY: 6, message: MESSAGES.LEVEL_1.ARTIFACTS.CASH }), //cash
             GameFactory.grid.artifact({ id: 100, x: 502.5, y: 16.5, cordX: 0, cordY: 12, message: MESSAGES.LEVEL_1.ARTIFACTS.NOTE003 }), //note green

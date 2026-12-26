@@ -783,6 +783,7 @@ export const MESSAGES = {
                     { text: "Jimmy's crew was just him, Toby, and Nathan." },
                     { text: "Nathan could open any school locker with one of these." },
                 ],
+                offsetY: -10,
                 displayTime: 8000,
             },
             FLOWER: {
@@ -1357,10 +1358,6 @@ export const MESSAGES = {
                 offsetY: -11,
                 displayTime: 12000,
             },
-            TSHIRT001: {
-                lines: [{ text: "Just my black T-shirt." }],
-                displayTime: 3000,
-            },
             TV001: {
                 lines: [
                     { text: "When we stayed at Grandma's over the summer," },
@@ -1433,6 +1430,13 @@ export const MESSAGES = {
             CONSOLE001: {
                 lines: [{ text: "Jimmy's old handheld console." }],
                 displayTime: 3000,
+            },
+            CONSOLE002: {
+                lines: [
+                    { text: "Nathan loved computers and video games, too." },
+                    { text: "He was the first in Jimmy’s crew to have a console." },
+                ],
+                offsetY: -10,
             },
             PROCESSOR001: {
                 lines: [{ text: "INTEL PENTIUM 200 MMX" }],
@@ -1713,6 +1717,32 @@ export const MESSAGES = {
             },
             FLASHLIGHT001: {
                 lines: [{ text: "It’s pretty dark here." }, { text: "This could be useful." }],
+                displayTime: 5000,
+            },
+            LEATHERJACKET001: {
+                lines: [
+                    { text: "Toby’s Leather Jacket" },
+                    { text: "Toby was the most social guy in Jimmy’s crew." },
+                    { text: "Jimmy and Nathan spent a lot more time alone." },
+                ],
+                displayTime: 8000,
+            },
+            BASEBALLCAP001: {
+                lines: [
+                    { text: "Nathan’s Baseball Cap." },
+                    { text: "I think Nathan was Jimmy’s best friend." },
+                    { text: "When Jimmy didn’t come to that house party," },
+                    { text: "Nathan just fell apart." },
+                    { text: "That night changed everything." },
+                ],
+                offsetY: -11,
+                displayTime: 10000,
+            },
+            HOCKEYHELMET001: {
+                lines: [
+                    { text: "Toby’s Hockey Helmet." },
+                    { text: "That guy was really serious about hockey." },
+                ],
                 displayTime: 5000,
             },
         },

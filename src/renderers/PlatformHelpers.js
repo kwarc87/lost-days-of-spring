@@ -101,6 +101,14 @@ export function repeatTopRowOnly3x3(tile) {
     };
 }
 
+// A wide top band (`widthTiles` x `heightTiles` tiles, top-left corner at x/y) cut into single
+// tiles: columns repeat along the platform, rows below the band are left empty (e.g. for bodyFill).
+export function repeatTopBand3x3({ x, y, widthTiles, heightTiles, tileSize = 16 }) {
+    const slice = (col, _cols, row) =>
+        row < heightTiles ? { x: x + (col % widthTiles) * tileSize, y: y + row * tileSize } : null;
+    return repeatAllTiles3x3(slice);
+}
+
 export function topCap3x3({ tLeft, tMid, tRight, left, mid, right }) {
     return {
         tLeft,
