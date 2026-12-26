@@ -3,13 +3,22 @@ import { drawEntity } from "./EntityRenderPipeline.js";
 import { DefaultWorldRenderer } from "./WorldRenderers.js";
 import { MessageRenderer } from "./MessageRenderer.js";
 import { DefaultHubRenderer } from "./HudRenderers.js";
-import { getExitLevelLines } from "../messages.js";
+import { MapViewRenderer } from "./MapViewRenderer.js";
+import { GameFactory } from "../factories/GameFactory.js";
+import { getExitLevelLines, MESSAGES } from "../messages.js";
 
-// Objects of a static layer worth passing to drawEntity: in the game view only those in the
-// grid cells around the camera (drawEntity still culls them exactly), in the map view all.
+const MAP_CULL_MARGIN = GameFactory.GRID * 3;
+
+// Objects of a static layer worth passing to drawEntity: only those in the grid cells around the
+// camera (drawEntity still culls them exactly); in the map view those in the visible map area,
+// or all of them while the whole level is shown.
 function nearCamera(game, grid) {
     if (game.mapView) {
-        return grid.items;
+        if (!game.mapViewController.isZoomed()) {
+            return grid.items;
+        }
+        const { x, y, w, h } = game.mapViewController.getVisibleRect(MAP_CULL_MARGIN);
+        return grid.query(x, y, w, h);
     }
     const { x, y, width, height, margin } = game.cameraController.camera;
     return grid.query(x - margin, y - margin, width + 2 * margin, height + 2 * margin);
@@ -25,7 +34,12 @@ export const SceneRenderer = {
         ctx.save();
 
         if (game.mapView) {
-            DefaultWorldRenderer.drawMapBackground(ctx, game.canvas, game.worldSize);
+            DefaultWorldRenderer.drawMapBackground(
+                ctx,
+                game.canvas,
+                game.worldSize,
+                game.mapViewController.getView()
+            );
         } else {
             DefaultWorldRenderer.drawBackground(
                 ctx,
@@ -179,6 +193,7 @@ export const SceneRenderer = {
                 );
             }
             drawEntity(ctx, game, "player", game.player, now);
+            DefaultWorldRenderer.drawMapFrame(ctx, game.worldSize);
         }
 
         if (game.showDebug && !game.mapView) {
@@ -280,5 +295,17 @@ export const SceneRenderer = {
             game.currentLevelArtifactsCount,
             game.hasEnoughArtifacts
         );
+
+        if (game.mapView) {
+            MapViewRenderer.draw(ctx, game.canvas, {
+                levelName: MESSAGES.LEVEL_STATS.LEVEL_NAME(game.currentLevelId),
+                zoomIndex: game.mapViewController.getZoomIndex(),
+                zoomLevelsCount: game.mapViewController.getZoomLevelsCount(),
+                zoom: game.mapViewController.getZoom(),
+                canZoomIn: game.mapViewController.canZoomIn(),
+                canZoomOut: game.mapViewController.canZoomOut(),
+                canMove: game.mapViewController.isZoomed(),
+            });
+        }
     },
 };

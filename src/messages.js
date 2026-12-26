@@ -102,6 +102,27 @@ export const MESSAGES = {
         DEATHS_COLOR: "#e85454",
     },
 
+    // ── Map view ──────────────────────────────────────────────────────────────
+    MAP: {
+        TITLE: { text: "MAP", color: "#f5c542" },
+        LEGEND: {
+            PLAYER: "You",
+            CHECKPOINT: "Checkpoint",
+            CHECKPOINT_REACHED: "Reached",
+            EXIT: "Exit",
+        },
+        ZOOM_TEXT: (zoom) => `Zoom ${zoom}x`,
+        HINTS: {
+            ZOOM_KEYS: "+ / \u2013",
+            MOVE_KEYS: "ARROWS",
+            MOVE: "Move",
+            CLOSE_KEYS: "M / ESC",
+            CLOSE: "Close",
+        },
+        KEY_COLOR: "#ffffff",
+        TEXT_COLOR: "#7a8a99",
+    },
+
     // ── Pause ─────────────────────────────────────────────────────────────────
     PAUSE: {
         TITLE: { text: "PAUSED", color: "#f5c542" },

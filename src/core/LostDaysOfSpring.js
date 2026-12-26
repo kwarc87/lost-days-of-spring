@@ -1,6 +1,7 @@
 import { LEVELS, getNextStoryLevelId } from "../levels/levelsConfig.js";
 import { GameFactory } from "../factories/GameFactory.js";
 import { CameraController } from "../systems/CameraController.js";
+import { MapViewController } from "../systems/MapViewController.js";
 import { PLAYER_DYING_DURATION_MS } from "../renderers/PlayerRenderers.js";
 import { DefaultPauseRenderer } from "../renderers/PauseRenderers.js";
 import { PAUSE_MENU_ACTION, PAUSE_MENU_ITEMS } from "../config/pauseMenu.js";
@@ -139,6 +140,7 @@ export class LostDaysOfSpring {
         // ====== CAMERA ======
         this.cameraController = new CameraController(this.canvas.width, this.canvas.height);
         this.displayController = new DisplayController(this.canvas, this.cameraController);
+        this.mapViewController = new MapViewController(this.canvas.width, this.canvas.height);
 
         // ====== POSTURES ======
         this.playerPostures = {
@@ -494,11 +496,52 @@ export class LostDaysOfSpring {
             this.toggleMapView();
         }
 
+        if (this.mapView) {
+            this.handleMapViewKeyDown(e);
+        }
+
         if ((e.code === this.keysMap.jump || e.code === this.keysMap.jumpAlt) && !e.repeat) {
             this.inputController.markJumpJustPressed();
         }
 
         this.inputController.markKeyDown(e.code);
+    }
+
+    handleMapViewKeyDown(e) {
+        if (e.repeat) {
+            return;
+        }
+        const zoomedIn =
+            (e.code === this.keysMap.mapZoomIn || e.code === this.keysMap.mapZoomInAlt) &&
+            this.mapViewController.zoomIn(this.getPlayerCenter());
+        const zoomedOut =
+            (e.code === this.keysMap.mapZoomOut || e.code === this.keysMap.mapZoomOutAlt) &&
+            this.mapViewController.zoomOut();
+        if (zoomedIn || zoomedOut) {
+            this.draw(this.simulatedTime);
+        }
+    }
+
+    getPlayerCenter() {
+        return { x: this.player.x + this.player.w / 2, y: this.player.y + this.player.h / 2 };
+    }
+
+    // The game loop is stopped in the map view, so this small RAF loop only turns held arrow keys
+    // into panning (key repeat has an initial delay) and redraws the frame when the view moved.
+    animateMapView(timestamp) {
+        if (!this.mapView) {
+            return;
+        }
+        const elapsed = Math.min(timestamp - this.mapViewLastTime, 100);
+        this.mapViewLastTime = timestamp;
+
+        const input = this.inputController;
+        const dirX = Number(input.isDown("right")) - Number(input.isDown("left"));
+        const dirY = Number(input.isDown("menuDown")) - Number(input.isDown("menuUp"));
+        if ((dirX !== 0 || dirY !== 0) && this.mapViewController.pan(dirX, dirY, elapsed)) {
+            this.draw(this.simulatedTime);
+        }
+        this.mapViewFrameId = requestAnimationFrame((time) => this.animateMapView(time));
     }
 
     isPlayerCrouching() {
@@ -1245,10 +1288,14 @@ export class LostDaysOfSpring {
     toggleMapView() {
         if (!this.mapView) {
             this.mapView = true;
+            this.mapViewController.open(this.worldSize);
             this.stop();
             this.pauseController.beginFreeze(performance.now());
             this.draw(this.simulatedTime);
+            this.mapViewLastTime = performance.now();
+            this.mapViewFrameId = requestAnimationFrame((time) => this.animateMapView(time));
         } else {
+            cancelAnimationFrame(this.mapViewFrameId);
             this.resumeFromPause();
             this.mapView = false;
             this.start();

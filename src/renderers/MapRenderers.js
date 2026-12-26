@@ -11,6 +11,13 @@ const MAP_COLORS = {
     elevator: "#3d83b3",
 };
 
+export const MAP_MARKER_COLORS = {
+    player: "#ff9020",
+    checkpoint: "#f472b6",
+    checkpointReached: "#72eb84",
+    exit: "#22cc44",
+};
+
 export const MapPlayerRenderer = {
     draw: (ctx, player) => {
         // Icon is always ~24px wide in screen space, regardless of map scale.
@@ -29,7 +36,7 @@ export const MapPlayerRenderer = {
         const shoulderCY = screenBottom - shoulderRy;
         const headCY = shoulderCY - headR - shoulderRy * 0.5;
 
-        const fill = "#ff9020";
+        const fill = MAP_MARKER_COLORS.player;
         const outline = "#b84000";
 
         ctx.save();
@@ -177,7 +184,9 @@ export const MapSpikeRenderer = {
 export const MapCheckpointRenderer = {
     draw(ctx, cp) {
         ctx.save();
-        ctx.fillStyle = cp.reached ? "#72eb84" : "#f472b6";
+        ctx.fillStyle = cp.reached
+            ? MAP_MARKER_COLORS.checkpointReached
+            : MAP_MARKER_COLORS.checkpoint;
         ctx.fillRect(cp.x, cp.y, cp.w, cp.h);
         ctx.restore();
     },
@@ -193,7 +202,7 @@ export const MapExitRenderer = {
         const poleX = x + Math.round(w * 0.2);
 
         // Pole
-        ctx.fillStyle = "#22cc44";
+        ctx.fillStyle = MAP_MARKER_COLORS.exit;
         ctx.fillRect(poleX, y, poleW, h);
 
         // Flag — triangle pointing right
@@ -203,7 +212,7 @@ export const MapExitRenderer = {
         const flagBottom = y + Math.round(h * 0.45);
         const flagMidY = flagTop + Math.round((flagBottom - flagTop) * 0.5);
 
-        ctx.fillStyle = "#22cc44";
+        ctx.fillStyle = MAP_MARKER_COLORS.exit;
         ctx.beginPath();
         ctx.moveTo(flagLeft, flagTop);
         ctx.lineTo(flagRight, flagMidY);

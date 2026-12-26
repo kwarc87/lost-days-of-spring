@@ -16,6 +16,10 @@ function drawLayer(ctx, img, cw, ch, cameraX, parallax) {
     }
 }
 
+const MAP_SHEET_COLOR = "#150c2a";
+const MAP_FRAME_COLOR = "#8a78e8";
+const MAP_FRAME_WIDTH = 2;
+
 const TERMINAL_ARROW_COLOR = "#72eb84";
 const TERMINAL_ARROW_PX = GameFactory.SCALE;
 const TERMINAL_ARROW_OFFSET_X = 4 * GameFactory.SCALE;
@@ -341,15 +345,34 @@ export const DefaultWorldRenderer = {
         ctx.imageSmoothingEnabled = prev;
     },
 
-    drawMapBackground(ctx, canvas, worldSize) {
+    drawMapBackground(ctx, canvas, worldSize, view) {
         ctx.fillStyle = "#000";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        const scale = Math.min(canvas.width / worldSize.width, canvas.height / worldSize.height);
-        const offsetX = (canvas.width - worldSize.width * scale) / 2;
-        const offsetY = (canvas.height - worldSize.height * scale) / 2;
-        ctx.translate(offsetX, offsetY);
-        ctx.scale(scale, scale);
+        ctx.translate(view.offsetX, view.offsetY);
+        ctx.scale(view.scale, view.scale);
+
+        // The level area is slightly lighter than the surroundings, so the map reads as a "sheet".
+        ctx.fillStyle = MAP_SHEET_COLOR;
+        ctx.fillRect(0, 0, worldSize.width, worldSize.height);
+    },
+
+    // Outline of the whole level, drawn above the undiscovered-area mask.
+    drawMapFrame(ctx, worldSize) {
+        const t = ctx.getTransform();
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.strokeStyle = MAP_FRAME_COLOR;
+        ctx.lineWidth = MAP_FRAME_WIDTH;
+        const x = Math.round(t.e);
+        const y = Math.round(t.f);
+        ctx.strokeRect(
+            x - MAP_FRAME_WIDTH / 2,
+            y - MAP_FRAME_WIDTH / 2,
+            Math.round(worldSize.width * t.a) + MAP_FRAME_WIDTH,
+            Math.round(worldSize.height * t.d) + MAP_FRAME_WIDTH
+        );
+        ctx.restore();
     },
 
     drawMapUndiscoveredMask(ctx, worldSize, mapDiscovery) {

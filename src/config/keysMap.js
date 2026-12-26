@@ -21,4 +21,9 @@ export const KEYS_MAP = {
     menuConfirm: "Enter",
     menuConfirmAlt: "Space",
     gallery: "KeyI",
+    // Map view
+    mapZoomIn: "Equal",
+    mapZoomInAlt: "NumpadAdd",
+    mapZoomOut: "Minus",
+    mapZoomOutAlt: "NumpadSubtract",
 };
