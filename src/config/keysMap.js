@@ -15,6 +15,7 @@ export const KEYS_MAP = {
     debugToggle: "Backspace",
     fullscreen: "KeyF",
     hack: "ArrowUp",
+    skipMessage: "KeyS",
     // Menu navigation
     menuUp: "ArrowUp",
     menuDown: "ArrowDown",

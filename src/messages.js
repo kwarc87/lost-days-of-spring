@@ -1026,6 +1026,21 @@ export const MESSAGES = {
                 { text: "trying to find out what the Swarm really was." },
             ],
         },
+        MEMORY008: {
+            lines: [
+                { text: "Nathan and Toby were always Jimmy’s two best friends." },
+                { text: "" },
+                { text: "Nathan was a geek too. He also loved computers." },
+                { text: "Jimmy understood new things really quickly." },
+                { text: "Nathan did his best to keep up with him." },
+                { text: "" },
+                { text: "Toby was probably the most typical teenager in the crew." },
+                { text: "He was pretty popular at school." },
+                { text: "" },
+                { text: "Jimmy chose to be an outsider." },
+                { text: "Nathan was a lost kid who admired Jimmy for how smart he was." },
+            ],
+        },
         ARTIFACTS: {
             CD001: {
                 lines: [
@@ -1087,6 +1102,14 @@ export const MESSAGES = {
                 lines: [{ text: "Voivod - Nothingface" }],
                 displayTime: 3000,
             },
+            CASETTE006: {
+                lines: [
+                    { text: "A recording from the Geek Alpha club." },
+                    { text: "Jimmy, Nathan, and Toby talk about AI algorithms in video games." },
+                    { text: "" },
+                    { text: "July 17, 1996." },
+                ],
+            },
             BATTERY001: {
                 lines: [{ text: "You have no idea how useful these were." }],
                 displayTime: 5000,
@@ -1125,7 +1148,6 @@ export const MESSAGES = {
                     { text: "- J." },
                 ],
                 offsetY: -10,
-                displayTime: 8000,
             },
             NOTE002: {
                 lines: [

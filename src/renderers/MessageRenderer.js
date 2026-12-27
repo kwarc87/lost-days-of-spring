@@ -60,7 +60,7 @@ export const MessageRenderer = {
             message.relatedTo === "viewPort"
                 ? canvas.height / 2 + oy
                 : message.y - camera.y + message.h / 2 + oy;
-        this.drawPanel(
+        return this.drawPanel(
             ctx,
             { title: message.title ?? null, lines: message.lines },
             anchorX,
@@ -227,5 +227,7 @@ export const MessageRenderer = {
         }
 
         ctx.restore();
+
+        return { x: panelX, y: panelY, w: panelW, h: panelH };
     },
 };

@@ -2,6 +2,7 @@ import { DebugGridRenderer } from "./DebugRenderers.js";
 import { drawEntity } from "./EntityRenderPipeline.js";
 import { DefaultWorldRenderer } from "./WorldRenderers.js";
 import { MessageRenderer } from "./MessageRenderer.js";
+import { SkipHintRenderer } from "./SkipHintRenderer.js";
 import { DefaultHubRenderer } from "./HudRenderers.js";
 import { MapViewRenderer } from "./MapViewRenderer.js";
 import { GameFactory } from "../factories/GameFactory.js";
@@ -231,6 +232,7 @@ export const SceneRenderer = {
         }
 
         const activeMessage = game.messageController.getActiveMessage();
+        let messageRect = null;
         if (
             activeMessage &&
             !game.levelComplete &&
@@ -239,7 +241,7 @@ export const SceneRenderer = {
             !game.pauseController.isPaused &&
             !game.galleryController.active
         ) {
-            MessageRenderer.drawMessagePanel(
+            messageRect = MessageRenderer.drawMessagePanel(
                 ctx,
                 game.canvas,
                 activeMessage,
@@ -248,6 +250,7 @@ export const SceneRenderer = {
         }
 
         const activeArtifactMessage = game.messageController.getActiveArtifactMessage();
+        let artifactRect = null;
         if (
             activeArtifactMessage &&
             !game.levelComplete &&
@@ -257,7 +260,7 @@ export const SceneRenderer = {
             !game.galleryController.active
         ) {
             const activeArtifactSource = game.messageController.getActiveArtifactSource();
-            MessageRenderer.drawPanel(
+            artifactRect = MessageRenderer.drawPanel(
                 ctx,
                 {
                     title: activeArtifactMessage.title ?? null,
@@ -282,6 +285,13 @@ export const SceneRenderer = {
                         : undefined,
                 }
             );
+        }
+
+        const skipTarget = game.messageController.getSkipTarget();
+        const skipHintRect = skipTarget === "message" ? messageRect : artifactRect;
+        const skipHintOpacity = game.messageController.getSkipHintOpacity(now);
+        if (skipHintRect && skipHintOpacity > 0) {
+            SkipHintRenderer.draw(ctx, skipHintRect, skipHintOpacity);
         }
 
         DefaultHubRenderer.draw(

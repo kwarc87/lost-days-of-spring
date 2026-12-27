@@ -487,6 +487,7 @@ export const GameFactory = {
         strategy = "single",
         displayTime = 5000,
         delay = 0,
+        skippable = true,
     } = {}) => ({
         id,
         x,
@@ -501,6 +502,7 @@ export const GameFactory = {
         strategy,
         ...(displayTime !== undefined && { displayTime }),
         ...(delay > 0 && { delay }),
+        ...(!skippable && { skippable }),
         shown: false,
     }),
     collectible: ({ id, x, y, ...rest } = {}) => ({
@@ -534,7 +536,14 @@ export const GameFactory = {
             ...rest,
         });
         if (message && typeof message === "object") {
-            const { offsetX = 0, offsetY = 0, title, lines, displayTime = 7000 } = message;
+            const {
+                offsetX = 0,
+                offsetY = 0,
+                title,
+                lines,
+                displayTime = 7000,
+                skippable,
+            } = message;
             base.message = GameFactory.message({
                 id: `artifact-${id}-msg`,
                 x,
@@ -549,6 +558,7 @@ export const GameFactory = {
                 strategy: "single",
                 displayTime,
                 delay: 0,
+                skippable,
             });
         }
         return base;
@@ -1371,6 +1381,7 @@ export const GameFactory = {
                 relatedTo,
                 strategy: "multiple",
                 displayTime: null,
+                skippable: false,
             });
             return panel;
         },
@@ -1388,6 +1399,7 @@ export const GameFactory = {
             strategy,
             displayTime,
             delay,
+            skippable,
         } = {}) =>
             GameFactory.message({
                 id,
@@ -1403,6 +1415,7 @@ export const GameFactory = {
                 strategy,
                 displayTime,
                 delay,
+                skippable,
             }),
         solid: ({ id, x, y, w, h, layout = "ground", color, overhangOnTop } = {}) =>
             GameFactory.solid({
@@ -1770,6 +1783,7 @@ export const GameFactory = {
                     relatedTo,
                     strategy,
                     displayTime,
+                    skippable: false,
                 });
             }
             return cp;

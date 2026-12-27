@@ -1,27 +1,38 @@
 import { rectsCollide } from "../utils/collision.js";
 
+// The skip hint shows right away and fades in quickly.
+const SKIP_HINT_DELAY = 0;
+const SKIP_HINT_FADE = 250;
+
 // Owns transient on-screen messages: hitbox-triggered/timed hints and artifact pickup popups.
 export class MessageController {
     constructor() {
         this.messages = [];
         this.activeMessage = null;
         this.messageShownAt = null;
+        this.messageVisibleSince = null;
+        this.visibleMessage = null;
         this.messagePending = null;
         this.messagePendingAt = null;
         this.activeArtifactMessage = null;
         this.artifactMessageShownAt = null;
         this.activeArtifactSource = null;
+        // Skipped message the player is still standing in; stays hidden until they leave its hitbox.
+        this.skippedMessage = null;
     }
 
     setMessages(messages) {
         this.messages = messages ?? [];
         this.activeMessage = null;
         this.messageShownAt = null;
+        this.messageVisibleSince = null;
+        this.visibleMessage = null;
         this.messagePending = null;
         this.messagePendingAt = null;
         this.activeArtifactMessage = null;
         this.artifactMessageShownAt = null;
         this.activeArtifactSource = null;
+        this.skippedMessage = null;
     }
 
     getMessages() {
@@ -52,6 +63,45 @@ export class MessageController {
         return this.activeArtifactSource;
     }
 
+    // What the next skip press dismisses: regular messages go first, then the artifact description.
+    // Set `skippable: false` on a message to protect it (e.g. a tutorial).
+    getSkipTarget() {
+        if (this.activeMessage && this.activeMessage.skippable !== false) {
+            return "message";
+        }
+        if (this.activeArtifactMessage && this.activeArtifactMessage.skippable !== false) {
+            return "artifact";
+        }
+        return null;
+    }
+
+    // 0..1 opacity of the skip hint on the current skip target; 0 while its panel is still new.
+    // Each panel has its own clock, so the hint is immediate on an artifact that was already visible.
+    getSkipHintOpacity(now) {
+        const target = this.getSkipTarget();
+        const visibleSince =
+            target === "message" ? this.messageVisibleSince : this.artifactMessageShownAt;
+        if (target === null || visibleSince === null) {
+            return 0;
+        }
+        const t = (now - visibleSince - SKIP_HINT_DELAY) / SKIP_HINT_FADE;
+        return Math.min(1, Math.max(0, t));
+    }
+
+    skip() {
+        const target = this.getSkipTarget();
+        if (target === "message") {
+            this.activeMessage.shown = true;
+            this.skippedMessage = this.activeMessage;
+            this.activeMessage = null;
+            this.messageShownAt = null;
+        } else if (target === "artifact") {
+            this.activeArtifactMessage = null;
+            this.artifactMessageShownAt = null;
+            this.activeArtifactSource = null;
+        }
+    }
+
     showPickupMessage(message, now) {
         this.activeMessage = message;
         this.messageShownAt = now;
@@ -73,6 +123,9 @@ export class MessageController {
         if (this.messagePendingAt) {
             this.messagePendingAt += pauseDuration;
         }
+        if (this.messageVisibleSince !== null) {
+            this.messageVisibleSince += pauseDuration;
+        }
     }
 
     updateArtifactMessage(now) {
@@ -86,7 +139,16 @@ export class MessageController {
         }
     }
 
+    // Restarts the visible-since clock whenever a different message becomes (or stops being) active.
+    trackVisibleMessage(now) {
+        if (this.activeMessage !== this.visibleMessage) {
+            this.visibleMessage = this.activeMessage;
+            this.messageVisibleSince = this.activeMessage ? now : null;
+        }
+    }
+
     updateMessages(now, player) {
+        this.trackVisibleMessage(now);
         // State machine with two tracks:
         // TIMED: activeMessage has displayTime — shown for a fixed duration, then auto-dismissed.
         //   - while timer runs: only new (different) hit dismisses current and falls through to PROXIMITY
@@ -94,8 +156,15 @@ export class MessageController {
         // PROXIMITY: no displayTime — shown while player is inside hitbox, with optional entry delay.
         //   - messagePending tracks the current candidate; delay starts on first entry
         //   - activeMessage is set once delay elapses
+        if (this.skippedMessage && !rectsCollide(player, this.skippedMessage)) {
+            this.skippedMessage = null;
+        }
+
         const hit =
             this.messages.find((message) => {
+                if (message === this.skippedMessage) {
+                    return false;
+                }
                 if (message.strategy === "single" && message.shown) {
                     return false;
                 }

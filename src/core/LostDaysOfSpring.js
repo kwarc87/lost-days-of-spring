@@ -486,6 +486,11 @@ export class LostDaysOfSpring {
             }
         }
 
+        if (e.code === this.keysMap.skipMessage && !e.repeat && !this.gameOver && !this.mapView) {
+            this.messageController.skip();
+            return;
+        }
+
         // Toggle map overview
         if (e.code === this.keysMap.map && !e.repeat) {
             this.toggleMapView();
