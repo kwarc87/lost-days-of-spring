@@ -13,55 +13,96 @@ const MAP_COLORS = {
 
 export const MAP_MARKER_COLORS = {
     player: "#ff9020",
+    playerOutline: "#b84000",
     checkpoint: "#f472b6",
     checkpointReached: "#72eb84",
     exit: "#22cc44",
+    heart: "#e8334a",
 };
+
+// Pixel-art markers: bitmaps with 0 = transparent, other digits index into `colors`.
+// A marker is sized in world units per bitmap pixel, so it grows with the map zoom just like
+// platforms do; the per-pixel size is rounded to whole screen pixels to keep the edges crisp.
+export const MAP_SPRITES = {
+    player: {
+        colors: [null, MAP_MARKER_COLORS.playerOutline, MAP_MARKER_COLORS.player],
+        pixels: [
+            [0, 0, 1, 1, 1, 1, 0, 0],
+            [0, 1, 2, 2, 2, 2, 1, 0],
+            [0, 1, 2, 2, 2, 2, 1, 0],
+            [0, 0, 1, 2, 2, 1, 0, 0],
+            [0, 1, 1, 1, 1, 1, 1, 0],
+            [1, 2, 2, 2, 2, 2, 2, 1],
+            [1, 2, 2, 2, 2, 2, 2, 1],
+            [1, 1, 1, 1, 1, 1, 1, 1],
+        ],
+    },
+    exit: {
+        colors: [null, MAP_MARKER_COLORS.exit],
+        pixels: [
+            [1, 1, 1, 1, 0, 0, 0, 0],
+            [1, 1, 1, 1, 1, 1, 0, 0],
+            [1, 1, 1, 1, 1, 1, 1, 0],
+            [1, 1, 1, 1, 1, 1, 0, 0],
+            [1, 1, 1, 1, 0, 0, 0, 0],
+            [1, 0, 0, 0, 0, 0, 0, 0],
+            [1, 0, 0, 0, 0, 0, 0, 0],
+            [1, 0, 0, 0, 0, 0, 0, 0],
+        ],
+    },
+    heart: {
+        colors: [null, MAP_MARKER_COLORS.heart],
+        pixels: [
+            [0, 1, 1, 0, 0, 1, 1, 0],
+            [1, 1, 1, 1, 1, 1, 1, 1],
+            [1, 1, 1, 1, 1, 1, 1, 1],
+            [1, 1, 1, 1, 1, 1, 1, 1],
+            [0, 1, 1, 1, 1, 1, 1, 0],
+            [0, 0, 1, 1, 1, 1, 0, 0],
+            [0, 0, 0, 1, 1, 0, 0, 0],
+        ],
+    },
+};
+
+const PLAYER_PIXEL_WORLD = 32;
+const HEART_PIXEL_WORLD = 16;
+const EXIT_SPRITE_ROWS = MAP_SPRITES.exit.pixels.length;
+
+// Draws a bitmap with its top-left corner at screen position (left, top), `unit` screen px per pixel.
+export function drawMapSpriteAt(ctx, sprite, unit, left, top) {
+    const { pixels, colors } = sprite;
+    for (let row = 0; row < pixels.length; row++) {
+        for (let col = 0; col < pixels[row].length; col++) {
+            const value = pixels[row][col];
+            if (value !== 0) {
+                ctx.fillStyle = colors[value];
+                ctx.fillRect(left + col * unit, top + row * unit, unit, unit);
+            }
+        }
+    }
+}
+
+// Places a bitmap on the map: centered horizontally on `worldCx`, standing on `worldBottom`.
+function drawMapSprite(ctx, sprite, pixelWorldSize, worldCx, worldBottom) {
+    const t = ctx.getTransform();
+    const unit = Math.max(1, Math.round(pixelWorldSize * t.a));
+    const left = Math.round(t.e + worldCx * t.a - (sprite.pixels[0].length * unit) / 2);
+    const top = Math.round(t.f + worldBottom * t.d) - sprite.pixels.length * unit;
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    drawMapSpriteAt(ctx, sprite, unit, left, top);
+    ctx.restore();
+}
 
 export const MapPlayerRenderer = {
     draw: (ctx, player) => {
-        // Icon is always ~24px wide in screen space, regardless of map scale.
-        // Width = r * 4.4 is the larger dimension, so r = ICON_SIZE / 4.4.
-        const ICON_SIZE = 24;
-        const r = ICON_SIZE / 4.4;
-
-        // Convert world-space player position to screen space using current transform.
-        const t = ctx.getTransform();
-        const screenCx = t.e + (player.x + player.w / 2) * t.a;
-        const screenBottom = t.f + (player.y + player.h) * t.d;
-
-        const headR = r * 1.3;
-        const shoulderRx = r * 2.2;
-        const shoulderRy = r * 1.5;
-        const shoulderCY = screenBottom - shoulderRy;
-        const headCY = shoulderCY - headR - shoulderRy * 0.5;
-
-        const fill = MAP_MARKER_COLORS.player;
-        const outline = "#b84000";
-
-        ctx.save();
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        ctx.lineWidth = Math.max(2, r * 0.15);
-        ctx.lineJoin = "round";
-
-        // Shoulders — top half of an ellipse
-        ctx.beginPath();
-        ctx.ellipse(screenCx, shoulderCY, shoulderRx, shoulderRy, 0, Math.PI, 0, true);
-        ctx.closePath();
-        ctx.fillStyle = fill;
-        ctx.fill();
-        ctx.strokeStyle = outline;
-        ctx.stroke();
-
-        // Head
-        ctx.beginPath();
-        ctx.arc(screenCx, headCY, headR, 0, Math.PI * 2);
-        ctx.fillStyle = fill;
-        ctx.fill();
-        ctx.strokeStyle = outline;
-        ctx.stroke();
-
-        ctx.restore();
+        drawMapSprite(
+            ctx,
+            MAP_SPRITES.player,
+            PLAYER_PIXEL_WORLD,
+            player.x + player.w / 2,
+            player.y + player.h
+        );
     },
 };
 
@@ -133,19 +174,13 @@ export const MapHeartRenderer = {
         if (!debug) {
             return;
         }
-        const x = collectible.x;
-        const y = collectible.y;
-
-        ctx.fillStyle = "#e8334a";
-        // Left lobe
-        ctx.fillRect(x + 2, y, 8, 8);
-        // Right lobe
-        ctx.fillRect(x + 14, y, 8, 8);
-        // Body connecting lobes
-        ctx.fillRect(x + 1, y + 4, 22, 10);
-        // Lower V — narrowing to tip
-        ctx.fillRect(x + 4, y + 14, 16, 6);
-        ctx.fillRect(x + 8, y + 20, 8, 4);
+        drawMapSprite(
+            ctx,
+            MAP_SPRITES.heart,
+            HEART_PIXEL_WORLD,
+            collectible.x + collectible.w / 2,
+            collectible.y + collectible.h
+        );
     },
 };
 
@@ -193,31 +228,14 @@ export const MapCheckpointRenderer = {
 };
 
 export const MapExitRenderer = {
+    // The flag is as tall as the exit gate.
     draw: (ctx, exit) => {
-        const x = Math.round(exit.x);
-        const y = Math.round(exit.y);
-        const { w, h } = exit;
-
-        const poleW = Math.max(3, Math.round(w * 0.07));
-        const poleX = x + Math.round(w * 0.2);
-
-        // Pole
-        ctx.fillStyle = MAP_MARKER_COLORS.exit;
-        ctx.fillRect(poleX, y, poleW, h);
-
-        // Flag — triangle pointing right
-        const flagLeft = poleX + poleW;
-        const flagRight = x + Math.round(w * 0.85);
-        const flagTop = y;
-        const flagBottom = y + Math.round(h * 0.45);
-        const flagMidY = flagTop + Math.round((flagBottom - flagTop) * 0.5);
-
-        ctx.fillStyle = MAP_MARKER_COLORS.exit;
-        ctx.beginPath();
-        ctx.moveTo(flagLeft, flagTop);
-        ctx.lineTo(flagRight, flagMidY);
-        ctx.lineTo(flagLeft, flagBottom);
-        ctx.closePath();
-        ctx.fill();
+        drawMapSprite(
+            ctx,
+            MAP_SPRITES.exit,
+            exit.h / EXIT_SPRITE_ROWS,
+            exit.x + exit.w / 2,
+            exit.y + exit.h
+        );
     },
 };

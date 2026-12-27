@@ -1,5 +1,5 @@
 import { MessageRenderer } from "./MessageRenderer.js";
-import { MAP_MARKER_COLORS } from "./MapRenderers.js";
+import { MAP_MARKER_COLORS, MAP_SPRITES, drawMapSpriteAt } from "./MapRenderers.js";
 import { MESSAGES } from "../messages.js";
 
 const FONT_TITLE = `normal 24px "Silkscreen", monospace`;
@@ -21,7 +21,7 @@ const TITLE_GAP = 4;
 const ROW_GAP = 12;
 const DIVIDER_H = 2;
 const SEGMENT_GAP = 36;
-const SWATCH_SIZE = 14;
+const SWATCH_SIZE = 16; // 8×8 map sprites at 2 px per pixel
 const KEY_TEXT_GAP = 10;
 const PIP_SIZE = 8;
 const PIP_GAP = 4;
@@ -35,23 +35,13 @@ function drawShadowedText(ctx, text, x, y, color) {
     ctx.fillText(text, x, y);
 }
 
-function drawSwatch(ctx, shape, color, x, y) {
-    ctx.fillStyle = color;
-    if (shape === "circle") {
-        ctx.beginPath();
-        ctx.arc(x + SWATCH_SIZE / 2, y + SWATCH_SIZE / 2, SWATCH_SIZE / 2, 0, Math.PI * 2);
-        ctx.fill();
-    } else if (shape === "flag") {
-        ctx.fillRect(x + 2, y, 3, SWATCH_SIZE);
-        ctx.beginPath();
-        ctx.moveTo(x + 5, y);
-        ctx.lineTo(x + SWATCH_SIZE, y + SWATCH_SIZE / 4 + 1);
-        ctx.lineTo(x + 5, y + SWATCH_SIZE / 2 + 2);
-        ctx.closePath();
-        ctx.fill();
-    } else {
-        ctx.fillRect(x, y, SWATCH_SIZE, SWATCH_SIZE);
+function drawSwatch(ctx, item, x, y) {
+    if (item.sprite) {
+        drawMapSpriteAt(ctx, item.sprite, SWATCH_SIZE / item.sprite.pixels.length, x, y);
+        return;
     }
+    ctx.fillStyle = item.color;
+    ctx.fillRect(x, y, SWATCH_SIZE, SWATCH_SIZE);
 }
 
 function getPipsWidth(count) {
@@ -60,14 +50,10 @@ function getPipsWidth(count) {
 
 // Legend and controls rows share one layout: items are measured, then centered as a group.
 const LEGEND_ITEMS = [
-    { shape: "circle", color: MAP_MARKER_COLORS.player, text: TEXT.LEGEND.PLAYER },
-    { shape: "square", color: MAP_MARKER_COLORS.checkpoint, text: TEXT.LEGEND.CHECKPOINT },
-    {
-        shape: "square",
-        color: MAP_MARKER_COLORS.checkpointReached,
-        text: TEXT.LEGEND.CHECKPOINT_REACHED,
-    },
-    { shape: "flag", color: MAP_MARKER_COLORS.exit, text: TEXT.LEGEND.EXIT },
+    { sprite: MAP_SPRITES.player, text: TEXT.LEGEND.PLAYER },
+    { color: MAP_MARKER_COLORS.checkpoint, text: TEXT.LEGEND.CHECKPOINT },
+    { color: MAP_MARKER_COLORS.checkpointReached, text: TEXT.LEGEND.CHECKPOINT_REACHED },
+    { sprite: MAP_SPRITES.exit, text: TEXT.LEGEND.EXIT },
 ];
 
 function getLegendItemWidth(ctx, item) {
@@ -89,7 +75,7 @@ function drawLegendRow(ctx, left, y) {
     let x = left;
     ctx.textAlign = "left";
     for (const item of LEGEND_ITEMS) {
-        drawSwatch(ctx, item.shape, item.color, x, y + (LINE_H - SWATCH_SIZE) / 2);
+        drawSwatch(ctx, item, x, y + (LINE_H - SWATCH_SIZE) / 2);
         drawShadowedText(ctx, item.text, x + SWATCH_SIZE + KEY_TEXT_GAP, y, "#fff");
         x += getLegendItemWidth(ctx, item) + SEGMENT_GAP;
     }
