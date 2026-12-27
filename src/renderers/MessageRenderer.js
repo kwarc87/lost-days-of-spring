@@ -1,4 +1,5 @@
 import { getImg } from "../utils/imgCache.js";
+import { DefaultCollectibleRenderer } from "./CollectibleRenderers.js";
 
 const BG_COLOR = "#3b1158";
 const BORDER_COLOR = "#fff";
@@ -150,24 +151,32 @@ export const MessageRenderer = {
         );
 
         if (icon) {
-            const iconImg = getImg(icon.url);
-            if (iconImg) {
-                const iconX = Math.round(panelX + padX);
-                const iconY = Math.round(panelY + (panelH - icon.h) / 2);
-                ctx.save();
-                ctx.imageSmoothingEnabled = false;
-                ctx.drawImage(
-                    iconImg,
-                    icon.sx,
-                    icon.sy,
-                    icon.sw,
-                    icon.sh,
-                    iconX,
-                    iconY,
-                    icon.w,
-                    icon.h
+            const iconX = Math.round(panelX + padX);
+            const iconY = Math.round(panelY + (panelH - icon.h) / 2);
+            if (icon.type === "heart") {
+                DefaultCollectibleRenderer.drawHeart(
+                    ctx,
+                    { x: iconX, y: iconY, id: 0, w: icon.w, h: icon.h },
+                    { debug: false, now: 0 }
                 );
-                ctx.restore();
+            } else {
+                const iconImg = getImg(icon.url);
+                if (iconImg) {
+                    ctx.save();
+                    ctx.imageSmoothingEnabled = false;
+                    ctx.drawImage(
+                        iconImg,
+                        icon.sx,
+                        icon.sy,
+                        icon.sw,
+                        icon.sh,
+                        iconX,
+                        iconY,
+                        icon.w,
+                        icon.h
+                    );
+                    ctx.restore();
+                }
             }
         }
 

@@ -1579,6 +1579,7 @@ export const GameFactory = {
                     lines: MESSAGES.HEART_CONTAINER_COLLECTED,
                     relatedTo: "viewPort",
                     displayTime: 3000,
+                    icon: { type: "heart", w: 32, h: 32 },
                 },
                 ...rest,
             }),

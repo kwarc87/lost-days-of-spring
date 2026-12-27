@@ -7774,7 +7774,7 @@ export const LEVEL_002 = {
         GameFactory.grid.message({ id: "msg-3", x: 327, y: 60, w: 12, h: 4, lines: MESSAGES.LEVEL_2.MEMORY004.lines, offsetY: -5, displayTime: 12000 }),
         GameFactory.grid.message({ id: "msg-4", x: 327, y: 10, w: 12, h: 4, lines: MESSAGES.LEVEL_2.MEMORY005.lines, offsetY: -3, displayTime: 9000 }),
         GameFactory.grid.message({ id: "msg-5", x: 223, y: 10, w: 5, h: 7, lines: MESSAGES.LEVEL_2.MEMORY006.lines, offsetY: -2, displayTime: 3000 }),
-        GameFactory.grid.message({ id: "msg-6", x: 372, y: 98, w: 7, h: 7, lines: MESSAGES.LEVEL_2.MEMORY007.lines, offsetY: -4, displayTime: 12000 }),
+        GameFactory.grid.message({ id: "msg-6", x: 372, y: 98, w: 7, h: 7, lines: MESSAGES.LEVEL_2.MEMORY007.lines, offsetY: -4, displayTime: 13000 }),
         GameFactory.grid.message({ id: "msg-7", x: 1, y: 119, w: 7, h: 6, offsetX: 0, offsetY: -3, title: MESSAGES.LEVEL_2.INTRO.title, lines: MESSAGES.LEVEL_2.INTRO.lines, delay: 1000 }),
     ]
 };

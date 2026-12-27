@@ -996,8 +996,10 @@ export const MESSAGES = {
             lines: [
                 { text: "In our comics, the Swarm was intelligent." },
                 { text: "But was it conscious?" },
+                { text: "" },
                 { text: "That was the big question in our story." },
                 { text: "I mean, what is consciousness?" },
+                { text: "" },
                 { text: "Is AI conscious?" },
             ],
         },
@@ -1017,13 +1019,12 @@ export const MESSAGES = {
                     text: "Captain Solaris was the main character in our Noise from Outer Space saga.",
                 },
                 { text: "Jimmy created him after reading one of Stanislaw Lem's books." },
-                { text: " " },
+                { text: "" },
                 { text: "He was practical and smart." },
-                { text: " " },
+                { text: "" },
                 { text: "He traveled across the galaxy alone," },
                 { text: "trying to find out what the Swarm really was." },
             ],
-            displayTime: 12000,
         },
         ARTIFACTS: {
             CD001: {
@@ -1033,7 +1034,7 @@ export const MESSAGES = {
                 ],
             },
             CD002: {
-                lines: [{ text: "SWARM Operating System, build 0.342313" }],
+                lines: [{ text: "SWARM Operating System, build 0.342313." }],
                 displayTime: 4000,
             },
             CD003: {
@@ -1046,18 +1047,19 @@ export const MESSAGES = {
             CD004: {
                 lines: [
                     { text: "SWARM Operating System, build 0.94371" },
-                    { text: " " },
+                    { text: "" },
                     {
-                        text: "An intelligent algorithm that searches the web and collects information about a person.",
+                        text: "An intelligent algorithm that searches the web and collects information about the mankind.",
                     },
                     {
-                        text: "A simple language model that uses this information to imitate their personality.",
+                        text: "A simple language model that uses this information to imitate human personality.",
                     },
-                    { text: " " },
+                    { text: "" },
                     { text: "The first step toward real AI." },
-                    { text: " " },
+                    { text: "" },
                     { text: "By Jimmy La Mehr." },
                 ],
+                offsetY: -12,
                 displayTime: 12000,
             },
             CASSETTE001: {
@@ -1086,7 +1088,7 @@ export const MESSAGES = {
                 displayTime: 3000,
             },
             BATTERY001: {
-                lines: [{ text: "You have no idea how" }, { text: "useful these were." }],
+                lines: [{ text: "You have no idea how useful these were." }],
                 displayTime: 5000,
             },
             WALKIE_TALKIE001: {
@@ -1099,16 +1101,16 @@ export const MESSAGES = {
             },
             PENDRIVE001: {
                 lines: [
-                    { text: "Jimmy gave me this flash drive years ago, " },
+                    { text: "Jimmy gave me this flash drive years ago," },
                     { text: "after he stopped using it." },
                     { text: "I kept my MP3 collection on it." },
                 ],
-                displayTime: 8000,
             },
             NOTEBOOK001: {
                 lines: [
                     { text: "Jimmy and I drew the first panels of" },
                     { text: "'Noise from Outer Space' in this notebook when we were kids." },
+                    { text: "" },
                     { text: "Years later, when I was an adult, an established publisher" },
                     { text: "released it as a proper comic series." },
                 ],
@@ -1130,9 +1132,9 @@ export const MESSAGES = {
                     { text: "My parents won't be home on August 15," },
                     { text: "so I'm organizing a party at my place." },
                     { text: "Maybe we'll finally get out of the losers' club." },
-                    { text: " " },
+                    { text: "" },
                     { text: "It's gonna be AWESOME. You gotta be there Jimmy." },
-                    { text: " " },
+                    { text: "" },
                     { text: "See ya, Nathan" },
                 ],
                 offsetY: -11,
@@ -1145,26 +1147,26 @@ export const MESSAGES = {
                     { text: "Just data in the cloud, without the limits of a body." },
                     { text: "You could be in many places at once." },
                     { text: "You could store information instantly and never forget anything." },
+                    { text: "" },
                     { text: "You could be like the Swarm…" },
-                    { text: " " },
+                    { text: "" },
                     { text: "- J." },
                 ],
-                offsetY: -11,
-                displayTime: 12000,
+                offsetY: -12,
+                displayTime: 14000,
             },
             NOTE004: {
                 lines: [
                     { text: "Colin, do you remember the very" },
-                    { text: "first Noise from Outer Space comic?" },
+                    { text: "first 'Noise from Outer Space' comic?" },
                     { text: "Remember how we got the idea for the Swarm?" },
                     { text: "Nathan loved it!" },
-                    { text: " " },
+                    { text: "" },
                     { text: "- J." },
                 ],
                 offsetY: -10,
                 displayTime: 10000,
             },
-
             DISK001: {
                 lines: [
                     { text: "Turbo Pascal." },
@@ -1247,7 +1249,7 @@ export const MESSAGES = {
                 displayTime: 4000,
             },
             CHIP001: {
-                lines: [{ text: "A Z80 chip. Looks like" }, { text: "a bug that learned math." }],
+                lines: [{ text: "A Z80 chip. Looks like a bug that learned math." }],
                 displayTime: 5000,
             },
             MOUSE001: {
@@ -1273,7 +1275,7 @@ export const MESSAGES = {
             },
             FOLDER001: {
                 lines: [
-                    { text: "At first, I kept all my games in a folder called 'New Folder'" },
+                    { text: "At first, I kept all my games in a folder called 'New Folder'." },
                     { text: "Then Jimmy showed me how to organize my files." },
                 ],
             },
@@ -1299,7 +1301,7 @@ export const MESSAGES = {
                 displayTime: 5000,
             },
             REDFLAG001: {
-                lines: [{ text: "A red flag means no swimming." }, { text: "Yeah, very funny" }],
+                lines: [{ text: "A red flag means no swimming." }, { text: "Yeah, very funny." }],
             },
             YING001: {
                 lines: [
@@ -1315,16 +1317,15 @@ export const MESSAGES = {
             THERMALPASTE001: {
                 lines: [
                     { text: "Thermal paste for the CPU. You know what real gambling is?" },
-                    { text: "Overclocking a Pentium to get Max Payne running" },
-                    { text: "and hoping your PC doesn't go up in smoke." },
+                    { text: "Overclocking a Pentium to get Max Payne running." },
+                    { text: "And hoping your PC doesn't go up in smoke." },
                 ],
                 displayTime: 11000,
             },
             SWARM001: {
                 lines: [
-                    { text: "This is how we pictured" },
-                    { text: "the swarm from Noise from Outer Space," },
-                    { text: "sealed inside a special container" },
+                    { text: "This is how we pictured the Swarm from" },
+                    { text: "'Noise from Outer Space', sealed inside a special container" },
                 ],
                 offsetY: -10,
                 displayTime: 8000,
@@ -1430,8 +1431,7 @@ export const MESSAGES = {
             },
             BOX001: {
                 lines: [
-                    { text: "And our Voodoo 3 graphics card" },
-                    { text: "came in a box just like this." },
+                    { text: "And our Voodoo 3 graphics card came in a box just like this." },
                     { text: "We'd been waiting forever for that thing." },
                 ],
                 displayTime: 8000,
@@ -1471,13 +1471,13 @@ export const MESSAGES = {
                 displayTime: 4000,
             },
             WEBCAM001: {
-                lines: [{ text: "Our first webcam" }],
+                lines: [{ text: "Our first webcam." }],
                 displayTime: 3000,
             },
             LAPTOP001: {
                 lines: [
-                    { text: "I remember that old laptop. The motherboard" },
-                    { text: "was so messed up that even Jimmy couldn't fix it." },
+                    { text: "I remember that old laptop." },
+                    { text: "The motherboard was so messed up that even Jimmy couldn't fix it." },
                 ],
             },
             BOOK001: {
@@ -1529,7 +1529,7 @@ export const MESSAGES = {
             SWEATER001: {
                 lines: [
                     { text: "My old sweater. It looks like" },
-                    { text: "something Freddy Krueger would wear" },
+                    { text: "something Freddy Krueger would wear." },
                 ],
             },
             GLASSESS001: {
@@ -1555,13 +1555,13 @@ export const MESSAGES = {
             PENCIL001: {
                 lines: [
                     { text: "A 2B pencil. We used it to draw" },
-                    { text: "the first panels of Noise from Outer Space." },
+                    { text: "the first panels of 'Noise from Outer Space'." },
                 ],
             },
             CASH001: {
                 lines: [
                     { text: "$524. The first money I earned from" },
-                    { text: "our Noise from Outer Space comics." },
+                    { text: "our 'Noise from Outer Space' comics." },
                     { text: "I still remember the exact amount." },
                 ],
                 displayTime: 8000,
@@ -1598,7 +1598,7 @@ export const MESSAGES = {
             },
             SHOELACE001: {
                 lines: [
-                    { text: "Just a shoelace from a sneaker.shoelace" },
+                    { text: "Just a shoelace from a sneaker." },
                     { text: "There was a whole collection of shoes" },
                     { text: "hanging from a nearby power line." },
                 ],
@@ -1606,7 +1606,7 @@ export const MESSAGES = {
             LIGHTER001: {
                 lines: [
                     { text: "'Twisted firestarter' - parents in the ’90s " },
-                    { text: "didn’t exactly love rave music." },
+                    { text: "didn't exactly love rave music." },
                 ],
             },
             RED_GUITAR001: {
@@ -1633,7 +1633,7 @@ export const MESSAGES = {
             },
             DICE002: {
                 lines: [
-                    { text: "Jimmy’s friend Nathan loved" },
+                    { text: "Jimmy's friend Nathan loved" },
                     { text: "playing Dungeons & Dragons." },
                 ],
             },
@@ -1665,7 +1665,7 @@ export const MESSAGES = {
             },
             VINYL001: {
                 lines: [
-                    { text: "Genesis - Selling England by the Pound" },
+                    { text: "Genesis - Selling England by the Pound." },
                     { text: "Another vinyl from daddy's collection." },
                 ],
             },
@@ -1691,6 +1691,7 @@ export const MESSAGES = {
                 lines: [
                     { text: "Our old toy robot." },
                     { text: "Can you believe Jimmy even reprogrammed this thing?" },
+                    { text: "" },
                     { text: "After the update, it swore so much that Mom" },
                     { text: "told us to put it away and never turn it on again." },
                 ],
@@ -1716,10 +1717,10 @@ export const MESSAGES = {
                     { text: "$169 for a 2.1 GB hard drive." },
                     { text: "Wow, it’s hard to believe how much technology has changed." },
                 ],
-                displayTime: 8000,
+                displayTime: 9000,
             },
             LAPTOP002: {
-                lines: [{ text: "Just Jimmy’s old laptop" }],
+                lines: [{ text: "Just Jimmy’s old laptop." }],
                 displayTime: 3000,
             },
             HIPFLASK001: {
@@ -1731,7 +1732,7 @@ export const MESSAGES = {
             },
             PAPERAIRPLANE001: {
                 lines: [
-                    { text: "This one flew twice as high as a normal paper plane" },
+                    { text: "This one flew twice as high as a normal paper plane." },
                     { text: "I made the first version." },
                     { text: "Jimmy turned it into a little miracle of engineering." },
                 ],
@@ -1742,7 +1743,7 @@ export const MESSAGES = {
             },
             LEATHERJACKET001: {
                 lines: [
-                    { text: "Toby’s Leather Jacket" },
+                    { text: "Toby’s Leather Jacket." },
                     { text: "Toby was the most social guy in Jimmy’s crew." },
                     { text: "Jimmy and Nathan spent a lot more time alone." },
                 ],
@@ -1754,6 +1755,7 @@ export const MESSAGES = {
                     { text: "I think Nathan was Jimmy’s best friend." },
                     { text: "When Jimmy didn’t come to that house party," },
                     { text: "Nathan just fell apart." },
+                    { text: "" },
                     { text: "That night changed everything." },
                 ],
                 offsetY: -11,
