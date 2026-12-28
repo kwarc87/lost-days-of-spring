@@ -544,7 +544,7 @@ export const platformCaves = {
     },
     pipeHorizontal: {
         ...BASE_TILESET,
-        sprites: repeatAllTiles3x3({ x: 176, y: 16 }),
+        sprites: repeatAllTiles3x3({ x: 176, y: 16, padBottom: 1, offsetY: 1 }),
     },
     brick: {
         ...BASE_TILESET,
@@ -582,6 +582,13 @@ export const platformCaves = {
         tileWidthSrc: 16,
         tileHeightSrc: 16,
         sprites: repeatAllTiles3x3({ x: 336, y: 96 }),
+    },
+    // only 2 units size is allowed
+    box001: {
+        ...BASE_TILESET,
+        tileWidthSrc: 32,
+        tileHeightSrc: 32,
+        sprites: repeatAllTiles3x3({ x: 464, y: 112 }),
     },
     // Bridges: the 16 px tall hitbox is the platform itself, padTop/padBottom draw the rest of
     // the sprite around it (same trick as the ground tiles).
@@ -736,6 +743,8 @@ function drawSprite(ctx, img, sprite, def, dxBase, dyBase) {
     const pB = sprite.padBottom ?? 0;
     const pL = sprite.padLeft ?? 0;
     const pR = sprite.padRight ?? 0;
+    // offsetY moves only the drawn sprite up (in source px), the hitbox stays where it is
+    const offsetY = sprite.offsetY ?? 0;
     ctx.drawImage(
         img,
         sprite.x - pL,
@@ -743,7 +752,7 @@ function drawSprite(ctx, img, sprite, def, dxBase, dyBase) {
         tileWidthSrc + pL + pR,
         tileHeightSrc + pT + pB,
         dxBase - pL * scale,
-        dyBase - pT * scale,
+        dyBase - (pT + offsetY) * scale,
         (tileWidthSrc + pL + pR) * scale,
         (tileHeightSrc + pT + pB) * scale
     );

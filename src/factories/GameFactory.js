@@ -779,7 +779,7 @@ export const GameFactory = {
                         parallaxX: 0.01,
                     }),
                     GameFactory.backgroundLayer({
-                        image: "textures/background/space-001/bg-starts.png",
+                        image: "textures/background/space-001/bg-stars.png",
                         parallaxX: 0.04,
                     }),
                     GameFactory.backgroundLayer({
@@ -961,6 +961,16 @@ export const GameFactory = {
             h: 18 * GameFactory.SCALE,
             ...rest,
         }),
+        plant009: ({ x, y, ...rest } = {}) => ({
+            x,
+            y,
+            url: "textures/tilesets.png",
+            cordX: 384,
+            cordY: 294,
+            w: 52 * GameFactory.SCALE,
+            h: 50 * GameFactory.SCALE,
+            ...rest,
+        }),
         wallPlant001: ({ x, y, ...rest } = {}) => ({
             x,
             y,
@@ -999,6 +1009,46 @@ export const GameFactory = {
             cordY: 32,
             w: 32 * GameFactory.SCALE,
             h: 32 * GameFactory.SCALE,
+            ...rest,
+        }),
+        rock001: ({ x, y, ...rest } = {}) => ({
+            x,
+            y,
+            url: "textures/props.png",
+            cordX: 97,
+            cordY: 107,
+            w: 42 * GameFactory.SCALE,
+            h: 37 * GameFactory.SCALE,
+            ...rest,
+        }),
+        fan001: ({ x, y, ...rest } = {}) => ({
+            x,
+            y,
+            url: "textures/tilesets.png",
+            cordX: 384,
+            cordY: 356,
+            w: 31 * GameFactory.SCALE,
+            h: 35 * GameFactory.SCALE,
+            ...rest,
+        }),
+        computer001: ({ x, y, ...rest } = {}) => ({
+            x,
+            y,
+            url: "textures/tilesets.png",
+            cordX: 464,
+            cordY: 48,
+            w: 18 * GameFactory.SCALE,
+            h: 18 * GameFactory.SCALE,
+            ...rest,
+        }),
+        computer002: ({ x, y, ...rest } = {}) => ({
+            x,
+            y,
+            url: "textures/tilesets.png",
+            cordX: 432,
+            cordY: 436,
+            w: 44 * GameFactory.SCALE,
+            h: 36 * GameFactory.SCALE,
             ...rest,
         }),
         elevatorPanel: ({ x, y, ...rest } = {}) => ({
@@ -1947,6 +1997,13 @@ export const GameFactory = {
                     y: y * GameFactory.GRID - 1 * GameFactory.SCALE,
                     ...rest,
                 }),
+            // y is the ground line: the stem's bottom edge sits 2 px below it.
+            plant009: ({ x, y, ...rest } = {}) =>
+                GameFactory.environment.plant009({
+                    x: x * GameFactory.GRID,
+                    y: y * GameFactory.GRID - 48 * GameFactory.SCALE,
+                    ...rest,
+                }),
             // Row of `w` tiles alternating plant003 / plant004 (starting with plant003).
             // Returns an array: spread it into the items list, e.g. ...grass({ x: 3, y: 124, w: 6 }).
             grass: ({ x, y, w = 1, ...rest } = {}) =>
@@ -1977,6 +2034,32 @@ export const GameFactory = {
                 GameFactory.environment.flower002({
                     x: x * GameFactory.GRID,
                     y: y * GameFactory.GRID - 14 * GameFactory.SCALE,
+                    ...rest,
+                }),
+            // y is the ground line: the rock's bottom edge sits 2 px below it.
+            rock001: ({ x, y, ...rest } = {}) =>
+                GameFactory.environment.rock001({
+                    x: x * GameFactory.GRID,
+                    y: y * GameFactory.GRID - 35 * GameFactory.SCALE,
+                    ...rest,
+                }),
+            // fan001, computer001 and computer002: y is the ground line, the bottom edge sits on it.
+            fan001: ({ x, y, ...rest } = {}) =>
+                GameFactory.environment.fan001({
+                    x: x * GameFactory.GRID,
+                    y: y * GameFactory.GRID - 35 * GameFactory.SCALE,
+                    ...rest,
+                }),
+            computer001: ({ x, y, ...rest } = {}) =>
+                GameFactory.environment.computer001({
+                    x: x * GameFactory.GRID,
+                    y: y * GameFactory.GRID - 18 * GameFactory.SCALE,
+                    ...rest,
+                }),
+            computer002: ({ x, y, ...rest } = {}) =>
+                GameFactory.environment.computer002({
+                    x: x * GameFactory.GRID,
+                    y: y * GameFactory.GRID - 36 * GameFactory.SCALE,
                     ...rest,
                 }),
             elevatorPanel: ({ x, y, ...rest } = {}) =>
