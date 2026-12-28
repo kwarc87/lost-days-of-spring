@@ -1642,6 +1642,7 @@ export const GameFactory = {
                     lines: MESSAGES.HEART_CONTAINER_COLLECTED,
                     relatedTo: "viewPort",
                     displayTime: 3000,
+                    skippable: false,
                     icon: { type: "heart", w: 32, h: 32 },
                 },
                 ...rest,
@@ -1687,6 +1688,7 @@ export const GameFactory = {
                     lines: MESSAGES.WEAPON_UPGRADED,
                     relatedTo: "viewPort",
                     displayTime: 3000,
+                    skippable: false,
                     // Weapon icon: tile (12, 3) of icons-sf.png, drawn at 3×.
                     icon: {
                         url: "textures/icons.png",
@@ -1712,6 +1714,7 @@ export const GameFactory = {
                     lines: MESSAGES.JETPACK_COLLECTED,
                     relatedTo: "viewPort",
                     displayTime: 10000,
+                    skippable: false,
                     // Jetpack sprite with flame (24 × 36 px) drawn at 2× next to the text.
                     icon: {
                         url: "textures/tilesets.png",
