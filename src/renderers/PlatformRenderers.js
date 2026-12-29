@@ -546,42 +546,47 @@ export const platformCaves = {
         ...BASE_TILESET,
         sprites: repeatAllTiles3x3({ x: 176, y: 16, padBottom: 1, offsetY: 1 }),
     },
-    brick: {
+    brick001: {
         ...BASE_TILESET,
         path: "textures/tilesets.png",
-        sprites: repeatHorizontal3x3(
-            { x: 240, y: 294 },
-            [
-                { x: 240, y: 294 },
-                { x: 256, y: 294 },
-            ],
-            { x: 256, y: 294 }
-        ),
+        sprites: repeatAllTiles3x3({ x: 240, y: 294 }),
     },
-    brickPink: {
+    brick002: {
         ...BASE_TILESET,
         path: "textures/tilesets.png",
-        sprites: repeatHorizontal3x3(
-            { x: 336, y: 16 },
-            [
-                { x: 336, y: 16 },
-                { x: 352, y: 16 },
-            ],
-            { x: 352, y: 16 }
-        ),
+        sprites: repeatAllTiles3x3({ x: 256, y: 294 }),
+    },
+    brickPink001: {
+        ...BASE_TILESET,
+        path: "textures/tilesets.png",
+        sprites: repeatAllTiles3x3({ x: 336, y: 16 }),
+    },
+    brickPink002: {
+        ...BASE_TILESET,
+        path: "textures/tilesets.png",
+        sprites: repeatAllTiles3x3({ x: 352, y: 16 }),
     },
     // only 2 units size is allowed
     metal: {
         ...BASE_TILESET,
         tileWidthSrc: 32,
         tileHeightSrc: 32,
-        sprites: repeatAllTiles3x3({ x: 336, y: 128 }),
+        sprites: repeatAllTiles3x3({ x: 0, y: 452 }),
     },
     metalSmall: {
         ...BASE_TILESET,
         tileWidthSrc: 16,
         tileHeightSrc: 16,
-        sprites: repeatAllTiles3x3({ x: 336, y: 96 }),
+        sprites: repeatAllTiles3x3({ x: 16, y: 160 }),
+    },
+    // fragile001 is a single 16 px tile, so any w and h work
+    fragile001: {
+        ...BASE_TILESET,
+        sprites: repeatAllTiles3x3({ x: 240, y: 80 }),
+    },
+    fragilePink: {
+        ...BASE_TILESET,
+        sprites: repeatAllTiles3x3({ x: 208, y: 80 }),
     },
     // only 2 units size is allowed
     box001: {
@@ -589,6 +594,62 @@ export const platformCaves = {
         tileWidthSrc: 32,
         tileHeightSrc: 32,
         sprites: repeatAllTiles3x3({ x: 464, y: 112 }),
+    },
+    // trigger: only 2 x 4 units size (or multiples of it) is allowed
+    trigger: {
+        ...BASE_TILESET,
+        tileWidthSrc: 32,
+        tileHeightSrc: 64,
+        sprites: repeatAllTiles3x3({ x: 288, y: 112 }),
+    },
+    triggerPink: {
+        ...BASE_TILESET,
+        tileWidthSrc: 32,
+        tileHeightSrc: 64,
+        sprites: repeatAllTiles3x3({ x: 336, y: 112 }),
+    },
+    // concrete and pillar: only 2 units size (or multiples of 2) is allowed, like box001
+    concrete001: {
+        ...BASE_TILESET,
+        tileWidthSrc: 32,
+        tileHeightSrc: 32,
+        sprites: repeatAllTiles3x3({ x: 384, y: 48 }),
+    },
+    concrete002: {
+        ...BASE_TILESET,
+        tileWidthSrc: 32,
+        tileHeightSrc: 32,
+        sprites: repeatAllTiles3x3({ x: 416, y: 48 }),
+    },
+    pillar001: {
+        ...BASE_TILESET,
+        tileWidthSrc: 32,
+        tileHeightSrc: 32,
+        sprites: repeatAllTiles3x3({ x: 384, y: 240 }),
+    },
+    pillar002: {
+        ...BASE_TILESET,
+        tileWidthSrc: 32,
+        tileHeightSrc: 32,
+        sprites: repeatAllTiles3x3({ x: 432, y: 240 }),
+    },
+    pillar003: {
+        ...BASE_TILESET,
+        tileWidthSrc: 32,
+        tileHeightSrc: 32,
+        sprites: repeatAllTiles3x3({ x: 432, y: 208 }),
+    },
+    pillar002Navy: {
+        ...BASE_TILESET,
+        tileWidthSrc: 32,
+        tileHeightSrc: 32,
+        sprites: repeatAllTiles3x3({ x: 464, y: 240 }),
+    },
+    pillar003Navy: {
+        ...BASE_TILESET,
+        tileWidthSrc: 32,
+        tileHeightSrc: 32,
+        sprites: repeatAllTiles3x3({ x: 464, y: 208 }),
     },
     // Bridges: the 16 px tall hitbox is the platform itself, padTop/padBottom draw the rest of
     // the sprite around it (same trick as the ground tiles).

@@ -7,7 +7,7 @@ export const WEAPONS = {
         ammo: { vx: 0, vy: 0, w: 12, h: 12, damage: 5 },
     },
     upgrade001: {
-        color: "#ffc300",
+        color: "#22b1f0",
         speed: 18,
         shootFrequency: 125,
         ammo: { vx: 0, vy: 0, w: 16, h: 12, damage: 8 },

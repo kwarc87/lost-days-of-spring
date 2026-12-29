@@ -17,7 +17,82 @@ import { platformCaves } from "../renderers/PlatformRenderers.js";
 // entry is a MESSAGES.x.y reference. Editing keeps that reference as it is (new entries use
 // the fixedProps value).
 
-const PLATFORM_LAYOUTS = Object.keys(platformCaves);
+const ALL_LAYOUTS = Object.keys(platformCaves);
+const isCracksLayout = (name) => name.startsWith("cracks");
+
+// Hidden walls only use the cracks tiles (+ "plain" fill); regular platforms never list cracks.
+const HIDDEN_WALL_LAYOUTS = [...ALL_LAYOUTS.filter(isCracksLayout), "plain"];
+
+// Sections of the layout dropdown (rendered as <optgroup>). A layout missing here still
+// shows up, in the trailing "Other" section, so a new layout is never lost.
+const PLATFORM_LAYOUT_SECTIONS = [
+    {
+        label: "Ground",
+        options: ALL_LAYOUTS.filter((n) => n.startsWith("ground") && n !== "groundBrick"),
+    },
+    {
+        label: "Boards",
+        options: [
+            "board",
+            "boardLeftCap",
+            "boardRightCap",
+            "boardConnector",
+            "boardOneDirection",
+            "boardOneDirectionLeftCap",
+            "boardOneDirectionRightCap",
+        ],
+    },
+    { label: "Ice", options: ["ice", "iceOneDirection"] },
+    {
+        label: "Temporary",
+        options: [
+            "boardTemporary",
+            "boardTemporaryOneDirection",
+            "boardTemporaryLeftCap",
+            "boardTemporaryRightCap",
+            "temporarySpringWall",
+            "temporarySpringGround",
+        ],
+    },
+    { label: "Boosters", options: ["booster", "boosterTemporary"] },
+    {
+        label: "Bricks",
+        options: ["groundBrick", "brick001", "brick002", "brickPink001", "brickPink002"],
+    },
+    {
+        label: "Metal and blocks",
+        options: [
+            "metal",
+            "metalSmall",
+            "fragile001",
+            "fragilePink",
+            "box001",
+            "trigger",
+            "triggerPink",
+            "concrete001",
+            "concrete002",
+            "pillar001",
+            "pillar002",
+            "pillar003",
+            "pillar002Navy",
+            "pillar003Navy",
+        ],
+    },
+    { label: "Pipes", options: ["pipeVertical", "pipeHorizontal"] },
+    { label: "Bridges", options: ALL_LAYOUTS.filter((n) => n.startsWith("bridge")) },
+    { label: "Water and fill", options: ["water", "plain"] },
+];
+
+const buildPlatformLayoutGroups = () => {
+    const listed = new Set(PLATFORM_LAYOUT_SECTIONS.flatMap((section) => section.options));
+    const other = ALL_LAYOUTS.filter((n) => !listed.has(n) && !isCracksLayout(n));
+    return other.length > 0
+        ? [...PLATFORM_LAYOUT_SECTIONS, { label: "Other", options: other }]
+        : PLATFORM_LAYOUT_SECTIONS;
+};
+
+const PLATFORM_LAYOUT_GROUPS = buildPlatformLayoutGroups();
+const PLATFORM_LAYOUTS = PLATFORM_LAYOUT_GROUPS.flatMap((group) => group.options);
 
 const solidId = (firstId) => ({ field: "id", firstId, group: "solids", block: false });
 
@@ -28,11 +103,29 @@ const TILE_RECT_FIELDS = [
     { name: "h", input: "number", defaultValue: 1 },
 ];
 
-const LAYOUT_FIELD = { name: "layout", input: "select", options: PLATFORM_LAYOUTS };
+const LAYOUT_FIELD = {
+    name: "layout",
+    input: "select",
+    options: PLATFORM_LAYOUTS,
+    optionGroups: PLATFORM_LAYOUT_GROUPS,
+};
+const HIDDEN_WALL_LAYOUT_FIELD = { name: "layout", input: "select", options: HIDDEN_WALL_LAYOUTS };
 
 // Not offered as plain environment items: groundCover has its own kind (it needs a layout)
 // and graffiti has its own kind (it needs text fields).
 const SEPARATE_ENVIRONMENT_FACTORIES = ["graffiti", "groundCover"];
+
+// grass001/grass002 are aliases of plant003/plant004 defined last, so the list would
+// separate them from grass. Keep the three together.
+const GRASS_FACTORIES = ["grass", "grass001", "grass002"];
+
+const groupGrassFactories = (names) => {
+    const others = names.filter((name) => !GRASS_FACTORIES.includes(name));
+    const grassIndex = names.indexOf("grass");
+    return grassIndex === -1
+        ? names
+        : [...others.slice(0, grassIndex), ...GRASS_FACTORIES, ...others.slice(grassIndex)];
+};
 
 const environmentItemKind = (label, section) => ({
     label,
@@ -40,8 +133,10 @@ const environmentItemKind = (label, section) => ({
     id: null,
     factoryPath: "GameFactory.grid.environment",
     factoryOwner: GameFactory.grid.environment,
-    factoryNames: Object.keys(GameFactory.grid.environment).filter(
-        (name) => !SEPARATE_ENVIRONMENT_FACTORIES.includes(name)
+    factoryNames: groupGrassFactories(
+        Object.keys(GameFactory.grid.environment).filter(
+            (name) => !SEPARATE_ENVIRONMENT_FACTORIES.includes(name)
+        )
     ),
     fields: [
         { name: "x", input: "number" },
@@ -105,7 +200,7 @@ export const EDITOR_OBJECT_KINDS = {
         factoryPath: "GameFactory.grid",
         factoryOwner: GameFactory.grid,
         factoryNames: ["cracks"],
-        fields: [...TILE_RECT_FIELDS, LAYOUT_FIELD, { name: "group", input: "text" }],
+        fields: [...TILE_RECT_FIELDS, HIDDEN_WALL_LAYOUT_FIELD, { name: "group", input: "text" }],
     },
     temporaryPlatform: {
         label: "Temporary platform",

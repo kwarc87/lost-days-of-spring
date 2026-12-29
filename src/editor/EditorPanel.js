@@ -221,22 +221,36 @@ function createRow(label, control) {
     return row;
 }
 
+function createOption(value) {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = value === "" ? "(default)" : value;
+    return option;
+}
+
 // withEmptyOption: adds a "(default)" choice that leaves the factory default in place.
-function createSelect(options, withEmptyOption) {
+// optionGroups (optional): [{ label, options }] shown as <optgroup> sections instead of a flat list.
+function createSelect(options, withEmptyOption, optionGroups) {
     const select = document.createElement("select");
-    const values = withEmptyOption ? ["", ...options] : options;
-    for (const value of values) {
-        const option = document.createElement("option");
-        option.value = value;
-        option.textContent = value === "" ? "(default)" : value;
-        select.append(option);
+    if (withEmptyOption) {
+        select.append(createOption(""));
+    }
+    if (!optionGroups) {
+        select.append(...options.map(createOption));
+        return select;
+    }
+    for (const group of optionGroups) {
+        const optgroup = document.createElement("optgroup");
+        optgroup.label = group.label;
+        optgroup.append(...group.options.map(createOption));
+        select.append(optgroup);
     }
     return select;
 }
 
 function createInput(field, initialValue) {
     if (field.input === "select") {
-        return createSelect(field.options, true);
+        return createSelect(field.options, true, field.optionGroups);
     }
     if (field.input === "textarea" || field.input === "textLines") {
         const textarea = document.createElement("textarea");

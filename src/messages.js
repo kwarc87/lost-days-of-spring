@@ -292,6 +292,7 @@ export const MESSAGES = {
                     { text: "c ", color: "#f5c542" },
                     { text: "or ", color: "#fff" },
                     { text: "Arrow DOWN", color: "#f5c542" },
+                    { text: ".", color: "#fff" },
                 ],
             },
         ],
@@ -304,7 +305,7 @@ export const MESSAGES = {
                     },
                     { text: "m ", color: "#f5c542" },
                     {
-                        text: "to open the map and track your progress",
+                        text: "to open the map and track your progress.",
                         color: "#fff",
                     },
                 ],
@@ -319,7 +320,7 @@ export const MESSAGES = {
                     },
                     { text: "f ", color: "#f5c542" },
                     {
-                        text: "to toggle fullscreen mode",
+                        text: "to toggle fullscreen mode.",
                         color: "#fff",
                     },
                 ],
@@ -330,14 +331,14 @@ export const MESSAGES = {
                 lines: [
                     { text: "A 1.44 MB floppy disk." },
                     {
-                        text: "I remember the first time my brother brought it home.",
+                        text: "I remember the first time my brother Jimmy brought it home.",
                     },
                     { text: "This is how computer games entered our lives." },
                 ],
             },
             DISK002: {
                 lines: [
-                    { text: '"Lost Days Of Spring"' },
+                    { text: "Lost Days Of Spring" },
                     {
                         text: "\u00a9 Game created by Jimmy La Mehr (1997)",
                     },
@@ -352,15 +353,15 @@ export const MESSAGES = {
             },
             CASSETTE002: {
                 lines: [{ text: "The Offspring - Americana" }],
-                displayTime: 3000,
+                displayTime: 5000,
             },
             CASSETTE003: {
                 lines: [{ text: "Bad Religion - Stranger Than Fiction" }],
-                displayTime: 3000,
+                displayTime: 5000,
             },
             CASSETTE004: {
-                lines: [{ text: '"Jimmy and Colin\'s Nightly Freak Show"' }],
-                displayTime: 3000,
+                lines: [{ text: "The La Mehr Brothers's Nightly Freak Show" }],
+                displayTime: 5000,
             },
             EIGHTBALL: {
                 lines: [
@@ -420,7 +421,7 @@ export const MESSAGES = {
                 lines: [
                     { text: "Not as cool as a guitar..." },
                     { text: "But if you could play the intro" },
-                    { text: "to Karma Police, you were somebody." },
+                    { text: "to 'Karma Police', you were somebody." },
                 ],
             },
             PINGPONG: {
@@ -521,7 +522,7 @@ export const MESSAGES = {
             NOTE001: {
                 lines: [
                     { text: "Keep going, Colin." },
-                    { text: "I believe in you." },
+                    { text: "I believe in you, brother." },
                     { text: "- J." },
                 ],
                 offsetY: -10,
@@ -617,7 +618,7 @@ export const MESSAGES = {
             BOOK001: {
                 lines: [
                     {
-                        text: "I must have read The Lord of the Rings a dozen times.",
+                        text: "I must have read 'The Lord of the Rings' a dozen times.",
                     },
                 ],
             },
@@ -684,7 +685,7 @@ export const MESSAGES = {
             },
             CAMERA: {
                 lines: [
-                    { text: "Jimmy's camera. For a while, Jimmy took" },
+                    { text: "Jimmy's camera. For a while, my brother took" },
                     { text: "pictures of absolutely everything." },
                 ],
             },
@@ -951,7 +952,7 @@ export const MESSAGES = {
             },
             lines: [
                 {
-                    text: "Don’t forget the",
+                    text: "Don't forget the",
                     color: "#ffffff",
                 },
                 {
@@ -987,7 +988,7 @@ export const MESSAGES = {
         MEMORY003: {
             lines: [
                 { text: "That maze was strange." },
-                { text: "I feel like it told me something about Jimmy." },
+                { text: "I feel like it told me something about my brother Jimmy." },
                 { text: '"Sometimes a passion can turn into an obsession."' },
                 { text: "Those were his own words." },
             ],
@@ -1018,7 +1019,7 @@ export const MESSAGES = {
                 {
                     text: "Captain Solaris was the main character in our Noise from Outer Space saga.",
                 },
-                { text: "Jimmy created him after reading one of Stanislaw Lem's books." },
+                { text: "I created him after reading one of Stanislaw Lem's books." },
                 { text: "" },
                 { text: "He was practical and smart." },
                 { text: "" },
@@ -1028,7 +1029,7 @@ export const MESSAGES = {
         },
         MEMORY008: {
             lines: [
-                { text: "Nathan and Toby were always Jimmy’s two best friends." },
+                { text: "Nathan and Toby were always Jimmy's two best friends." },
                 { text: "" },
                 { text: "Nathan was a geek too. He also loved computers." },
                 { text: "Jimmy understood new things really quickly." },
@@ -1050,7 +1051,7 @@ export const MESSAGES = {
             },
             CD002: {
                 lines: [{ text: "SWARM Operating System, build 0.342313." }],
-                displayTime: 4000,
+                displayTime: 5000,
             },
             CD003: {
                 lines: [
@@ -1088,19 +1089,19 @@ export const MESSAGES = {
             },
             CASETTE002: {
                 lines: [{ text: "Tangerine Dream - Electronic Meditation" }],
-                displayTime: 4000,
+                displayTime: 5000,
             },
             CASETTE003: {
                 lines: [{ text: "Radiohead - OK Computer" }],
-                displayTime: 3000,
+                displayTime: 5000,
             },
             CASETTE004: {
-                lines: [{ text: "The biggest grunge hits of the summer of ’96." }],
+                lines: [{ text: "The biggest grunge hits of the summer of '96." }],
                 displayTime: 5000,
             },
             CASETTE005: {
                 lines: [{ text: "Voivod - Nothingface" }],
-                displayTime: 3000,
+                displayTime: 5000,
             },
             CASETTE006: {
                 lines: [
@@ -1165,7 +1166,7 @@ export const MESSAGES = {
             NOTE003: {
                 lines: [
                     { text: "Colin, have you ever dreamed of being free from your body?" },
-                    { text: "Wouldn’t it be wonderful to exist as an idea?" },
+                    { text: "Wouldn't it be wonderful to exist as an idea?" },
                     { text: "Just data in the cloud, without the limits of a body." },
                     { text: "You could be in many places at once." },
                     { text: "You could store information instantly and never forget anything." },
@@ -1192,7 +1193,7 @@ export const MESSAGES = {
             DISK001: {
                 lines: [
                     { text: "Turbo Pascal." },
-                    { text: "Jimmy used it to write his first games." },
+                    { text: "My brother Jimmy used it to write his first games." },
                 ],
             },
             DISK002: {
@@ -1212,35 +1213,35 @@ export const MESSAGES = {
             },
             DISK005: {
                 lines: [{ text: "Lost Days Of Spring v 2.0 Disk 1/7" }],
-                displayTime: 3000,
+                displayTime: 5000,
             },
             DISK006: {
                 lines: [{ text: "Lost Days Of Spring v 2.0 Disk 2/7" }],
-                displayTime: 3000,
+                displayTime: 5000,
             },
             DISK007: {
                 lines: [{ text: "Lost Days Of Spring v 2.0 Disk 3/7" }],
-                displayTime: 3000,
+                displayTime: 5000,
             },
             DISK008: {
                 lines: [{ text: "Lost Days Of Spring v 2.0 Disk 4/7" }],
-                displayTime: 3000,
+                displayTime: 5000,
             },
             DISK009: {
                 lines: [{ text: "Lost Days Of Spring v 2.0 Disk 5/7" }],
-                displayTime: 3000,
+                displayTime: 5000,
             },
             DISK010: {
                 lines: [{ text: "Lost Days Of Spring v 2.0 Disk 6/7" }],
-                displayTime: 3000,
+                displayTime: 5000,
             },
             DISK011: {
                 lines: [{ text: "Lost Days Of Spring v 2.0 Disk 7/7" }],
-                displayTime: 3000,
+                displayTime: 5000,
             },
             DISK012: {
                 lines: [{ text: "Lost Days Of Spring - Version 2.1 Patch" }],
-                displayTime: 3000,
+                displayTime: 5000,
             },
             DISK013: {
                 lines: [
@@ -1256,19 +1257,19 @@ export const MESSAGES = {
             },
             DISK015: {
                 lines: [{ text: "Lost Days Of Spring — Additional Level Pack — Disk 1/4" }],
-                displayTime: 4000,
+                displayTime: 5000,
             },
             DISK016: {
                 lines: [{ text: "Lost Days Of Spring — Additional Level Pack — Disk 2/4" }],
-                displayTime: 4000,
+                displayTime: 5000,
             },
             DISK017: {
                 lines: [{ text: "Lost Days Of Spring — Additional Level Pack — Disk 3/4" }],
-                displayTime: 4000,
+                displayTime: 5000,
             },
             DISK018: {
                 lines: [{ text: "Lost Days Of Spring — Additional Level Pack — Disk 4/4" }],
-                displayTime: 4000,
+                displayTime: 5000,
             },
             CHIP001: {
                 lines: [{ text: "A Z80 chip. Looks like a bug that learned math." }],
@@ -1396,7 +1397,7 @@ export const MESSAGES = {
                     { text: "This is how the Swarm traveled across the galaxy," },
                     { text: "causing all kinds of trouble." },
                     { text: " " },
-                    { text: "That’s how many of Captain Solaris’s adventures began." },
+                    { text: "That's how many of Captain Solaris's adventures began." },
                     { text: "He was an expert on the Swarm." },
                 ],
                 offsetY: -11,
@@ -1477,7 +1478,7 @@ export const MESSAGES = {
             CONSOLE002: {
                 lines: [
                     { text: "Nathan loved computers and video games, too." },
-                    { text: "He was the first in Jimmy’s crew to have a console." },
+                    { text: "He was the first in Jimmy's crew to have a console." },
                 ],
                 offsetY: -10,
             },
@@ -1503,15 +1504,15 @@ export const MESSAGES = {
                 ],
             },
             BOOK001: {
-                lines: [{ text: "'Graphics Programming in Turbo Pascal 6.0'" }],
+                lines: [{ text: "Graphics Programming in Turbo Pascal 6.0" }],
                 displayTime: 4000,
             },
             BOOK002: {
-                lines: [{ text: "'2001: A Space Odyssey - Arthur C. Clarke'" }],
+                lines: [{ text: "2001: A Space Odyssey - Arthur C. Clarke" }],
                 displayTime: 4000,
             },
             BOOK003: {
-                lines: [{ text: "'Simulacra and Simulation - Jean Baudrillard'" }],
+                lines: [{ text: "Simulacra and Simulation - Jean Baudrillard" }],
                 displayTime: 4000,
             },
             TABLEWARE001: {
@@ -1555,7 +1556,7 @@ export const MESSAGES = {
                 ],
             },
             GLASSESS001: {
-                lines: [{ text: "Jimmy’s glasses from his school days." }],
+                lines: [{ text: "Jimmy's glasses from his school days." }],
                 displayTime: 4000,
             },
             CIGARETTE001: {
@@ -1570,7 +1571,7 @@ export const MESSAGES = {
             },
             CHAIR001: {
                 lines: [
-                    { text: "I’ll remember these uncomfortable" },
+                    { text: "I'll remember these uncomfortable" },
                     { text: "school chairs for the rest of my life." },
                 ],
             },
@@ -1596,7 +1597,7 @@ export const MESSAGES = {
             },
             AQUARIUM001: {
                 lines: [
-                    { text: "Jimmy’s friend Toby had a huge" },
+                    { text: "Jimmy's friend Toby had a huge" },
                     { text: "aquarium with some really exotic fish." },
                 ],
             },
@@ -1608,7 +1609,7 @@ export const MESSAGES = {
                 ],
             },
             LUNCHBAG001: {
-                lines: [{ text: "My school lunch bag." }, { text: "Inside are Mom’s cookies!" }],
+                lines: [{ text: "My school lunch bag." }, { text: "Inside are Mom's cookies!" }],
                 displayTime: 5000,
             },
             MAGNET001: {
@@ -1697,7 +1698,7 @@ export const MESSAGES = {
             },
             JOYSTICK001: {
                 lines: [
-                    { text: "Old-school joystick. Now that’s retro!" },
+                    { text: "Old-school joystick. Now that's retro!" },
                     { text: "I played so many games with this thing." },
                 ],
                 displayTime: 8000,
@@ -1742,7 +1743,7 @@ export const MESSAGES = {
                 displayTime: 9000,
             },
             LAPTOP002: {
-                lines: [{ text: "Just Jimmy’s old laptop." }],
+                lines: [{ text: "Just Jimmy's old laptop." }],
                 displayTime: 3000,
             },
             HIPFLASK001: {
@@ -1760,12 +1761,12 @@ export const MESSAGES = {
                 ],
             },
             FLASHLIGHT001: {
-                lines: [{ text: "It’s pretty dark here." }, { text: "This could be useful." }],
+                lines: [{ text: "It's pretty dark here." }, { text: "This could be useful." }],
                 displayTime: 5000,
             },
             LEATHERJACKET001: {
                 lines: [
-                    { text: "Toby’s Leather Jacket." },
+                    { text: "Toby's Leather Jacket." },
                     { text: "Toby was the most social guy in Jimmy’s crew." },
                     { text: "Jimmy and Nathan spent a lot more time alone." },
                 ],
@@ -1773,8 +1774,8 @@ export const MESSAGES = {
             },
             BASEBALLCAP001: {
                 lines: [
-                    { text: "Nathan’s Baseball Cap." },
-                    { text: "I think Nathan was Jimmy’s best friend." },
+                    { text: "Nathan's Baseball Cap." },
+                    { text: "I think Nathan was Jimmy's best friend." },
                     { text: "When Jimmy didn’t come to that house party," },
                     { text: "Nathan just fell apart." },
                     { text: "" },
@@ -1785,7 +1786,7 @@ export const MESSAGES = {
             },
             HOCKEYHELMET001: {
                 lines: [
-                    { text: "Toby’s Hockey Helmet." },
+                    { text: "Toby's Hockey Helmet." },
                     { text: "That guy was really serious about hockey." },
                 ],
                 displayTime: 5000,

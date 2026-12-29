@@ -1803,7 +1803,7 @@ export const LEVEL_001 = {
         GameFactory.grid.environment.wallClean({ x: 202, y: 55, w: 3, h: 4 }),
         GameFactory.grid.environment.wallClean({ x: 193, y: 78, w: 12, h: 2 }),
         GameFactory.grid.environment.wallClean({ x: 171, y: 71, w: 2, h: 1 }),
-        GameFactory.grid.environment.wallInside({ x: 184, y: 55 }),
+        GameFactory.grid.environment.wallInside({ x: 184, y: 58 }),
         GameFactory.grid.environment.wallInside({ x: 179, y: 65 }),
         GameFactory.grid.environment.wallInside({ x: 125, y: 58 }),
         GameFactory.grid.environment.wallInside({ x: 110, y: 56 }),
