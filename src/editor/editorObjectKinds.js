@@ -111,9 +111,9 @@ const LAYOUT_FIELD = {
 };
 const HIDDEN_WALL_LAYOUT_FIELD = { name: "layout", input: "select", options: HIDDEN_WALL_LAYOUTS };
 
-// Not offered as plain environment items: groundCover has its own kind (it needs a layout)
-// and graffiti has its own kind (it needs text fields).
-const SEPARATE_ENVIRONMENT_FACTORIES = ["graffiti", "groundCover"];
+// Not offered as plain environment items: groundCover has its own kind (it needs a layout),
+// graffiti and banner001 have their own kinds (they need text fields).
+const SEPARATE_ENVIRONMENT_FACTORIES = ["graffiti", "groundCover", "banner001"];
 
 // grass001/grass002 are aliases of plant003/plant004 defined last, so the list would
 // separate them from grass. Keep the three together.
@@ -170,6 +170,22 @@ const graffitiKind = (label, section) => ({
         { name: "fontSize", input: "number" },
         { name: "color", input: "text" },
         { name: "opacity", input: "number" },
+    ],
+});
+
+// scrollText runs across the banner screen from right to left; leave it empty for a static banner.
+const bannerKind = (label, section) => ({
+    label,
+    section,
+    id: null,
+    factoryPath: "GameFactory.grid.environment",
+    factoryOwner: GameFactory.grid.environment,
+    factoryNames: ["banner001"],
+    fields: [
+        { name: "x", input: "number" },
+        { name: "y", input: "number" },
+        { name: "scrollText", input: "text" },
+        { name: "flipHorizontal", input: "checkbox" },
     ],
 });
 
@@ -406,6 +422,8 @@ export const EDITOR_OBJECT_KINDS = {
     graffiti: graffitiKind("Graffiti (pre-background)", "preBackgroundItems"),
     backgroundItem: environmentItemKind("Background item", "backgroundItems"),
     backgroundGraffiti: graffitiKind("Graffiti (background)", "backgroundItems"),
+    banner: bannerKind("Banner (pre-background)", "preBackgroundItems"),
+    backgroundBanner: bannerKind("Banner (background)", "backgroundItems"),
     preForegroundItem: environmentItemKind("Pre-foreground item", "preForegroundItems"),
     preForegroundGroundCover: {
         label: "Pre-foreground ground cover",

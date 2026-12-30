@@ -1021,14 +1021,15 @@ export const GameFactory = {
             h: 37 * GameFactory.SCALE,
             ...rest,
         }),
-        fan001: ({ x, y, ...rest } = {}) => ({
+        // Optional scrollText: text scrolling right to left on the banner screen (BannerTextRenderer).
+        banner001: ({ x, y, ...rest } = {}) => ({
             x,
             y,
             url: "textures/tilesets.png",
             cordX: 384,
             cordY: 356,
-            w: 31 * GameFactory.SCALE,
-            h: 35 * GameFactory.SCALE,
+            w: 43 * GameFactory.SCALE,
+            h: 24 * GameFactory.SCALE,
             ...rest,
         }),
         computer001: ({ x, y, ...rest } = {}) => ({
@@ -1059,6 +1060,16 @@ export const GameFactory = {
             cordY: 190,
             w: 16 * GameFactory.SCALE,
             h: 48 * GameFactory.SCALE,
+            ...rest,
+        }),
+        pipes001: ({ x, y, ...rest } = {}) => ({
+            x,
+            y,
+            url: "textures/tilesets.png",
+            cordX: 384,
+            cordY: 112,
+            w: 64 * GameFactory.SCALE,
+            h: 32 * GameFactory.SCALE,
             ...rest,
         }),
         wallClean: ({ x, y, w = 16, h = 16, ...rest } = {}) => ({
@@ -2046,11 +2057,11 @@ export const GameFactory = {
                     y: y * GameFactory.GRID - 35 * GameFactory.SCALE,
                     ...rest,
                 }),
-            // fan001, computer001 and computer002: y is the ground line, the bottom edge sits on it.
-            fan001: ({ x, y, ...rest } = {}) =>
-                GameFactory.environment.fan001({
+            // banner001, computer001 and computer002: y is the ground line, the bottom edge sits on it.
+            banner001: ({ x, y, ...rest } = {}) =>
+                GameFactory.environment.banner001({
                     x: x * GameFactory.GRID,
-                    y: y * GameFactory.GRID - 35 * GameFactory.SCALE,
+                    y: y * GameFactory.GRID - 24 * GameFactory.SCALE,
                     ...rest,
                 }),
             computer001: ({ x, y, ...rest } = {}) =>
@@ -2069,6 +2080,12 @@ export const GameFactory = {
                 GameFactory.environment.elevatorPanel({
                     x: x * GameFactory.GRID,
                     y: y * GameFactory.GRID - 16 * GameFactory.SCALE,
+                    ...rest,
+                }),
+            pipes001: ({ x, y, ...rest } = {}) =>
+                GameFactory.environment.pipes001({
+                    x: x * GameFactory.GRID,
+                    y: y * GameFactory.GRID,
                     ...rest,
                 }),
             wallClean: ({ x, y, w = 1, h = 1, ...rest } = {}) =>

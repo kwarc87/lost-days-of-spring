@@ -1,5 +1,6 @@
 ﻿import { GameFactory } from "../factories/GameFactory.js";
 import { getImg } from "../utils/imgCache.js";
+import { BannerTextRenderer } from "./BannerTextRenderer.js";
 import { GraffitiRenderer } from "./GraffitiRenderer.js";
 import { DefaultPlatformRenderer } from "./PlatformRenderers.js";
 
@@ -309,6 +310,9 @@ export const DefaultWorldRenderer = {
         drawEnvironmentItem(ctx, item);
         if (item.direction) {
             drawTransformedTerminalArrow(ctx, item, now);
+        }
+        if (item.scrollText) {
+            BannerTextRenderer.draw(ctx, item, now);
         }
     },
     drawParallaxEnvironmentItem(ctx, item, { camera, now } = {}) {

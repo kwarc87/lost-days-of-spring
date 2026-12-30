@@ -1662,7 +1662,7 @@ export const MESSAGES = {
             },
             NEWSPAPER001: {
                 lines: [
-                    { text: "There was a time when Jimmy bought" },
+                    { text: "There was a time when my brother bought" },
                     { text: "every gaming magazine that came out." },
                 ],
             },
