@@ -9,6 +9,10 @@ export const LEVEL_003 = {
         x: GameFactory.GRID * 1,
         y: GameFactory.GRID * 271.75,
     },
+    preconditions: {
+        weaponKey: "upgrade001",
+        jetPack: true,
+    },
     background: GameFactory.backgrounds.planetStars(),
     platforms: [
         GameFactory.grid.solid({ id: 1, x: -1, y: 277, w: 142, h: 4, layout: "groundBrick" }),
